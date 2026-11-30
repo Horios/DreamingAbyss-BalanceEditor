@@ -10518,6 +10518,7 @@ inventoryFilterFoldOpen=globalThis.inventoryFilterFoldOpen??inventoryFilterFoldO
 
   useSupply=function(id){
     const item=SHOP.find(x=>x.id===id);if(globalThis.isHealPotion?.(item))return toast('治療藥水僅由自動喝藥設定使用');
+    const rerollItem=globalThis.__EMBERWILD_EQUIPMENT_POWER?.rerollItem;if(rerollItem&&id===rerollItem.id)return toast('請在「裝備工坊」放入裝備後使用'+rerollItem.name);
     if(!item||(state.consumables[id]||0)<1)return;
     const previous=state[item.type],count=state.consumables[id],previousHp=state.hp;let buff;
     if(EmberwildTimedBoosts.isElementalItem(item)){
@@ -10584,7 +10585,7 @@ inventoryFilterFoldOpen=globalThis.inventoryFilterFoldOpen??inventoryFilterFoldO
   };
 })();
 
-EmberwildBattleEffects=globalThis.EmberwildBattleEffects??EmberwildBattleEffects;isHealPotion=globalThis.isHealPotion??isHealPotion;skillCombatProfile=globalThis.skillCombatProfile??skillCombatProfile;__EMBERWILD_NUMERIC_COMPRESSION_TEST=globalThis.__EMBERWILD_NUMERIC_COMPRESSION_TEST??__EMBERWILD_NUMERIC_COMPRESSION_TEST;
+EmberwildBattleEffects=globalThis.EmberwildBattleEffects??EmberwildBattleEffects;isHealPotion=globalThis.isHealPotion??isHealPotion;__EMBERWILD_EQUIPMENT_POWER=globalThis.__EMBERWILD_EQUIPMENT_POWER??__EMBERWILD_EQUIPMENT_POWER;skillCombatProfile=globalThis.skillCombatProfile??skillCombatProfile;__EMBERWILD_NUMERIC_COMPRESSION_TEST=globalThis.__EMBERWILD_NUMERIC_COMPRESSION_TEST??__EMBERWILD_NUMERIC_COMPRESSION_TEST;
 
 /* js/ui/lucide-catalog.js */
 /* Lucide SVG catalog, lucide-static v1.53.0 (local/offline).

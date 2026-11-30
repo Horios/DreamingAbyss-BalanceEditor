@@ -1,5 +1,5 @@
 {
-  "gameCommit": "3adfb24a531c8e12e0b1c9d7f3ee21dc8a9ee68d",
+  "gameCommit": "b850caa7b9d14bc1e3cc3c10fc08be0499bcd7a1",
   "files": [
     {
       "path": "js/balance/apply-guard.js",
@@ -39,7 +39,7 @@
     },
     {
       "path": "js/balance/numeric-compression-formula.js",
-      "sha256": "da6c66e888aeabe477d987eb531770634abb4ae748ed1b444a0c4011db6e8cdf"
+      "sha256": "3acdc9c7b57b8ba69fbafc4a76cae4e841377fb5f6f29db5d58b847df394e137"
     },
     {
       "path": "js/balance/progression-model.js",
@@ -983,7 +983,7 @@
     },
     {
       "path": "data/preview-version.json",
-      "sha256": "eb335cced6a2652fe15d0cb423c9a1cacde78f45e5483cf373297b9f5265c373"
+      "sha256": "75f230985822a9710d96c837dd7805ccb15bba167a9162ae58ffe8fb91d74599"
     },
     {
       "path": "index.html",
