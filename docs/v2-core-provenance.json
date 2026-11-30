@@ -1,6 +1,6 @@
 {
-  "editorSha256": "46d1551dbef82c10dc5864db04258957727d91329f7a135a673dfd81602937b5",
-  "bundleSha256": "78e9a8126c7e553dc2d0109d6e2da5d3a0cbb55d4a254a67638d033441a4e171",
+  "editorSha256": "d323d2f46a4b3744b75dcded5dcf6a5076bb2add737c2e4594a37d1aeff6fa79",
+  "bundleSha256": "6b05374ad424c2cc8f4701c30d4da83e9ef690e970035c389334fcb5432ff1ae",
   "models": [
     {
       "name": "EmberwildAttackSpeed",
@@ -10,21 +10,21 @@
     {
       "name": "EmberwildSecondsSchema",
       "line": 181,
-      "sha256": "c6a2ec3134ed0a900cd0ff90feb702f662b95fc9788e3e390021622004018a1a"
+      "sha256": "4a460aa7adda25ace8d96bc2de09c35ea7ec0dade89d42899c266754ff74c6b0"
     },
     {
       "name": "EmberwildSkillSystem",
-      "line": 13469,
-      "sha256": "81273aaa18998416de6c017cbb9bdd18271d5ad28f255d2853454473b273e7f0"
+      "line": 13366,
+      "sha256": "e0f9a1e55fe6feb594b9714365b1afdea27a5011c75a2a5c8bb91246b8b9b2ce"
     },
     {
       "name": "EmberwildMechanisms",
-      "line": 13657,
-      "sha256": "9bfae17d382c8fc6fb23ec313c2738e9a2ca0eb5490968041412ea03b84a6665"
+      "line": 13553,
+      "sha256": "84c034742aae2c157dcf12895d4c022a1c2bb050964ba36afea7048cc47dda81"
     },
     {
       "name": "EmberwildBalanceDocument",
-      "line": 10388,
+      "line": 10279,
       "sha256": "e234a9ca43103a0849f301197628366de4c98a7d8b71622b4866e552596512e3"
     }
   ]

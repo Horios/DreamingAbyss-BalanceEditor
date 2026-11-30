@@ -5,11 +5,11 @@ const test=require('node:test'),assert=require('node:assert/strict'),path=requir
 const {loadRuntime}=require('./headless-editor.cjs'),root=path.resolve(__dirname,'..');
 test('an edit on a companion skill page survives markDirty, render and export',()=>{
  const e=loadRuntime(root);
- const out=JSON.parse(e.run(`(()=>{openCompanionSkillPage(data.companions[0].id,'active');const job=selected.skillClass,idx=selected.skill,sk=data.classes[job].skills[idx],id=data.statusDefinitions[0].id;
-  sk.onHitStatusId=id;sk.onHitStatusChance=0.25;markDirty('row sync test');render();currentSection='statuses';render();
+ const out=JSON.parse(e.run(`(()=>{openCompanionSkillPage(data.companions[0].id,'active');const job=selected.skillClass,idx=selected.skill,sk=data.classes[job].skills[idx];
+  sk.hitCount=4;markDirty('row sync test');render();currentSection='statuses';render();
   const row=data.classes[job].skills[idx],def=data.skillSystem.definitions.find(d=>d.id===row.id);
-  return JSON.stringify({id,row:row.onHitStatusId,chance:row.onHitStatusChance,def:def?.onHitStatusId,api:typeof globalThis.__EMBERWILD_SKILL_ROW_SYNC?.writeRow});})()`));
+  return JSON.stringify({row:row.hitCount,def:def?.hitCount,api:typeof globalThis.__EMBERWILD_SKILL_ROW_SYNC?.writeRow});})()`));
  assert.equal(out.api,'function','the canonical block exposes writeRow');
- assert.equal(out.row,out.id);assert.equal(out.chance,0.25);assert.equal(out.def,out.id,'written back to the canonical definition');
+ assert.equal(out.row,4);assert.equal(out.def,4,'written back to the canonical definition');
  assert.deepEqual(e.errors,[]);
 });
