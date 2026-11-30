@@ -1,5 +1,5 @@
 {
-  "gameCommit": "e7db814d8bf7423465ac1e4139ff08e550a2bb2f",
+  "gameCommit": "a06e03fd238570a63d631b854590f1441f26d75b",
   "files": [
     {
       "path": "js/balance/apply-guard.js",
@@ -39,7 +39,7 @@
     },
     {
       "path": "js/balance/numeric-compression-formula.js",
-      "sha256": "3cf6a45787512add5b38497c37fce14dd42dbdf49493a4f65ae92686dbbf2cb2"
+      "sha256": "e665fdfcb7950e677624a4d1766c1c8c1313c996219e7ac9fda7d5abbb19d597"
     },
     {
       "path": "js/balance/progression-model.js",
@@ -123,7 +123,7 @@
     },
     {
       "path": "js/combat/event-trigger-runtime.js",
-      "sha256": "b19007612cdb5a1dbe527677390ae3b6f9a32f254b94fa57266e8578705c30d0"
+      "sha256": "cafb293bd58eac5dfbd9de23709983ea6430de0bf094faede3752d925b48572a"
     },
     {
       "path": "js/combat/manual-boss.js",
@@ -139,7 +139,7 @@
     },
     {
       "path": "js/combat/seconds-runtime.js",
-      "sha256": "b2774d8c840c48f287b146e6e3ad8ed6b8ac0829005a147d1d1cde18b5b49a88"
+      "sha256": "fb35ad6a4d8d572d9d697ef1d89806acd5bce371a031e0fb431ab69adbcd5a6b"
     },
     {
       "path": "js/combat/seconds-schema.js",
@@ -251,7 +251,7 @@
     },
     {
       "path": "js/items/inventory-overflow.js",
-      "sha256": "7569bc0bc48170dc0c695ce3d0558a33eb4b7f454454197ceecfecdc92bd9850"
+      "sha256": "526f235df0f5549c539c489cadac59d598c156c7e615961e4fd4e9c6e306fb52"
     },
     {
       "path": "js/items/inventory-runtime.js",
@@ -299,7 +299,7 @@
     },
     {
       "path": "js/skills/mastery-core.js",
-      "sha256": "58cee96a199ec24f05b2726caa36ca37f2aadc9f30ad1cf96af7928293383762"
+      "sha256": "01a886e92d3cfc9119493740e257613ea93ce6683ac1ea84f3714a618101a2a7"
     },
     {
       "path": "js/skills/mastery-damage.js",
@@ -319,7 +319,7 @@
     },
     {
       "path": "js/skills/skill-system-model.js",
-      "sha256": "82b9b867b2566f533d4b488870d01d6b5afed176cdf3a7d52d3a024a45e293ed"
+      "sha256": "f65933492a43f526a2a513be8344df73be9ed987216105d410a3c6d4a6da0334"
     },
     {
       "path": "js/skills/skill-system-runtime.js",
@@ -331,7 +331,7 @@
     },
     {
       "path": "js/skills/status-maker.js",
-      "sha256": "994f9fbfa2f9cc7bf8262d92ebbf717919e59ab43e1b84c4b2d21f192b5670f7"
+      "sha256": "1645d7d5511569e8aa9635511e6181ed0a2b9a2e4aac2c935b295f9b4f44e850"
     },
     {
       "path": "js/skills/support-debuff.js",
@@ -375,11 +375,11 @@
     },
     {
       "path": "js/ui/battle-effects.js",
-      "sha256": "d8c88e461c4c00553799a67d99e594ab02c59c16a60bd9eaab7d1ebf7d588c0a"
+      "sha256": "2826915d16f3a73814b8877a47cae4ced68895200183deff183696dde2d7b841"
     },
     {
       "path": "js/ui/battle-summary.js",
-      "sha256": "546177dcd5802102d175a93140eea8f292be0b5737253302833622b002bb36be"
+      "sha256": "b3d0bba41c18cb07fea972a34769dec89d49038453065d49c8733770c3d721b1"
     },
     {
       "path": "js/ui/bestiary.js",
@@ -511,7 +511,7 @@
     },
     {
       "path": "js/ui/skill-system-ui.js",
-      "sha256": "afc723e0b59f2099d6e28b5996c0a192af95fd66d6827928b36f3d565479e9f0"
+      "sha256": "65c1ae6b68bc244c6afa714c8034aa01bffc8ced3fb36e214a6a09ca6997898b"
     },
     {
       "path": "js/ui/team-builds.js",
@@ -627,7 +627,7 @@
     },
     {
       "path": "css/base.css",
-      "sha256": "e7b61c0cb8fb046cb125807e8ee35e35ccf0df5234f14411316655100a4efd7e"
+      "sha256": "97495484e2eaaa2169fa6a5022c20f15ee729eb6b35c9958e896155554890c5b"
     },
     {
       "path": "css/battle-effects.css",
@@ -635,7 +635,7 @@
     },
     {
       "path": "css/battle-journal-controls.css",
-      "sha256": "0ca69270a3409d94494b8846ab28861ada195344f872ea94dd340bec3edd1c50"
+      "sha256": "b99132898d587f30d3f4995c4a3b7653fee90f77ec7a75ba07512153035dc1dc"
     },
     {
       "path": "css/battle-statistics.css",
@@ -643,7 +643,7 @@
     },
     {
       "path": "css/battle-summary.css",
-      "sha256": "489a606e711c0b5630aebc38cf851ab4e84dc3d509c59d7977c44353c8839bf5"
+      "sha256": "ae31e8f947b2602c5e9f4c0cd68912579ad3a960def2efaf0bf8bf6384f0a2b7"
     },
     {
       "path": "css/bestiary.css",
@@ -659,15 +659,15 @@
     },
     {
       "path": "css/companion-tokens.css",
-      "sha256": "a8814240a7374c033db27e5f3ec0edc41db97df8b8a25c3728368de00f3cd45b"
+      "sha256": "83aadd20ce5e9879b76a8f806de9247c08e7d0006896dd76ba953439c2baa8cf"
     },
     {
       "path": "css/companions.css",
-      "sha256": "e33b656d10c98866648ca22e2addeb477983ea080a0d4aeccb5002fd81fa9eb6"
+      "sha256": "006a95ed6c5bc2c6620f5bbb4ea9f7c7ec96e73126dab2362dbfab8c65a11837"
     },
     {
       "path": "css/economy-inventory.css",
-      "sha256": "58cd4063d6ab995635b6ca9acae3bd0345f1a5863937c836008fa41b05947f03"
+      "sha256": "f8e5a70baca434b9bdca96295cd58c030f8754f1e7cf5a7588a2918f4db2b71b"
     },
     {
       "path": "css/enhancement-effects.css",
@@ -675,19 +675,19 @@
     },
     {
       "path": "css/equipment-identity.css",
-      "sha256": "0049d1b8237377ed25f3f5491695cfaa26f9b96fb0e9f9dee1b15a660028ebc6"
+      "sha256": "926a1644ae37b1c7408e4c98d9a1e934fa1acae9730a5c636b565d6f933d3510"
     },
     {
       "path": "css/exploration-controls.css",
-      "sha256": "5e908ddb2088198c99c1dcfa8607f9c76e07a3a06c0796b78b5d382c65f29161"
+      "sha256": "bcf876740d1ad55da599642dc8063de18f8193cad13ae792dd949e4a9930a963"
     },
     {
       "path": "css/forge-navigation.css",
-      "sha256": "c2e49375e679b501a34f0f6331eaf8d8f4bf3287273cde9b78112a33ed206125"
+      "sha256": "765bd8ca365c83c27ea0ae1ee9a598f1ef870bcb13e6d8f0a733927fc612ac94"
     },
     {
       "path": "css/gear-inventory.css",
-      "sha256": "5ee95cfe1ba3e5446566636def255ccb6000adb738f807cbd43e66dd69362a86"
+      "sha256": "140db97e156e9215128d3b603455762396ab14be29c10e41ed0795adcba05837"
     },
     {
       "path": "css/healing-potions.css",
@@ -695,7 +695,7 @@
     },
     {
       "path": "css/inventory-controls.css",
-      "sha256": "c5fc8e124082a0dbb0256315dc8cabe6b41e32e23ca6a9a08e8801b3ca741b98"
+      "sha256": "cfd5a9773ae2354d56e1f15a4ddfd8a9b6d703cabbe7e5cae1aa542d96c9430c"
     },
     {
       "path": "css/inventory-grid.css",
@@ -707,7 +707,7 @@
     },
     {
       "path": "css/item-slots.css",
-      "sha256": "ade7f744f6baedc9907cd88ee4ddc8e4adcd58fb82606a96fe8e021dfb14e6f8"
+      "sha256": "8c4623362a0d149d6527ba47dfeb0cb0ad19bf3bd48369df486bf55eb6175047"
     },
     {
       "path": "css/json-description.css",
@@ -719,19 +719,19 @@
     },
     {
       "path": "css/mastery-ui.css",
-      "sha256": "2a7964dc64dfacd1ba0e4c14a931e13308df85c868a70a343f442ef15d630f98"
+      "sha256": "0e7f3bcff26b64dde0112b5e2ce67c2e777101b50fd0a9c52a7b0c15ea44ffb0"
     },
     {
       "path": "css/mobile-layout.css",
-      "sha256": "72a06d904e434eb38b2b6c110dd143d2f241881bdefce8b726fe778ebd9bfb5b"
+      "sha256": "647af151a58d78786ade8c38f17881bae97ae82dbb1bd0386de117ae4e92e577"
     },
     {
       "path": "css/navigation-tree.css",
-      "sha256": "88eaeae7ff38bc5a5110af7270dd9795f98b08050e25062ced88f2a86b039bf2"
+      "sha256": "99c1054559a063d59a63273804a135013dde35d44ddf839e829e4a65f184f0f8"
     },
     {
       "path": "css/offline-exploration.css",
-      "sha256": "f011f8cc82616e87c8e571d301a4e2d88b52a351ee5a4828e7f0588dbea4051e"
+      "sha256": "7b793de9fb9928b893dc18b0e9419661d2999e8251cb1ba22cac0e38d950d4b7"
     },
     {
       "path": "css/options.css",
@@ -739,7 +739,7 @@
     },
     {
       "path": "css/page-readability.css",
-      "sha256": "cc29c7e087085ac928c76d987bd8295e17de42b96bf70ee7def56a8f0106b99d"
+      "sha256": "43b03f8423b3b31b7d063369e2fe99394b249d4783fcbb6cd74e4db87afca690"
     },
     {
       "path": "css/prologue.css",
@@ -751,15 +751,15 @@
     },
     {
       "path": "css/responsive.css",
-      "sha256": "74783038e76441c2e1b82cb2d00a327c0507d46879aebb0a4a509d5205a70339"
+      "sha256": "23b31111b741a5b8490943c1882d1e695601f5c5b2c6c7cb7e56e1282ad4e2cf"
     },
     {
       "path": "css/seconds-battle.css",
-      "sha256": "069d828ef637dc2ff103698903dbe93b9a8999db2ea6fb532acf339598af472a"
+      "sha256": "bed07a84e14689225cac2837f156ee512eeea1488c8a4c44cec3cf51184c6c33"
     },
     {
       "path": "css/shop-inventory.css",
-      "sha256": "71497f10941c8f8473042ed31eb4161ec89eac059ad0dca98501916993970456"
+      "sha256": "8ef52b95c4d2c32cb709d27842f04a72694fa6a06345372a3bc3df3ad91196d1"
     },
     {
       "path": "css/skill-icons.css",
@@ -775,11 +775,11 @@
     },
     {
       "path": "css/skill-system.css",
-      "sha256": "0c5206e293102680f5bb1fb3f70f26b15526d3d9389ea6c50985ba7c61cd585c"
+      "sha256": "9ac707ade940b77a5d5252e5a8475242be49af201339604266953b09bba376f4"
     },
     {
       "path": "css/skill-tooltip-reroll.css",
-      "sha256": "5465e2ad15a2f62e87e22980aeda053cdc1f5ae6b1c419abe7debf35291a034e"
+      "sha256": "89d95f6973808c3a6f8a4647fd0e2aa05e70b433623e9dc7a6f55e1520c1698d"
     },
     {
       "path": "css/status-maker.css",
@@ -791,15 +791,15 @@
     },
     {
       "path": "css/team-builds.css",
-      "sha256": "71cb72aab17b3a6a4356841fed3973dd0e0528dd4062743f042cf636aba88c2f"
+      "sha256": "d54c3185aed12160927a2e00910cc5f1fc8c4e91c54ba377e4cde41c1568930b"
     },
     {
       "path": "css/text-rarity.css",
-      "sha256": "5235c1549d0f7b9f723abb5190244e2687a89363b37b2f4af381dd868533a02c"
+      "sha256": "b991cf5cebfa77d6d10bf89b849c19282476cbbb517c002ed1419f55ce2eedfe"
     },
     {
       "path": "css/themes.css",
-      "sha256": "d8b23b86965c24d991ee291cea8ec4861aee5b344b2516f3ff602dbb9fea0be0"
+      "sha256": "2b51c40183859cc2a68905cc612313fb280473e1de9316a2d9725d56130b4af1"
     },
     {
       "path": "css/title-screen.css",
@@ -827,7 +827,7 @@
     },
     {
       "path": "data/balance/characters/classes.json",
-      "sha256": "c491dc82c7db104805411f6be93f0f81c01c9201c2419d0f1beae6742a2ce602"
+      "sha256": "82cceac3a3610eb843514cf3effe1b1f2d4a201cfc15b044933e55b7126652a3"
     },
     {
       "path": "data/balance/characters/companion-settings.json",
@@ -863,11 +863,11 @@
     },
     {
       "path": "data/balance/combat/skills.json",
-      "sha256": "f210c15498f190f64e953b39844390b80000a00719106810354c960093574cef"
+      "sha256": "a2f774978a6a92bf5cbccbda20d2d02e4fcc86e57001505fe3416a78cf623b00"
     },
     {
       "path": "data/balance/combat/statuses.json",
-      "sha256": "52d4d188bfb2f1ce96bfebd6c4d427378efd5d6492d9549c8fe453de299a1b77"
+      "sha256": "8de296088de0afe3ea18c28649559ad333c0451c0afb66b5571cee723de61417"
     },
     {
       "path": "data/balance/equipment/affix-pools.json",
@@ -907,7 +907,7 @@
     },
     {
       "path": "data/balance/manifest.json",
-      "sha256": "6597c129acd5f6583481ce2474ce38a80079045447db9db8b24a95fab9bc6482"
+      "sha256": "3ed1f4d85d5b3f6a2b07d5915750e3a3ee7711de410f5bd700e865c8386857a7"
     },
     {
       "path": "data/balance/meta/balance-settings.json",
@@ -975,7 +975,7 @@
     },
     {
       "path": "data/balance.json",
-      "sha256": "221dce70f9aa4ff1a35ad1ef1e9b85a37f783705db69cbb1138a6e63c35609f0"
+      "sha256": "8c1d326bb2f9d721df5581bc17bba82dbe95ae5456b11576b2fbd3f87564bd68"
     },
     {
       "path": "data/build.json",
@@ -983,7 +983,7 @@
     },
     {
       "path": "data/preview-version.json",
-      "sha256": "db53681663af2f24c9994b55d11b0e92a132b112bb31ae7fa734574666c3699c"
+      "sha256": "527b838b3079ee616e27aa29111b745364a5afb4447bf14c8d158518a33480b4"
     },
     {
       "path": "index.html",

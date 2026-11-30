@@ -236,7 +236,7 @@
     const gems=[['atk','flat',[2,4,6]],['attackSpeedPct','percent',[1,2,3]],['crit','ratio',[.01,.02,.03]],['hp','flat',[10,20,30]],['def','flat',[1,2,3]]].map(([stat,unit,values],kind)=>({kind,base:{stat,unit,values}}));
     return addClearingSkills({version:VERSION,definitions,classRules,equipment:{formRules:[],socketBands:[{minLevel:1,maxLevel:10,weights:[.7,.3,0,0]},{minLevel:11,maxLevel:20,weights:[.35,.5,.15,0]},{minLevel:21,maxLevel:999,weights:[.1,.35,.35,.2]}],sourceRules:[{source:'starter',weights:[1,0,0,0]},{source:'boss',weights:[0,.3,.4,.3]}]},gems},d);
   }
-  function clearingStatus(){return {"id":"holy-prison-mark","name":"神聖光牢","tags":[],"polarity":"debuff","duration":99,"permanent":true,"durationClock":"target","stackable":true,"uses":1,"removeOnTrigger":true,"modifiers":[],"control":null,"periodic":[],"triggers":[{"event":"targetTurnEnd","effect":"damage","power":0.5,"target":"enemies","element":"light","allowDeathChain":true,"chainMultiplier":1},{"event":"targetDeath","effect":"damage","power":0.3,"target":"enemies","element":"light","allowDeathChain":true,"chainMultiplier":1}]};}
+  function clearingStatus(){return {"id":"holy-prison-mark","name":"神聖光牢","tags":[],"polarity":"debuff","duration":99,"permanent":true,"durationClock":"target","stackable":true,"uses":1,"removeOnTrigger":true,"modifiers":[],"triggers":[{"event":"targetTurnEnd","effect":"damage","power":0.5,"target":"enemies","element":"light","allowDeathChain":true,"chainMultiplier":1},{"event":"targetDeath","effect":"damage","power":0.3,"target":"enemies","element":"light","allowDeathChain":true,"chainMultiplier":1}]};}
   function addClearingSkills(s,d){
     d.statusDefinitions??=[];if(!d.statusDefinitions.some(x=>x.id==='holy-prison-mark'))d.statusDefinitions.push(clearingStatus());
     const names=['順勢斬','魔力循環','箭雨','神聖光牢'],ids=['warrior-cleave-chain','mage-mana-cycle','archer-arrow-rain','priest-holy-prison'];
@@ -400,10 +400,10 @@ const names={damage:'直接傷害',drain:'傷害轉治療',heal:'恢復生命',s
 for(const e of common.concat('applyStatus'))define('core.'+e,names[e],['heal','revive'].includes(e)?'治療':['shield','applyStatus'].includes(e)?'狀態':'傷害','核心技能主要效果；同一技能只有一個主效果槽。','js/combat/skill-effect-runtime.js / js/skills/status-maker.js');
 for(const e of ['taunt','guard','slow','regen'])define('system.'+e,names[e],'狀態','職業特殊效果覆蓋一般主要效果，限人物核心技能。','js/skills/skill-system-runtime.js');
 for(const e of ['haste','bind'])define('system.'+e,names[e],'狀態','裝備技能特殊效果：攻擊速度增益讓施放者獲得 attackSpeedPct 百分點的攻擊速度（18 = +18%，與其他來源加算，普攻最多每秒 1.5 次）；綑綁讓隨機一名敵人的普攻重新蓄力。','js/skills/gear-skills.js');
-for(const e of ['polymorph','freeze','frost','rage','summonMorphTrap','summonFreezeTrap','fear','tauntRage'])define('exclusive.'+e,names[e],'特殊機制','專屬處理器；尚未拆成可獨立取用的積木。完整複製保留此處理器及原職業限制。','js/combat/control-status-summon.js / js/core/core-game.js',false);
+for(const e of ['polymorph','freeze','frost','summonMorphTrap','summonFreezeTrap','fear','tauntRage'])define('exclusive.'+e,names[e],'特殊機制','專屬處理器；尚未拆成可獨立取用的積木。完整複製保留此處理器及原職業限制。','js/combat/control-status-summon.js / js/core/core-game.js',false);
 define('core.target','目標篩選','目標','核心共用效果的目標及數量上限。','js/combat/skill-effect-runtime.js');
 define('core.hitCount','多段傷害','傷害','每個目標執行指定段數。','js/combat/skill-effect-runtime.js');
-for(const [event,label] of Object.entries({targetTurnEnd:'戰鬥週期觸發（受控仍結算）',targetActionEnd:'受術者行動結束',targetDeath:'受術者死亡'}))define('event.'+event,label,'事件','可獨立複製至施加狀態技能；各事件共用標記次數，觸發後可移除，死亡連鎖使用佇列。','js/combat/event-trigger-runtime.js');
+for(const [event,label] of Object.entries({targetTurnEnd:'戰鬥週期觸發（受控仍結算）',targetDeath:'受術者死亡'}))define('event.'+event,label,'事件','可獨立複製至施加狀態技能；各事件共用標記次數，觸發後可移除，死亡連鎖使用佇列。','js/combat/event-trigger-runtime.js');
 for(const event of ['kill','enemyDeath'])define('passiveEvent.'+event,event==='kill'?'擊殺連續追擊':'敵人死亡冷卻縮減','事件','常駐事件型被動，不占技能槽。','js/combat/event-trigger-runtime.js');
 define('event.proc','普攻後觸發','事件','目前引擎的 proc 是普攻後觸發，不代表受擊觸發。','js/core/core-game.js',false);
 define('timing.seconds','秒數／MP 與自動施放','條件','獨立普攻與技能冷卻、MP、個別詠唱／動作限制、技能裝備順序與施放條件。','js/combat/seconds-runtime.js');
@@ -434,15 +434,11 @@ function instances(sk,doc){
  for(const inst of [...out])for(const dep of inst.dependencies.filter(d=>d.kind==='status')){
   const state=doc.statusDefinitions?.find(s=>s.id===dep.id);if(!state)continue;
   for(const [i,t] of (state.triggers||[]).entries())add('event.'+t.event,'statusEvent:'+state.id+':'+t.event,{statusId:state.id,trigger:t,uses:state.uses,removeOnTrigger:state.removeOnTrigger,stackable:state.stackable,permanent:state.permanent,duration:state.duration,durationClock:state.durationClock},'statusEvent');
-  for(const [i,e] of (state.periodic||[]).entries()){
-   const id='status.periodic.'+e.kind;define(id,e.kind==='heal'?'狀態持續恢復':'狀態持續傷害','狀態','相關狀態內的週期效果。由施加狀態積木一併複製，不能獨立貼到技能。','js/skills/status-maker.js',false);add(id,inst.key+':periodic:'+i,{statusId:state.id,...copy(e)},'related',false,{related:true});
-  }
+
   for(const [i,m] of (state.modifiers||[]).entries()){
    const id='status.modifier.'+m.kind;define(id,'狀態效果：'+m.kind,'狀態','相關狀態的增減益效果；透過施加狀態積木取用。','js/skills/status-maker.js',false);add(id,inst.key+':modifier:'+i,{statusId:state.id,...copy(m)},'related',false,{related:true});
   }
-  if(state.control){const id='status.control.'+state.control.kind;define(id,'狀態控制：'+(names[state.control.kind]||state.control.kind),'狀態','相關狀態嵌入的控制處理器。','js/skills/status-maker.js',false);add(id,inst.key+':control',{statusId:state.id,...copy(state.control)},'related',false,{related:true});}
   for(const [field,name] of [['stackable','狀態疊加'],['uses','狀態觸發次數']])if(state[field]){const id='status.'+field;define(id,name,'條件','狀態定義的疊加或消耗次數設定，不是門檻比較或死亡事件。','js/skills/status-maker.js',false);add(id,inst.key+':'+field,{statusId:state.id,[field]:state[field],duration:state.duration},'related',false,{related:true});}
-  if(state.tags?.includes('instant')){const id='status.instant';define(id,'施加時立即結算','事件','施加時額外結算一次 periodic。','js/skills/status-maker.js',false);add(id,inst.key+':instant',{statusId:state.id},'related',false,{related:true});}
 
  }
  if(sk.timing)add('timing.seconds','secondsTiming',{timing:sk.timing},'secondsTiming');
@@ -485,7 +481,7 @@ function transfer(doc,sourceId,keys,targetId,options={}){
    if(state&&!eventStates.has(state.id)&&next.skillSystem.definitions.some(s=>s.id!==dst.id&&s.statusId===state.id)){
     state={...copy(state),id:newId('event-status-',new Set(next.statusDefinitions.map(s=>s.id))),name:state.name+'（副本）'};next.statusDefinitions.push(state);dst.statusId=state.id;
    }
-   if(!state){const id=newId('event-status-',new Set(next.statusDefinitions.map(s=>s.id)));state={id,name:dst.name+'標記',tags:[],polarity:'debuff',modifiers:[],periodic:[],control:null,triggers:[]};next.statusDefinitions.push(state);dst.statusId=id;}
+   if(!state){const id=newId('event-status-',new Set(next.statusDefinitions.map(s=>s.id)));state={id,name:dst.name+'標記',tags:[],polarity:'debuff',modifiers:[],triggers:[]};next.statusDefinitions.push(state);dst.statusId=id;}
    eventStates.add(state.id);
    const p=x.parameters,old=state.triggers?.find(t=>t.event===p.trigger.event);
    if(old&&JSON.stringify(old)!==JSON.stringify(p.trigger)&&!options.replace)throw Error('將替換同時機的狀態事件，請允許替換');
