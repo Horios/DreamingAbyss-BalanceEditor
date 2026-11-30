@@ -1,6 +1,6 @@
 {
   "sourceRepository": "Horios/DreamingAbyss",
-  "sourceCommit": "82e86b2bd452a37484bf1dc476eced1e7062dcbe",
+  "sourceCommit": "3adfb24a531c8e12e0b1c9d7f3ee21dc8a9ee68d",
   "files": [
     {
       "path": "js/ui/themes.js?v=20261016-themes1",
@@ -276,7 +276,7 @@
     },
     {
       "path": "js/balance/numeric-compression-formula.js?v=20261126-v0211-gear",
-      "sha256": "95e0f23ff5afc0d121cb9e5e720be31c8034f02971496b554772c2db744d0533"
+      "sha256": "da6c66e888aeabe477d987eb531770634abb4ae748ed1b444a0c4011db6e8cdf"
     },
     {
       "path": "js/ui/lucide-catalog.js",
