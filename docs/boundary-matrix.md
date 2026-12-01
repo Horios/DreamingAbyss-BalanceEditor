@@ -2,38 +2,23 @@
 
 由 `node scripts/boundary-probe.cjs` 產生，請勿手動修改。完整資料在 `boundary-matrix.json`。
 
-684 個數值欄位（追溯矩陣中狀態為 `effective` 者），每個欄位取第一筆資料嘗試下列編輯。資料 SHA-256 `01d62254aac6…`。
+676 個數值欄位（追溯矩陣中狀態為 `effective` 者），每個欄位取第一筆資料嘗試下列編輯。資料 SHA-256 `fbb5b5deb906…`。
 
 | 編輯 | 三個程式都保留 | 被拒絕 | 工作台保留、驗證器拒絕（發布停在驗證） | 工作台較嚴格 | 沒有錯誤但值被改變 |
 |---|--:|--:|--:|--:|--:|
-| 0 | 448 | 100 | 4 | 16 | 4 |
-| -1 | 260 | 349 | 35 | 30 | 8 |
-| 1e12 | 401 | 237 | 15 | 24 | 7 |
-| 整數加 0.5 | 378 | 120 | 6 | 19 | 6 |
-| 字串 "x" | 5 | 587 | 85 | 5 | 2 |
-| null | 5 | 581 | 93 | 5 | 0 |
+| 0 | 433 | 94 | 20 | 12 | 5 |
+| -1 | 247 | 337 | 55 | 27 | 8 |
+| 1e12 | 387 | 230 | 36 | 16 | 7 |
+| 整數加 0.5 | 370 | 110 | 23 | 15 | 6 |
+| 字串 "x" | 0 | 591 | 83 | 0 | 2 |
+| null | 0 | 585 | 90 | 1 | 0 |
 
-## 錯誤型別或 null 被整條鏈路保留（10）
-
-| 欄位 | 模組 | 原值 | 編輯 | 遊戲 |
-|---|---|---|---|---|
-| `story.quests.*.stages.*.prologue.scene` | `systems/story` | 1 | 字串 "x" | preserved |
-| `story.quests.*.stages.*.prologue.scene` | `systems/story` | 1 | null | preserved |
-| `story.quests.*.prologue.scenes.*.id` | `systems/story` | 1 | 字串 "x" | preserved |
-| `skillSystem.definitions.*.powerPerLevel` | `combat/skills` | 0 | 字串 "x" | preserved |
-| `skillSystem.definitions.*.powerPerLevel` | `combat/skills` | 0 | null | preserved |
-| `skillSystem.definitions.*.hitCount` | `combat/skills` | 1 | 字串 "x" | preserved |
-| `skillSystem.definitions.*.hitCount` | `combat/skills` | 1 | null | preserved |
-| `skillSystem.definitions.*.procChancePerLevel` | `combat/skills` | 0 | null | preserved |
-| `skillSystem.definitions.*.statusMaxTargets` | `combat/skills` | 3 | 字串 "x" | preserved |
-| `skillSystem.definitions.*.statusMaxTargets` | `combat/skills` | 3 | null | preserved |
-
-## 沒有錯誤但值被改變（27）
+## 沒有錯誤但值被改變（28）
 
 | 欄位 | 模組 | 原值 | 編輯 | 工作台 | 驗證器 | 遊戲 |
 |---|---|---|---|---|---|---|
 | `balance.affixes.poolBySlotRank.*.*.*.max` | `equipment/affix-pools` | 1 | 整數加 0.5 | preserved | 改為 2 |  |
-| `equipmentForms.*.*.*.fixedEffects.*.value` | `equipment/forms` | 5 | 字串 "x" | 改為 0 | 改為 0 |  |
+| `equipmentForms.*.*.*.fixedEffects.*.value` | `equipment/forms` | 0 | 字串 "x" | 改為 0（還原） | 改為 0（還原） |  |
 | `balanceSettings.skills.mastery.xpBase` | `combat/skill-settings` | 8 | 0 | 改為 1 | 改為 1 |  |
 | `balanceSettings.skills.mastery.xpBase` | `combat/skill-settings` | 8 | -1 | 改為 1 | 改為 1 |  |
 | `balanceSettings.skills.mastery.xpLinear` | `combat/skill-settings` | 5 | -1 | 改為 0 | 改為 0 |  |
@@ -59,8 +44,9 @@
 | `statusDefinitions.*.uses` | `combat/statuses` | 1 | 1e12 | 改為 99 | 改為 99 |  |
 | `statusDefinitions.*.uses` | `combat/statuses` | 1 | 整數加 0.5 | 改為 2 | 改為 2 |  |
 | `starterPacks.*.*.growth.startLevel` | `items/starter-packs` | 1 | 整數加 0.5 | 改為 1（還原） | 改為 1（還原） |  |
+| `skillSystem.clearingSkillsVersion` | `combat/skill-system` | 1 | 0 | preserved | 改為 1（還原） |  |
 
-## 工作台保留、驗證器拒絕（238）
+## 工作台保留、驗證器拒絕（307）
 
 | 欄位 | 模組 | 原值 | 編輯 | 驗證器 | 遊戲 |
 |---|---|---|---|---|---|
@@ -77,9 +63,6 @@
 | `balance.combat.elementMultipliers.weak` | `equipment/affix-pools` | 0.85 | 字串 "x" | 拒絕：balance  balance.combat.elementMultipliers.weak：型別必須為 number |  |
 | `balance.combat.elementMultipliers.weak` | `equipment/affix-pools` | 0.85 | null | 拒絕：balance  balance.combat.elementMultipliers.weak：此欄位不可為 null |  |
 | `balance.combat.statCaps.pierce` | `equipment/affix-pools` | 30 | 1e12 | 拒絕：statCaps.pierce 必須介於 0~10000 |  |
-| `balance.combat.minimumActiveCooldown` | `equipment/affix-pools` | 1 | -1 | 拒絕：minimumActiveCooldown 無效 |  |
-| `balance.combat.minimumActiveCooldown` | `equipment/affix-pools` | 1 | 字串 "x" | 拒絕：balance  balance.combat.minimumActiveCooldown：型別必須為 number |  |
-| `balance.combat.minimumActiveCooldown` | `equipment/affix-pools` | 1 | null | 拒絕：balance  balance.combat.minimumActiveCooldown：此欄位不可為 null |  |
 | `balance.affixes.qualityMultiplier.normal` | `equipment/affix-pools` | 1 | 字串 "x" | 拒絕：balance  balance.affixes.qualityMultiplier.normal：型別必須為 number |  |
 | `balance.affixes.qualityMultiplier.normal` | `equipment/affix-pools` | 1 | null | 拒絕：balance  balance.affixes.qualityMultiplier.normal：此欄位不可為 null |  |
 | `balance.affixes.qualityMultiplier.fine` | `equipment/affix-pools` | 1.4 | 字串 "x" | 拒絕：balance  balance.affixes.qualityMultiplier.fine：型別必須為 number |  |
@@ -103,12 +86,14 @@
 | `balance.affixes.baseValues.attackPerTier.max` | `equipment/affix-pools` | 1 | 字串 "x" | 拒絕：balance  balance.affixes.baseValues.attackPerTier.max：型別必須為 number |  |
 | `balance.affixes.baseValues.attackPerTier.max` | `equipment/affix-pools` | 1 | null | 拒絕：balance  balance.affixes.baseValues.attackPerTier.max：此欄位不可為 null |  |
 | `balance.affixes.baseValues.hpPerTier.min` | `equipment/affix-pools` | 1 | -1 | 拒絕：baseValues.hpPerTier 範圍無效 |  |
+| `balance.affixes.baseValues.hpPerTier.min` | `equipment/affix-pools` | 1 | 1e12 | 拒絕：baseValues.hpPerTier 範圍無效 |  |
 | `balance.affixes.baseValues.hpPerTier.min` | `equipment/affix-pools` | 1 | 字串 "x" | 拒絕：balance  balance.affixes.baseValues.hpPerTier.min：型別必須為 number |  |
 | `balance.affixes.baseValues.hpPerTier.min` | `equipment/affix-pools` | 1 | null | 拒絕：balance  balance.affixes.baseValues.hpPerTier.min：此欄位不可為 null |  |
 | `balance.affixes.baseValues.hpPerTier.max` | `equipment/affix-pools` | 3 | -1 | 拒絕：baseValues.hpPerTier 範圍無效 |  |
 | `balance.affixes.baseValues.hpPerTier.max` | `equipment/affix-pools` | 3 | 字串 "x" | 拒絕：balance  balance.affixes.baseValues.hpPerTier.max：型別必須為 number |  |
 | `balance.affixes.baseValues.hpPerTier.max` | `equipment/affix-pools` | 3 | null | 拒絕：balance  balance.affixes.baseValues.hpPerTier.max：此欄位不可為 null |  |
 | `balance.affixes.baseValues.defensePerTier.min` | `equipment/affix-pools` | 0 | -1 | 拒絕：baseValues.defensePerTier 範圍無效 |  |
+| `balance.affixes.baseValues.defensePerTier.min` | `equipment/affix-pools` | 0 | 1e12 | 拒絕：baseValues.defensePerTier 範圍無效 |  |
 | `balance.affixes.baseValues.defensePerTier.min` | `equipment/affix-pools` | 0 | 字串 "x" | 拒絕：balance  balance.affixes.baseValues.defensePerTier.min：型別必須為 number |  |
 | `balance.affixes.baseValues.defensePerTier.min` | `equipment/affix-pools` | 0 | null | 拒絕：balance  balance.affixes.baseValues.defensePerTier.min：此欄位不可為 null |  |
 | `balance.affixes.baseValues.defensePerTier.max` | `equipment/affix-pools` | 1 | -1 | 拒絕：baseValues.defensePerTier 範圍無效 |  |
@@ -225,10 +210,19 @@
 | `balance.affixes.rerollCost.dustPerRoll` | `equipment/affix-pools` | 10 | -1 | 拒絕：rerollCost 不可為負數 |  |
 | `balance.affixes.rerollCost.dustPerRoll` | `equipment/affix-pools` | 10 | 字串 "x" | 拒絕：balance  balance.affixes.rerollCost.dustPerRoll：型別必須為 number |  |
 | `balance.affixes.rerollCost.dustPerRoll` | `equipment/affix-pools` | 10 | null | 拒絕：balance  balance.affixes.rerollCost.dustPerRoll：此欄位不可為 null |  |
+| `balance.affixes.poolBySlotRank.*.*.*.min` | `equipment/affix-pools` | 1 | 整數加 0.5 | 拒絕：詞條池數值必須至少為 1，且最大值不可小於最小值：0-0-0 |  |
 | `balance.affixes.poolBySlotRank.*.*.*.skill` | `equipment/affix-pools` | -1 | null | 拒絕：balance  balance.affixes.poolBySlotRank.0.1.4.skill：此欄位不可為 null |  |
 | `classes.*.initialStats.def` | `characters/classes` | 6 | null | 拒絕：職業  classes.0.initialStats.def：此欄位不可為 null |  |
 | `classes.*.initialStats.crit` | `characters/classes` | 0.07 | null | 拒絕：職業  classes.0.initialStats.crit：此欄位不可為 null |  |
 | `classes.*.initialStats.critDamage` | `characters/classes` | 1.5 | null | 拒絕：職業  classes.0.initialStats.critDamage：此欄位不可為 null |  |
+| `balanceSettings.skills.gems.dustUpgrade.multiplier` | `combat/skill-settings` | 1.5 | 0 | 拒絕：寶石粉塵升級倍率必須大於 0 |  |
+| `balanceSettings.skills.gems.dustUpgrade.multiplier` | `combat/skill-settings` | 1.5 | -1 | 拒絕：寶石粉塵升級倍率必須大於 0 |  |
+| `balanceSettings.skills.gems.dustUpgrade.multiplier` | `combat/skill-settings` | 1.5 | 1e12 | 拒絕：寶石粉塵升級倍率必須大於 0 |  |
+| `balanceSettings.skills.gems.dustUpgrade.baseDustByTargetTier.*` | `combat/skill-settings` | 0 | -1 | 拒絕：寶石粉塵升級成本基準必須是 3 個非負數 |  |
+| `balanceSettings.skills.gems.dustUpgrade.baseDustByTargetTier.*` | `combat/skill-settings` | 0 | 1e12 | 拒絕：寶石粉塵升級成本基準必須是 3 個非負數 |  |
+| `balanceSettings.skills.gems.dustSalvage.dustByTier.*` | `combat/skill-settings` | 10 | -1 | 拒絕：寶石分解粉塵必須是 3 個非負整數 |  |
+| `balanceSettings.skills.gems.dustSalvage.dustByTier.*` | `combat/skill-settings` | 10 | 1e12 | 拒絕：寶石分解粉塵必須是 3 個非負整數 |  |
+| `balanceSettings.skills.gems.dustSalvage.dustByTier.*` | `combat/skill-settings` | 10 | 整數加 0.5 | 拒絕：寶石分解粉塵必須是 3 個非負整數 |  |
 | `balanceSettings.skills.mastery.classBonus.*.hp` | `combat/skill-settings` | 2 | 字串 "x" | 拒絕：平衡設定  balanceSettings.skills.mastery.classBonus.0.hp：型別必須為 number |  |
 | `balanceSettings.skills.mastery.classBonus.*.hp` | `combat/skill-settings` | 2 | null | 拒絕：平衡設定  balanceSettings.skills.mastery.classBonus.0.hp：此欄位不可為 null |  |
 | `balanceSettings.skills.mastery.classBonus.*.atk` | `combat/skill-settings` | 0.2 | 字串 "x" | 拒絕：平衡設定  balanceSettings.skills.mastery.classBonus.0.atk：型別必須為 number |  |
@@ -258,6 +252,13 @@
 | `balanceSettings.equipment.maxLevel` | `equipment/settings` | 60 | 0 | 拒絕：裝備等級上限設定無效 |  |
 | `balanceSettings.equipment.maxLevel` | `equipment/settings` | 60 | 1e12 | 拒絕：裝備等級上限設定無效 |  |
 | `balanceSettings.equipment.maxLevel` | `equipment/settings` | 60 | 整數加 0.5 | 拒絕：裝備等級上限設定無效 |  |
+| `balanceSettings.equipment.exclusiveEnhance.quantityByLevel.*` | `equipment/settings` | 1 | -1 | 拒絕：專屬素材消耗量必須是 0～9999 的整數陣列 |  |
+| `balanceSettings.equipment.exclusiveEnhance.quantityByLevel.*` | `equipment/settings` | 1 | 1e12 | 拒絕：專屬素材消耗量必須是 0～9999 的整數陣列 |  |
+| `balanceSettings.equipment.exclusiveEnhance.quantityByLevel.*` | `equipment/settings` | 1 | 整數加 0.5 | 拒絕：專屬素材消耗量必須是 0～9999 的整數陣列 |  |
+| `balanceSettings.equipment.dropLevelGap.freeLevels` | `equipment/settings` | 5 | -1 | 拒絕：裝備掉落等級差設定無效 |  |
+| `balanceSettings.equipment.dropLevelGap.penaltyPerLevel` | `equipment/settings` | 0.4 | -1 | 拒絕：裝備掉落等級差設定無效 |  |
+| `balanceSettings.equipment.dropLevelGap.minimumMultiplier` | `equipment/settings` | 0.05 | -1 | 拒絕：裝備掉落等級差設定無效 |  |
+| `balanceSettings.equipment.dropLevelGap.minimumMultiplier` | `equipment/settings` | 0.05 | 1e12 | 拒絕：裝備掉落等級差設定無效 |  |
 | `balanceSettings.monsters.kindMultipliers.eliteDefense` | `world/monsters` | 1.43 | 0 | 拒絕：精英／BOSS 防禦倍率必須大於 0 |  |
 | `balanceSettings.monsters.kindMultipliers.eliteDefense` | `world/monsters` | 1.43 | -1 | 拒絕：精英／BOSS 防禦倍率必須大於 0 |  |
 | `balanceSettings.monsters.kindMultipliers.bossDefense` | `world/monsters` | 1.2 | 0 | 拒絕：精英／BOSS 防禦倍率必須大於 0 |  |
@@ -268,8 +269,6 @@
 | `balanceSettings.difficulty.modes.*.gemChance.*` | `world/difficulty` | 0.044 | 1e12 | 拒絕：難度掉落率需介於 0~1 |  |
 | `balanceSettings.difficulty.materialChance.*` | `world/difficulty` | 0.025 | -1 | 拒絕：素材掉落率需介於 0~1 |  |
 | `balanceSettings.difficulty.materialChance.*` | `world/difficulty` | 0.025 | 1e12 | 拒絕：素材掉落率需介於 0~1 |  |
-| `balanceSettings.rewards.ore.chanceFactor` | `systems/rewards` | 0.7 | -1 | 拒絕：平衡設定機率需介於 0~1：rewards.ore.chanceFactor |  |
-| `balanceSettings.rewards.ore.chanceFactor` | `systems/rewards` | 0.7 | 1e12 | 拒絕：平衡設定機率需介於 0~1：rewards.ore.chanceFactor |  |
 | `balanceSettings.rewards.ether.eliteBase` | `systems/rewards` | 0.01 | -1 | 拒絕：平衡設定機率需介於 0~1：rewards.ether.eliteBase |  |
 | `balanceSettings.rewards.ether.eliteBase` | `systems/rewards` | 0.01 | 1e12 | 拒絕：平衡設定機率需介於 0~1：rewards.ether.eliteBase |  |
 | `balanceSettings.rewards.ether.elitePerTier` | `systems/rewards` | 0.004 | -1 | 拒絕：平衡設定機率需介於 0~1：rewards.ether.elitePerTier |  |
@@ -278,32 +277,88 @@
 | `balanceSettings.rewards.ether.eliteCap` | `systems/rewards` | 0.06 | 1e12 | 拒絕：平衡設定機率需介於 0~1：rewards.ether.eliteCap |  |
 | `balanceSettings.rewards.ether.bossRepeat` | `systems/rewards` | 0.01 | -1 | 拒絕：平衡設定機率需介於 0~1：rewards.ether.bossRepeat |  |
 | `balanceSettings.rewards.ether.bossRepeat` | `systems/rewards` | 0.01 | 1e12 | 拒絕：平衡設定機率需介於 0~1：rewards.ether.bossRepeat |  |
+| `balanceSettings.rewards.ether.firstBossMax` | `systems/rewards` | 2 | -1 | 拒絕：首次 BOSS 以太鍛鐵範圍無效 |  |
+| `balanceSettings.inventory.capacities.equipment` | `meta/balance-settings` | 100 | 0 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：equipment |  |
+| `balanceSettings.inventory.capacities.equipment` | `meta/balance-settings` | 100 | -1 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：equipment |  |
+| `balanceSettings.inventory.capacities.equipment` | `meta/balance-settings` | 100 | 1e12 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：equipment |  |
+| `balanceSettings.inventory.capacities.equipment` | `meta/balance-settings` | 100 | 整數加 0.5 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：equipment |  |
+| `balanceSettings.inventory.capacities.token` | `meta/balance-settings` | 100 | 0 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：token |  |
+| `balanceSettings.inventory.capacities.token` | `meta/balance-settings` | 100 | -1 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：token |  |
+| `balanceSettings.inventory.capacities.token` | `meta/balance-settings` | 100 | 1e12 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：token |  |
+| `balanceSettings.inventory.capacities.token` | `meta/balance-settings` | 100 | 整數加 0.5 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：token |  |
+| `balanceSettings.inventory.capacities.gem` | `meta/balance-settings` | 100 | 0 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：gem |  |
+| `balanceSettings.inventory.capacities.gem` | `meta/balance-settings` | 100 | -1 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：gem |  |
+| `balanceSettings.inventory.capacities.gem` | `meta/balance-settings` | 100 | 1e12 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：gem |  |
+| `balanceSettings.inventory.capacities.gem` | `meta/balance-settings` | 100 | 整數加 0.5 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：gem |  |
+| `balanceSettings.inventory.capacities.material` | `meta/balance-settings` | 100 | 0 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：material |  |
+| `balanceSettings.inventory.capacities.material` | `meta/balance-settings` | 100 | -1 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：material |  |
+| `balanceSettings.inventory.capacities.material` | `meta/balance-settings` | 100 | 1e12 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：material |  |
+| `balanceSettings.inventory.capacities.material` | `meta/balance-settings` | 100 | 整數加 0.5 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：material |  |
+| `balanceSettings.inventory.capacities.consumable` | `meta/balance-settings` | 100 | 0 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：consumable |  |
+| `balanceSettings.inventory.capacities.consumable` | `meta/balance-settings` | 100 | -1 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：consumable |  |
+| `balanceSettings.inventory.capacities.consumable` | `meta/balance-settings` | 100 | 1e12 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：consumable |  |
+| `balanceSettings.inventory.capacities.consumable` | `meta/balance-settings` | 100 | 整數加 0.5 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：consumable |  |
+| `balanceSettings.inventory.capacities.special` | `meta/balance-settings` | 100 | 0 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：special |  |
+| `balanceSettings.inventory.capacities.special` | `meta/balance-settings` | 100 | -1 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：special |  |
+| `balanceSettings.inventory.capacities.special` | `meta/balance-settings` | 100 | 1e12 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：special |  |
+| `balanceSettings.inventory.capacities.special` | `meta/balance-settings` | 100 | 整數加 0.5 | 拒絕：背包分頁開放格數必須是 1～3000 的整數（不可超過格數上限）：special |  |
+| `balanceSettings.inventory.stackLimits.gem` | `meta/balance-settings` | 99 | 0 | 拒絕：堆疊上限必須是 1～1000000000 的整數：gem |  |
+| `balanceSettings.inventory.stackLimits.gem` | `meta/balance-settings` | 99 | -1 | 拒絕：堆疊上限必須是 1～1000000000 的整數：gem |  |
+| `balanceSettings.inventory.stackLimits.gem` | `meta/balance-settings` | 99 | 1e12 | 拒絕：堆疊上限必須是 1～1000000000 的整數：gem |  |
+| `balanceSettings.inventory.stackLimits.gem` | `meta/balance-settings` | 99 | 整數加 0.5 | 拒絕：堆疊上限必須是 1～1000000000 的整數：gem |  |
+| `balanceSettings.inventory.stackLimits.monsterMaterial` | `meta/balance-settings` | 999 | 0 | 拒絕：堆疊上限必須是 1～1000000000 的整數：monsterMaterial |  |
+| `balanceSettings.inventory.stackLimits.monsterMaterial` | `meta/balance-settings` | 999 | -1 | 拒絕：堆疊上限必須是 1～1000000000 的整數：monsterMaterial |  |
+| `balanceSettings.inventory.stackLimits.monsterMaterial` | `meta/balance-settings` | 999 | 1e12 | 拒絕：堆疊上限必須是 1～1000000000 的整數：monsterMaterial |  |
+| `balanceSettings.inventory.stackLimits.monsterMaterial` | `meta/balance-settings` | 999 | 整數加 0.5 | 拒絕：堆疊上限必須是 1～1000000000 的整數：monsterMaterial |  |
+| `balanceSettings.inventory.stackLimits.enhancementMaterial` | `meta/balance-settings` | 999 | 0 | 拒絕：堆疊上限必須是 1～1000000000 的整數：enhancementMaterial |  |
+| `balanceSettings.inventory.stackLimits.enhancementMaterial` | `meta/balance-settings` | 999 | -1 | 拒絕：堆疊上限必須是 1～1000000000 的整數：enhancementMaterial |  |
+| `balanceSettings.inventory.stackLimits.enhancementMaterial` | `meta/balance-settings` | 999 | 1e12 | 拒絕：堆疊上限必須是 1～1000000000 的整數：enhancementMaterial |  |
+| `balanceSettings.inventory.stackLimits.enhancementMaterial` | `meta/balance-settings` | 999 | 整數加 0.5 | 拒絕：堆疊上限必須是 1～1000000000 的整數：enhancementMaterial |  |
+| `balanceSettings.inventory.stackLimits.material` | `meta/balance-settings` | 999 | 0 | 拒絕：堆疊上限必須是 1～1000000000 的整數：material |  |
+| `balanceSettings.inventory.stackLimits.material` | `meta/balance-settings` | 999 | -1 | 拒絕：堆疊上限必須是 1～1000000000 的整數：material |  |
+| `balanceSettings.inventory.stackLimits.material` | `meta/balance-settings` | 999 | 1e12 | 拒絕：堆疊上限必須是 1～1000000000 的整數：material |  |
+| `balanceSettings.inventory.stackLimits.material` | `meta/balance-settings` | 999 | 整數加 0.5 | 拒絕：堆疊上限必須是 1～1000000000 的整數：material |  |
+| `balanceSettings.inventory.stackLimits.rareMaterial` | `meta/balance-settings` | 999 | 0 | 拒絕：堆疊上限必須是 1～1000000000 的整數：rareMaterial |  |
+| `balanceSettings.inventory.stackLimits.rareMaterial` | `meta/balance-settings` | 999 | -1 | 拒絕：堆疊上限必須是 1～1000000000 的整數：rareMaterial |  |
+| `balanceSettings.inventory.stackLimits.rareMaterial` | `meta/balance-settings` | 999 | 1e12 | 拒絕：堆疊上限必須是 1～1000000000 的整數：rareMaterial |  |
+| `balanceSettings.inventory.stackLimits.rareMaterial` | `meta/balance-settings` | 999 | 整數加 0.5 | 拒絕：堆疊上限必須是 1～1000000000 的整數：rareMaterial |  |
+| `balanceSettings.inventory.stackLimits.consumable` | `meta/balance-settings` | 99 | 0 | 拒絕：堆疊上限必須是 1～1000000000 的整數：consumable |  |
+| `balanceSettings.inventory.stackLimits.consumable` | `meta/balance-settings` | 99 | -1 | 拒絕：堆疊上限必須是 1～1000000000 的整數：consumable |  |
+| `balanceSettings.inventory.stackLimits.consumable` | `meta/balance-settings` | 99 | 1e12 | 拒絕：堆疊上限必須是 1～1000000000 的整數：consumable |  |
+| `balanceSettings.inventory.stackLimits.consumable` | `meta/balance-settings` | 99 | 整數加 0.5 | 拒絕：堆疊上限必須是 1～1000000000 的整數：consumable |  |
+| `balanceSettings.inventory.stackLimits.special` | `meta/balance-settings` | 999 | 0 | 拒絕：堆疊上限必須是 1～1000000000 的整數：special |  |
+| `balanceSettings.inventory.stackLimits.special` | `meta/balance-settings` | 999 | -1 | 拒絕：堆疊上限必須是 1～1000000000 的整數：special |  |
+| `balanceSettings.inventory.stackLimits.special` | `meta/balance-settings` | 999 | 1e12 | 拒絕：堆疊上限必須是 1～1000000000 的整數：special |  |
+| `balanceSettings.inventory.stackLimits.special` | `meta/balance-settings` | 999 | 整數加 0.5 | 拒絕：堆疊上限必須是 1～1000000000 的整數：special |  |
+| `balanceSettings.inventory.stackLimits.questItem` | `meta/balance-settings` | 999 | 0 | 拒絕：堆疊上限必須是 1～1000000000 的整數：questItem |  |
+| `balanceSettings.inventory.stackLimits.questItem` | `meta/balance-settings` | 999 | -1 | 拒絕：堆疊上限必須是 1～1000000000 的整數：questItem |  |
+| `balanceSettings.inventory.stackLimits.questItem` | `meta/balance-settings` | 999 | 1e12 | 拒絕：堆疊上限必須是 1～1000000000 的整數：questItem |  |
+| `balanceSettings.inventory.stackLimits.questItem` | `meta/balance-settings` | 999 | 整數加 0.5 | 拒絕：堆疊上限必須是 1～1000000000 的整數：questItem |  |
+| `balanceSettings.drops.entries.*.pool.*.weight` | `world/drops` | 1 | 0 | 拒絕：掉落池項目無效或重複：gear_pool_map0_mob0_normal |  |
+| `balanceSettings.drops.entries.*.pool.*.weight` | `world/drops` | 1 | 1e12 | 拒絕：掉落池項目無效或重複：gear_pool_map0_mob0_normal |  |
 | `companionSettings.activeLimit` | `characters/companion-settings` | 6 | null | 拒絕：夥伴  companionSettings.activeLimit：此欄位不可為 null |  |
 | `companionSettings.ratings.maxBaseGapPercent` | `characters/companion-settings` | 20 | null | 拒絕：夥伴  companionSettings.ratings.maxBaseGapPercent：此欄位不可為 null |  |
 | `companionSettings.ratings.maxGrowthGapPercent` | `characters/companion-settings` | 13 | null | 拒絕：夥伴  companionSettings.ratings.maxGrowthGapPercent：此欄位不可為 null |  |
-| `skillSystem.definitions.*.unlockConditions.classMasteryLevel` | `combat/skills` | 0 | null | 拒絕：skillSystem  skillSystem.definitions.0.unlockConditions.classMasteryLevel：此欄位不可為 null |  |
-| `skillSystem.definitions.*.bossDuration` | `combat/skills` | 1 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.6.bossDuration：型別必須為 number |  |
-| `skillSystem.definitions.*.bossDuration` | `combat/skills` | 1 | null | 拒絕：skillSystem  skillSystem.definitions.6.bossDuration：此欄位不可為 null |  |
-| `skillSystem.definitions.*.slowPct` | `combat/skills` | 0.3 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.6.slowPct：型別必須為 number |  |
-| `skillSystem.definitions.*.slowPct` | `combat/skills` | 0.3 | null | 拒絕：skillSystem  skillSystem.definitions.6.slowPct：此欄位不可為 null |  |
-| `skillSystem.definitions.*.basicAttackBonus` | `combat/skills` | 0.2 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.6.basicAttackBonus：型別必須為 number |  |
-| `skillSystem.definitions.*.basicAttackBonus` | `combat/skills` | 0.2 | null | 拒絕：skillSystem  skillSystem.definitions.6.basicAttackBonus：此欄位不可為 null |  |
-| `skillSystem.definitions.*.skipChance` | `combat/skills` | 0.3 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.6.skipChance：型別必須為 number |  |
-| `skillSystem.definitions.*.skipChance` | `combat/skills` | 0.3 | null | 拒絕：skillSystem  skillSystem.definitions.6.skipChance：此欄位不可為 null |  |
-| `skillSystem.definitions.*.bossSkipChance` | `combat/skills` | 0.15 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.6.bossSkipChance：型別必須為 number |  |
-| `skillSystem.definitions.*.bossSkipChance` | `combat/skills` | 0.15 | null | 拒絕：skillSystem  skillSystem.definitions.6.bossSkipChance：此欄位不可為 null |  |
-| `skillSystem.definitions.*.damageReduction` | `combat/skills` | 0.2 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.6.damageReduction：型別必須為 number |  |
-| `skillSystem.definitions.*.damageReduction` | `combat/skills` | 0.2 | null | 拒絕：skillSystem  skillSystem.definitions.6.damageReduction：此欄位不可為 null |  |
-| `skillSystem.definitions.*.trapHp` | `combat/skills` | 1 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.6.trapHp：型別必須為 number |  |
-| `skillSystem.definitions.*.trapHp` | `combat/skills` | 1 | null | 拒絕：skillSystem  skillSystem.definitions.6.trapHp：此欄位不可為 null |  |
+| `story.quests.*.stages.*.prologue.scene` | `systems/story` | 1 | 字串 "x" | 拒絕：委託／支線  story.quests.1.stages.0.prologue.scene：委託／支線：型別必須為 number |  |
+| `story.quests.*.stages.*.prologue.scene` | `systems/story` | 1 | null | 拒絕：委託／支線  story.quests.1.stages.0.prologue.scene：委託／支線：此欄位不可為 null |  |
+| `story.quests.*.prologue.scenes.*.id` | `systems/story` | 1 | 字串 "x" | 拒絕：委託／支線  story.quests.1.prologue.scenes.0.id：委託／支線：型別必須為 number |  |
 | `skillSystem.definitions.*.sources.*.companionId` | `combat/skills` | 10 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.7.sources.0.companionId：型別必須為 number |  |
 | `skillSystem.definitions.*.sources.*.companionId` | `combat/skills` | 10 | null | 拒絕：skillSystem  skillSystem.definitions.7.sources.0.companionId：此欄位不可為 null |  |
 | `skillSystem.definitions.*.level` | `combat/skills` | 0 | -1 | 拒絕：輔助技能回合／精通等級無效：0-0 |  |
 | `skillSystem.definitions.*.level` | `combat/skills` | 0 | 整數加 0.5 | 拒絕：輔助技能回合／精通等級無效：0-0 |  |
-| `skillSystem.definitions.*.level` | `combat/skills` | 0 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.35.level：型別必須為 number |  |
-| `skillSystem.definitions.*.level` | `combat/skills` | 0 | null | 拒絕：skillSystem  skillSystem.definitions.35.level：此欄位不可為 null |  |
+| `skillSystem.definitions.*.level` | `combat/skills` | 0 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.10.level：型別必須為 number |  |
+| `skillSystem.definitions.*.level` | `combat/skills` | 0 | null | 拒絕：skillSystem  skillSystem.definitions.10.level：此欄位不可為 null |  |
+| `skillSystem.definitions.*.hitCount` | `combat/skills` | 1 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.57.hitCount：型別必須為 number |  |
+| `skillSystem.definitions.*.hitCount` | `combat/skills` | 1 | null | 拒絕：skillSystem  skillSystem.definitions.57.hitCount：此欄位不可為 null |  |
+| `skillSystem.definitions.*.procChancePerLevel` | `combat/skills` | 0 | null | 拒絕：skillSystem  skillSystem.definitions.69.procChancePerLevel：此欄位不可為 null |  |
+| `skillSystem.definitions.*.statusMaxTargets` | `combat/skills` | 3 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.73.statusMaxTargets：型別必須為 number |  |
+| `skillSystem.definitions.*.statusMaxTargets` | `combat/skills` | 3 | null | 拒絕：skillSystem  skillSystem.definitions.73.statusMaxTargets：此欄位不可為 null |  |
+| `skillSystem.definitions.*.summonCount` | `combat/skills` | 2 | 字串 "x" | 拒絕：skillSystem  skillSystem.definitions.81.summonCount：型別必須為 number |  |
+| `skillSystem.definitions.*.summonCount` | `combat/skills` | 2 | null | 拒絕：skillSystem  skillSystem.definitions.81.summonCount：此欄位不可為 null |  |
+| `skillSystem.clearingSkillsVersion` | `combat/skill-system` | 1 | 字串 "x" | 拒絕：skillSystem  skillSystem.clearingSkillsVersion：型別必須為 number |  |
+| `skillSystem.clearingSkillsVersion` | `combat/skill-system` | 1 | null | 拒絕：skillSystem  skillSystem.clearingSkillsVersion：此欄位不可為 null |  |
 
-## 工作台較嚴格（99）
+## 工作台較嚴格（71）
 
 | 欄位 | 模組 | 原值 | 編輯 | 工作台 |
 |---|---|---|---|---|
@@ -317,7 +372,6 @@
 | `items.*.bonusPercent` | `items/items` | 100 | 整數加 0.5 | 拒絕：限時增益百分比必須為正整數：exp_100_30m |
 | `items.*.cooldown` | `items/items` | 2 | 1e12 | 拒絕：治療藥水 heal_small 的冷卻必須是 0~99 的整數自身回合。 |
 | `items.*.cooldown` | `items/items` | 2 | 整數加 0.5 | 改為 3 |
-| `balanceSettings.equipment.baseStats.weaponAttackPerTier` | `equipment/settings` | 3 | 1e12 | 拒絕：戰士新手禮包「武器」的基礎攻擊無效。 |
 | `balanceSettings.monsters.catalog.*.combatStats.crit` | `world/monsters` | 0 | -1 | 改為 0（還原） |
 | `balanceSettings.monsters.catalog.*.combatStats.critDamage` | `world/monsters` | 1.5 | 0 | 改為 1 |
 | `balanceSettings.monsters.catalog.*.combatStats.critDamage` | `world/monsters` | 1.5 | -1 | 改為 1 |
@@ -347,65 +401,38 @@
 | `balanceSettings.monsters.catalog.*.bossStageOrder` | `world/monsters` | 10 | -1 | 改為 10（還原） |
 | `balanceSettings.monsters.catalog.*.bossStageOrder` | `world/monsters` | 10 | 1e12 | 改為 999 |
 | `balanceSettings.monsters.catalog.*.bossStageOrder` | `world/monsters` | 10 | 整數加 0.5 | 改為 10（還原） |
-| `balanceSettings.rewards.regionVouchers.ticketMinutes` | `systems/rewards` | 30 | 字串 "x" | 改為 30（還原） |
-| `balanceSettings.rewards.regionVouchers.ticketMinutes` | `systems/rewards` | 30 | null | 改為 30（還原） |
-| `balanceSettings.rewards.regionVouchers.sampleMinutes` | `systems/rewards` | 30 | 字串 "x" | 改為 30（還原） |
-| `balanceSettings.rewards.regionVouchers.sampleMinutes` | `systems/rewards` | 30 | null | 改為 30（還原） |
-| `balanceSettings.rewards.regionVouchers.maxGapMinutes` | `systems/rewards` | 10 | 字串 "x" | 改為 10（還原） |
-| `balanceSettings.rewards.regionVouchers.maxGapMinutes` | `systems/rewards` | 10 | null | 改為 10（還原） |
-| `balanceSettings.rewards.regionVouchers.averageMinutes` | `systems/rewards` | 180 | 字串 "x" | 改為 180（還原） |
-| `balanceSettings.rewards.regionVouchers.averageMinutes` | `systems/rewards` | 180 | null | 改為 180（還原） |
-| `balanceSettings.maps.levelRanges.*.min` | `world/maps` | 1 | 0 | 改為 1（還原） |
-| `balanceSettings.maps.levelRanges.*.min` | `world/maps` | 1 | -1 | 改為 1（還原） |
-| `balanceSettings.maps.levelRanges.*.min` | `world/maps` | 1 | 1e12 | 改為 1（還原） |
-| `balanceSettings.maps.levelRanges.*.min` | `world/maps` | 1 | 整數加 0.5 | 改為 1（還原） |
 | `balanceSettings.maps.catalog.*.min` | `world/maps` | 1 | 整數加 0.5 | 改為 2 |
 | `balanceSettings.maps.catalog.*.max` | `world/maps` | 5 | 整數加 0.5 | 改為 6 |
 | `balanceSettings.maps.catalog.*.family` | `world/maps` | 0 | 整數加 0.5 | 改為 0（還原） |
 | `balanceSettings.maps.catalog.*.recommendedGearLevel` | `world/maps` | 5 | 0 | 改為 5（還原） |
 | `balanceSettings.maps.catalog.*.recommendedGearLevel` | `world/maps` | 5 | -1 | 改為 5（還原） |
 | `balanceSettings.maps.catalog.*.recommendedGearLevel` | `world/maps` | 5 | 整數加 0.5 | 改為 5（還原） |
-| `equipmentPowerSystem.prefixes.*.tierMin` | `equipment/power-system` | 1 | 0 | 改為 1（還原） |
-| `equipmentPowerSystem.prefixes.*.tierMin` | `equipment/power-system` | 1 | -1 | 改為 1（還原） |
-| `equipmentPowerSystem.prefixes.*.tierMin` | `equipment/power-system` | 1 | 1e12 | 改為 10 |
-| `equipmentPowerSystem.prefixes.*.tierMin` | `equipment/power-system` | 1 | 整數加 0.5 | 改為 2 |
-| `equipmentPowerSystem.prefixes.*.tierMax` | `equipment/power-system` | 10 | 0 | 改為 1 |
-| `equipmentPowerSystem.prefixes.*.tierMax` | `equipment/power-system` | 10 | -1 | 改為 1 |
-| `equipmentPowerSystem.prefixes.*.tierMax` | `equipment/power-system` | 10 | 1e12 | 改為 10（還原） |
-| `equipmentPowerSystem.prefixes.*.tierMax` | `equipment/power-system` | 10 | 整數加 0.5 | 改為 10（還原） |
-| `equipmentPowerSystem.prefixes.*.weight` | `equipment/power-system` | 1 | 1e12 | 改為 100 |
-| `equipmentPowerSystem.prefixes.*.slots.*` | `equipment/power-system` | 0 | -1 | 改為 0（還原） |
-| `equipmentPowerSystem.prefixes.*.slots.*` | `equipment/power-system` | 0 | 1e12 | 改為 0（還原） |
-| `equipmentPowerSystem.prefixes.*.slots.*` | `equipment/power-system` | 0 | 整數加 0.5 | 改為 0（還原） |
-| `equipmentPowerSystem.suffixes.*.tierMin` | `equipment/power-system` | 1 | 0 | 改為 1（還原） |
-| `equipmentPowerSystem.suffixes.*.tierMin` | `equipment/power-system` | 1 | -1 | 改為 1（還原） |
-| `equipmentPowerSystem.suffixes.*.tierMin` | `equipment/power-system` | 1 | 1e12 | 改為 10 |
-| `equipmentPowerSystem.suffixes.*.tierMin` | `equipment/power-system` | 1 | 整數加 0.5 | 改為 2 |
-| `equipmentPowerSystem.suffixes.*.tierMax` | `equipment/power-system` | 10 | 0 | 改為 1 |
-| `equipmentPowerSystem.suffixes.*.tierMax` | `equipment/power-system` | 10 | -1 | 改為 1 |
-| `equipmentPowerSystem.suffixes.*.tierMax` | `equipment/power-system` | 10 | 1e12 | 改為 10（還原） |
-| `equipmentPowerSystem.suffixes.*.tierMax` | `equipment/power-system` | 10 | 整數加 0.5 | 改為 10（還原） |
-| `equipmentPowerSystem.suffixes.*.weight` | `equipment/power-system` | 1 | 1e12 | 改為 100 |
-| `equipmentPowerSystem.suffixes.*.slots.*` | `equipment/power-system` | 0 | -1 | 改為 0（還原） |
-| `equipmentPowerSystem.suffixes.*.slots.*` | `equipment/power-system` | 0 | 1e12 | 改為 0（還原） |
-| `equipmentPowerSystem.suffixes.*.slots.*` | `equipment/power-system` | 0 | 整數加 0.5 | 改為 0（還原） |
-| `equipmentPowerSystem.suffixes.*.effect.value` | `equipment/power-system` | 3 | -1 | 改為 0 |
-| `equipmentPowerSystem.suffixes.*.effect.value` | `equipment/power-system` | 3 | 1e12 | 改為 100 |
 | `equipmentPowerSystem.bossAffixes.*.effects.*.value` | `equipment/power-system` | 10 | 1e12 | 改為 500 |
-| `equipmentPowerSystem.strength.weightsByDifficulty.*.*` | `equipment/power-system` | 8 | 1e12 | 改為 1000000000 |
 | `equipmentPowerSystem.strength.legacyBossLevelBonus` | `equipment/power-system` | 7 | -1 | 改為 0 |
 | `equipmentPowerSystem.strength.legacyBossLevelBonus` | `equipment/power-system` | 7 | 1e12 | 改為 100 |
+| `equipmentPowerSystem.strength.weightsByDifficulty.*.*` | `equipment/power-system` | 8 | 1e12 | 改為 1000000000 |
 | `equipmentPowerSystem.rerollItem.sellPrice` | `equipment/power-system` | 80 | 1e12 | 改為 1000000000 |
 | `equipmentPowerSystem.rerollItem.shopPrice` | `equipment/power-system` | 650 | 0 | 改為 1 |
 | `equipmentPowerSystem.rerollItem.shopPrice` | `equipment/power-system` | 650 | -1 | 改為 1 |
 | `equipmentPowerSystem.rerollItem.shopPrice` | `equipment/power-system` | 650 | 1e12 | 改為 1000000000 |
 | `equipmentPowerSystem.rerollItem.shopPrice` | `equipment/power-system` | 650 | 整數加 0.5 | 改為 651 |
-| `statusDefinitions.*.modifiers.*.value` | `combat/statuses` | 0.3 | -1 | 拒絕：狀態 1：傷害擴散比例不可為負數 |
 | `statusDefinitions.*.timing.durationSeconds` | `combat/statuses` | 594 | null | 拒絕：狀態 pain-spread 的永久標記與 timing.durationSeconds 不一致；請於狀態秒數設定修正 |
+| `statusDefinitions.*.modifiers.*.value` | `combat/statuses` | 0.3 | -1 | 拒絕：狀態 1：傷害擴散比例不可為負數 |
 | `skillSystem.definitions.*.baseCritDamage` | `combat/skills` | 1.5 | 0 | 拒絕：技能 0-0 基礎暴擊傷害必須至少 1。 |
 | `skillSystem.definitions.*.baseCritDamage` | `combat/skills` | 1.5 | -1 | 拒絕：技能 0-0 基礎暴擊傷害必須至少 1。 |
 | `skillSystem.definitions.*.defensePenetration` | `combat/skills` | 0 | -1 | 拒絕：技能 0-0 固定防禦穿透必須為非負數。 |
-| `skillSystem.definitions.*.procChancePerLevel` | `combat/skills` | 0 | 字串 "x" | 拒絕：角色 0 技能 38 的逐技能觸發率必須介於 0~1。 |
+| `skillSystem.definitions.*.duration` | `combat/skills` | 3 | 整數加 0.5 | 改為 4 |
+| `skillSystem.definitions.*.bossDuration` | `combat/skills` | 1 | -1 | 改為 0 |
+| `skillSystem.definitions.*.bossDuration` | `combat/skills` | 1 | 整數加 0.5 | 改為 2 |
+| `skillSystem.definitions.*.slowPct` | `combat/skills` | 0.3 | -1 | 改為 0 |
+| `skillSystem.definitions.*.slowPct` | `combat/skills` | 0.3 | 1e12 | 改為 1 |
+| `skillSystem.definitions.*.basicAttackBonus` | `combat/skills` | 0.2 | -1 | 改為 0 |
+| `skillSystem.definitions.*.basicAttackBonus` | `combat/skills` | 0.2 | 1e12 | 改為 1 |
+| `skillSystem.definitions.*.damageReduction` | `combat/skills` | 0.2 | -1 | 改為 0 |
+| `skillSystem.definitions.*.damageReduction` | `combat/skills` | 0.2 | 1e12 | 改為 1 |
+| `skillSystem.definitions.*.trapHp` | `combat/skills` | 1 | 0 | 改為 1（還原） |
+| `skillSystem.definitions.*.trapHp` | `combat/skills` | 1 | -1 | 改為 1（還原） |
+| `skillSystem.definitions.*.trapHp` | `combat/skills` | 1 | 整數加 0.5 | 改為 2 |
 
 ## 各模組被整條鏈路接受的 0、負數與極大值
 
@@ -413,32 +440,32 @@
 
 | 模組 | 0 | -1 | 1e12 |
 |---|--:|--:|--:|
-| `equipment/affix-pools` | 72 | 57 | 74 |
+| `equipment/affix-pools` | 71 | 57 | 72 |
 | `characters/classes` | 3 | 0 | 5 |
-| `equipment/forms` | 1 | 1 | 1 |
+| `equipment/forms` | 0 | 1 | 1 |
 | `items/items` | 6 | 0 | 4 |
 | `characters/progression` | 6 | 7 | 7 |
-| `combat/skill-settings` | 15 | 7 | 13 |
-| `equipment/settings` | 48 | 34 | 42 |
+| `combat/skill-settings` | 15 | 6 | 12 |
+| `equipment/settings` | 47 | 29 | 40 |
 | `world/monsters` | 25 | 40 | 57 |
 | `world/difficulty` | 11 | 5 | 6 |
-| `systems/rewards` | 31 | 20 | 20 |
-| `combat/rules` | 52 | 32 | 32 |
-| `systems/quests` | 46 | 39 | 45 |
-| `meta/balance-settings` | 1 | 1 | 1 |
-| `world/maps` | 2 | 1 | 4 |
-| `world/drops` | 2 | 0 | 0 |
+| `systems/rewards` | 27 | 16 | 17 |
+| `combat/rules` | 53 | 32 | 33 |
+| `systems/quests` | 47 | 39 | 45 |
 | `systems/economy` | 4 | 0 | 4 |
-| `equipment/power-system` | 10 | 1 | 0 |
+| `meta/balance-settings` | 1 | 1 | 1 |
+| `world/maps` | 2 | 1 | 3 |
+| `world/drops` | 1 | 0 | 0 |
+| `equipment/power-system` | 5 | 1 | 0 |
 | `interface/presentation` | 0 | 4 | 0 |
 | `combat/statuses` | 4 | 0 | 1 |
+| `items/starter-packs` | 1 | 0 | 0 |
 | `characters/companions` | 8 | 0 | 25 |
-| `characters/companion-settings` | 39 | 0 | 41 |
+| `characters/companion-settings` | 44 | 0 | 40 |
 | `systems/shop` | 5 | 0 | 0 |
-| `systems/life-skills` | 6 | 0 | 3 |
-| `systems/story` | 7 | 2 | 2 |
-| `combat/skills` | 24 | 9 | 14 |
-| `combat/skill-system` | 8 | 0 | 0 |
+| `systems/story` | 3 | 2 | 2 |
+| `combat/skills` | 24 | 5 | 11 |
+| `combat/skill-system` | 8 | 1 | 1 |
 | `systems/wishing-lake` | 8 | 0 | 0 |
 | `systems/tutorials` | 4 | 0 | 0 |
 

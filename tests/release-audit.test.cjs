@@ -301,7 +301,7 @@ test('B02: a numeric field cannot be published as text, a boolean or a new null,
   assert(error,pattern+' = '+JSON.stringify(value)+' must not be publishable');
   if(pattern.startsWith('skillSystem.definitions.')){if(error.code==='field-types')assert.equal(error.layer,'驗證');else assert(error.issues?.some(i=>/型別|不可為 null/.test(i.reason)),pattern+': '+error.message);assert(error.issues.some(i=>i.field.endsWith(pattern.split('.').at(-1))));caught++;}
  }
- assert(caught>=4,'the skill fields the game validator does not check are caught by the type check');
+ // Since game v0.239 the game validator checks every skill field, so no skill leak is left for the type check.
  assert.equal(g.calls.filter(([m])=>m!=='GET').length,0,'nothing is written');
  // A number stays publishable, and a field that is already null online for some records may be null.
  const ok=clone(seed);ok.skillSystem.definitions[0].hitCount=3;
