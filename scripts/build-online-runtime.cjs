@@ -28,7 +28,7 @@ const prelude=`
  const localStorage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,String(v)),removeItem:k=>values.delete(k),clear:()=>values.clear()},sessionStorage={getItem:()=>null,setItem(){},removeItem(){}};
  const location={href:'http://emberwild.test/',origin:'http://emberwild.test',pathname:'/',hash:'',search:'',reload(){}},navigator={userAgent:'release-validator'},console={log(){},warn(){},error(){}};
  const HTMLElement=Element,HTMLDialogElement=Element,HTMLInputElement=Element,HTMLSelectElement=Element,HTMLTextAreaElement=Element;
- const MutationObserver=class{observe(){}disconnect(){}},ResizeObserver=MutationObserver;
+ const MutationObserver=class{observe(){}disconnect(){}takeRecords(){return [];}},ResizeObserver=MutationObserver;
  let seq=0;const setTimeout=()=>++seq,clearTimeout=()=>{},setInterval=()=>++seq,clearInterval=()=>{},requestAnimationFrame=()=>++seq,cancelAnimationFrame=()=>{},queueMicrotask=()=>{},addEventListener=()=>{},removeEventListener=()=>{},matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}}),getComputedStyle=()=>({lineHeight:'20px',fontSize:'16px',getPropertyValue:()=>''}),performance={now:()=>0},crypto={randomUUID:()=>String(++seq)},innerWidth=1440,innerHeight=900,scrollX=0,scrollY=0,alert=()=>{},confirm=()=>true,prompt=()=>null;
  Object.assign(globalThis,{document,localStorage,sessionStorage,location,navigator,crypto,window,self,addEventListener,removeEventListener,setTimeout,clearTimeout,setInterval,clearInterval,requestAnimationFrame,cancelAnimationFrame,matchMedia,getComputedStyle,performance});
  var ${props.filter(n=>!declared.has(n)).join(',')};

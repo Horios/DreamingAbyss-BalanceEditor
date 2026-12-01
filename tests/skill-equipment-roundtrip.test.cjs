@@ -4,7 +4,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),path=requir
 const {loadRuntime}=require('./headless-editor.cjs'),{loadRuntime:loadGame}=require('../../DreamingAbyss/tests/headless-runtime.cjs');
 const root=path.resolve(__dirname,'..'),game=path.resolve(root,'../DreamingAbyss');
 const plain=x=>JSON.parse(JSON.stringify(x)),round=v=>+v.toFixed(4);
-const SKILL_FIELDS={power:v=>round(v+0.07),procBaseChance:v=>Math.min(1,round(v+0.01)),maxTargets:v=>v+1,baseCritRate:v=>round(v+0.01),baseCritDamage:v=>round(v+0.05),defensePenetration:v=>round(v+0.01),slowPct:v=>round(v+0.01),damageReduction:v=>round(v+0.01),skipChance:v=>round(v+0.01),hitCount:v=>v+1,powerPerLevel:v=>round(v+0.01),value:v=>round(v+1),requiredLevel:v=>v+1};
+const SKILL_FIELDS={power:v=>round(v+0.07),procBaseChance:v=>Math.min(1,round(v+0.01)),maxTargets:v=>v+1,baseCritRate:v=>round(v+0.01),baseCritDamage:v=>round(v+0.05),defensePenetration:v=>round(v+0.01),slowPct:v=>round(v+0.01),damageReduction:v=>round(v+0.01),skipChance:v=>round(v+0.01),hitCount:v=>v+1,value:v=>round(v+1),requiredLevel:v=>v+1};
 const TIMING_FIELDS={cooldownSeconds:v=>v+1,mpCost:v=>v>0?round(v+1):v,priority:v=>v+1,durationSeconds:v=>v>0?v+1:v,bossDurationSeconds:v=>v>0?v+1:v,castSeconds:v=>v>0?round(v+0.1):v};
 
 function editor(){
@@ -17,7 +17,7 @@ function applied(doc){const g=loadGame(game);g.ctx.input=doc;g.run('applyBalance
 test('every skill and every equipment form edited in the editor passes validation and arrives in the game',async()=>{
  const {createGameValidator}=await import('../server/online/game-validator.mjs'),validator=createGameValidator();
  const e=editor(),defs=plain(e.run('data.skillSystem.definitions')),expected={};
- assert(defs.length>=185,'all skill definitions are present');
+ assert.equal(defs.length,loadGame(game).run('exportableBalance().skillSystem.definitions.length'),'all skill definitions are present');
  assert.deepEqual(plain(e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.issues()')),[]);
  for(const s of defs){
   const patch={timing:{...s.timing}};

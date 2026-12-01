@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createGameValidator} from '../server/online/game-validator.mjs';
 const require=createRequire(import.meta.url),{loadRuntime}=require('./headless-editor.cjs');
-// Match the unprojected repository JSON: optional defaults absent, five legacy
+// Match the repository JSON (canonical game defaults): optional defaults absent, five legacy
 // starter entries, and canonical equipment skills not yet expanded into classes.
 function fixture(){
- const d=structuredClone(createGameValidator().defaults);
+ const v=createGameValidator(),d=structuredClone(v.canonicalize(v.defaults));
+ // The repository definitions carry every field of their class/support row (data/balance.json since game v0.239).
+ for(const sk of d.skillSystem?.definitions||[]){const a=sk.adapter;const row=a?.kind==='core'?d.classes[a.job]?.skills?.[a.index]:a?.kind==='support'?d.supportSkills[a.job]?.[a.index]:null;if(row?.id===sk.id)for(const k of Object.keys(row))if(!(k in sk))sk[k]=structuredClone(row[k]);}
  delete d.timeUnits.consumableClock;delete d.starterPackItems;
  for(const [job,c] of d.classes.entries()){
   c.skills=c.skills.filter(s=>!s.id.startsWith('tutorial_echo-job'));

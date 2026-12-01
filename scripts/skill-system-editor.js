@@ -29,12 +29,23 @@
   for(const [k,v] of Object.entries(row)){if(same(v,want[k]))continue;if(k==='activation'&&kind==='core')sk.type=v;else sk[k]=copy(v);}
   for(const k of Object.keys(want))if(!(k in row)&&k!=='activation')delete sk[k];
  }
+ // Rows are projections of the canonical definitions. Only a row that changed since the last projection (an edit made on a
+ // row page) is folded back; a definition edited directly (skill workbench, imported file) keeps its value.
+ const projected=new WeakMap();
+ const rowOf=(d,sk)=>{const {job,index,kind}=sk.adapter;return kind==='passive'?d.passiveDefinitions?.[index]:kind==='core'?d.classes?.[job]?.skills?.[index]:d.supportSkills?.[job]?.[index];};
  function absorbLegacyEdits(d){
+  const seen=projected.get(d);if(!seen)return;
   for(const sk of d.skillSystem?.definitions||[]){
-   if(sk.adapters||!sk.adapter)continue;const {job,index,kind}=sk.adapter;
-   const row=kind==='passive'?d.passiveDefinitions?.[index]:kind==='core'?d.classes?.[job]?.skills?.[index]:d.supportSkills?.[job]?.[index];
-   if(row&&row.id===sk.id)foldRow(sk,row);
+   if(sk.adapters||!sk.adapter)continue;const row=rowOf(d,sk);
+   if(!row||row.id!==sk.id||JSON.stringify(row)===seen.get(sk.id))continue;
+   // Only keys the projected row already had are row edits; keys added later come from runtime normalization.
+   const before=JSON.parse(seen.get(sk.id)||'{}');
+   for(const [k,v] of Object.entries(before)){const now=row[k];if(JSON.stringify(now)===JSON.stringify(v))continue;if(k==='activation'&&sk.adapter.kind==='core'){if(now!==undefined)sk.type=now;}else if(now===undefined)delete sk[k];else sk[k]=copy(now);}
   }
+ }
+ function rememberProjection(d){
+  const seen=new Map();for(const sk of d.skillSystem?.definitions||[]){if(sk.adapters||!sk.adapter)continue;const row=rowOf(d,sk);if(row&&row.id===sk.id)seen.set(sk.id,JSON.stringify(row));}
+  projected.set(d,seen);
  }
  // Used by the skill-row-sync block: writes the selected companion row back to its definition before markDirty re-projects.
  globalThis.__EMBERWILD_SKILL_ROW_SYNC={writeRow(d,row){const sk=d.skillSystem?.definitions?.find(x=>x.id===row?.id&&!x.adapters&&x.adapter);if(sk)foldRow(sk,row);return !!sk;}};
@@ -45,7 +56,7 @@
   const before=lists(d).map(list=>list.slice());project();
   lists(d).forEach((list,n)=>list.forEach((row,i)=>{const old=before[n]?.[i];if(!old||old===row||!row||old.id!==row.id)return;for(const k of Object.keys(old))delete old[k];Object.assign(old,row);list[i]=old;}));
  }
- function ensure(d){if(!d.skillSystem)d.skillSystem=M.fromLegacy(d);else absorbLegacyEdits(d);keepRowIdentity(d,()=>M.project(d));return d.skillSystem;}
+ function ensure(d){if(!d.skillSystem)d.skillSystem=M.fromLegacy(d);else absorbLegacyEdits(d);keepRowIdentity(d,()=>M.project(d));rememberProjection(d);return d.skillSystem;}
  ensure(ORIGINAL_DATA);ensure(data);
  const ensureBase=ensureArrays;ensureArrays=function(...args){const out=ensureBase(...args);ensure(data);return out;};
  function issueList(){try{M.project(copy(data));return [];}catch(e){return [e.message];}}

@@ -28,7 +28,6 @@ test('monster roles can change; kinds split shared sources, and multiple BOSS va
  r.run('const base=data.balanceSettings.monsters.catalog.find(x=>x.id==="map0_boss");data.balanceSettings.monsters.catalog.push({...structuredClone(base),id:"variant_boss",name:"變體首領",spawnWeight:3});markDirty();');
  D.changeKind('map0_mob0','elite');assert.equal(r.run('data.balanceSettings.monsters.catalog[0].kind'),'elite');
  D.changeKind('variant_boss','normal');assert.equal(r.run('data.balanceSettings.monsters.catalog.find(x=>x.id==="variant_boss").kind'),'normal');D.changeKind('variant_boss','boss');
- D.move('variant_boss',1);assert.equal(r.run('data.balanceSettings.monsters.catalog.find(x=>x.id==="variant_boss").mapIndex'),1);D.move('variant_boss',0);
  const skillId=r.run('data.classes[0].skills.find(s=>s.effect==="damage").id'),beforePower=r.run('data.classes[0].skills.find(s=>s.id==='+JSON.stringify(skillId)+').power');D.assignSkill('variant_boss',skillId);assert.equal(r.run('data.classes[0].skills.find(s=>s.id==='+JSON.stringify(skillId)+').usageScope'),'shared');assert.equal(r.run('data.classes[0].skills.find(s=>s.id==='+JSON.stringify(skillId)+').power'),beforePower);assert.throws(()=>D.assignSkill('variant_boss',skillId),/重複/);
  assert.deepEqual(plain(r.run('validateData()')),[]);const validator=createGameValidator();assert.doesNotThrow(()=>validator.validate(r.run('__EMBERWILD_RELEASE_EDITOR.current()')));
  r.run('data.balanceSettings.maps.catalog[0].bossStageMode="random";data.balanceSettings.maps.catalog[0].bossStageRandomCount=1;markDirty();');

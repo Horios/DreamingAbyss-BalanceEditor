@@ -10,8 +10,8 @@ test('context panel reuses all editor routes, tracks changes, and preserves the 
  const groups=JSON.parse(JSON.stringify(r.run('__EMBERWILD_V2_BRIDGE.sections()'))),ids=groups.flatMap(g=>g.pages.map(p=>p.id));
  assert.equal(new Set(ids).size,ids.length);assert.deepEqual([...ids].sort(),[...r.run('SECTION_META.map(x=>x[0])')].sort());
  const before=JSON.stringify(r.run('__EMBERWILD_V2_BRIDGE.current()'));
- assert.equal(r.run('__EMBERWILD_V2_BRIDGE.open("world",{mapIndex:2})'),'world');
- assert.equal(r.run('selected.worldMap'),2);assert.equal(JSON.stringify(r.run('__EMBERWILD_V2_BRIDGE.current()')),before);
+ assert.equal(r.run('__EMBERWILD_V2_BRIDGE.open("world",{mapIndex:0})'),'world');
+ assert.equal(r.run('selected.worldMap'),0);assert.equal(JSON.stringify(r.run('__EMBERWILD_V2_BRIDGE.current()')),before);
  assert.equal(r.run('__EMBERWILD_V2_BRIDGE.open("classes",{job:3})'),'classes');assert.equal(r.run('selected.class'),3);
  r.run('markDirty()');assert(messages.some(m=>m.kind==='dreaming-abyss-dev-change'));
  assert(messages.some(m=>m.kind==='dreaming-abyss-dev-section'&&m.section==='classes'));

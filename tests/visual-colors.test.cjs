@@ -10,7 +10,7 @@ test('the three colors are kept, validated, and saving an unchanged default writ
  const map=plain(e.run(`${W}.maps()[0]`));assert.equal(map.battlefieldColor,map.color.toLowerCase(),'the form shows the map color as default');
  e.run(`${W}.update(0,{battlefieldColor:${JSON.stringify(map.battlefieldColor)}})`);assert.equal(e.run('data.balanceSettings.maps.catalog[0].battlefieldColor'),undefined,'an unchanged default is not stored');
  e.run(`${W}.update(0,{battlefieldColor:'#1A2B3C'})`);assert.equal(e.run('data.balanceSettings.maps.catalog[0].battlefieldColor'),'#1a2b3c');
- assert.throws(()=>e.run(`(()=>{const r=${W}.update(1,{battlefieldColor:'green'});if(r&&r.ok===false)throw Error(r.error);})()`),/戰場底色必須是 #RRGGBB/);
+ assert.throws(()=>e.run(`(()=>{const r=${W}.update(0,{battlefieldColor:'green'});if(r&&r.ok===false)throw Error(r.error);})()`),/戰場底色必須是 #RRGGBB/);
  const id=e.run('data.balanceSettings.monsters.catalog[0].id'),mon=plain(e.run(`${W}.monster(${JSON.stringify(id)})`));assert.match(mon.cardColor,/^#[0-9a-f]{6}$/);
  e.run(`${W}.updateMonster(${JSON.stringify(id)},{cardColor:${JSON.stringify(mon.cardColor)}})`);assert.equal(e.run('data.balanceSettings.monsters.catalog[0].cardColor'),undefined);
  e.run(`${W}.updateMonster(${JSON.stringify(id)},{cardColor:'#445566'})`);assert.equal(e.run('data.balanceSettings.monsters.catalog[0].cardColor'),'#445566');

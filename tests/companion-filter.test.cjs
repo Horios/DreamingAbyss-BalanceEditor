@@ -2,6 +2,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {loadRuntime}=require('./headless-editor.cjs');
 const root=path.resolve(__dirname,'..'),published=JSON.parse(fs.readFileSync(path.join(root,'../DreamingAbyss/data/balance.json')));
+// The game ships no hidden companion now; hide the last one so the filter has something to separate.
+published.companions.at(-1).availability='hidden';
 test('hidden companions can be filtered and are labelled as not appearing in the game',()=>{
  const r=loadRuntime(root);r.ctx.published=published;r.run("data=__EMBERWILD_VALIDATE_DOCUMENT(published);ensureArrays();currentSection='companions';render();");
  const all=published.companions.length,hidden=published.companions.filter(p=>p.availability==='hidden').length;assert(hidden>0);
