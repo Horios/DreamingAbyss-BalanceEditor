@@ -93,6 +93,10 @@
   {
    "match": "^skillSystem\\.masteryGateVersion$",
    "note": "技能精通解鎖的資料遷移版本，由共用技能模型 migrateMasteryGates 固定為目前版本（js/skills/skill-system-model.js）。"
+  },
+  {
+   "match": "^skillSystem\\.definitions\\.\\*\\.(powerPerLevel|effectPerLevel)$",
+   "note": "技能等級已移除，遊戲固定為 0（js/skills/mastery-core.js），平衡器同樣固定。"
   }
  ],
  "constrained": [
@@ -111,6 +115,10 @@
   {
    "match": "^statusDefinitions\\.\\*\\.(tags\\.\\*|modifiers\\.\\*\\.kind)$",
    "note": "列舉值；目前資料只使用一種值，沒有第二個有效值可供探測。"
+  },
+  {
+   "match": "^skillSystem\\.definitions\\.\\*\\.(iconType|usageScope|weaponTypes\\.\\*)$",
+   "note": "列舉值（圖示類型、使用範圍、武器類型），平衡器會把無效值正規化回原值。"
   }
  ],
  "fields": {}

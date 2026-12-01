@@ -1,10 +1,10 @@
 {
  "schema": "dreaming-abyss-traceability-v1",
  "game": {
-  "dataCommit": "82e86b2bd452a37484bf1dc476eced1e7062dcbe",
-  "dataSha256": "8721f01f003924c68d50ef0faf9891a0f7672f609b3b0ddab091993014893738"
+  "dataCommit": "88207aa249d2bf9ae4156761aabf636ea2b0c611",
+  "dataSha256": "fbb5b5deb9061cd0e235b6ce0b811f83ac4103d7edb652ffcd093f78a715f254"
  },
- "leaves": 14902,
+ "leaves": 14943,
  "statuses": {
   "effective": "可編輯，三個程式都保留編輯值",
   "normalized": "可編輯，但值會被正規化（四捨五入、夾限或衍生）",
@@ -7946,7 +7946,7 @@
    "pattern": "classes.*.skills.*.bossDuration",
    "module": "characters/classes",
    "type": "integer",
-   "count": 7,
+   "count": 10,
    "instance": "classes.0.skills.6.bossDuration",
    "pages": [
     "creation/classes",
@@ -7976,7 +7976,7 @@
    "pattern": "classes.*.skills.*.slowPct",
    "module": "characters/classes",
    "type": "number",
-   "count": 7,
+   "count": 10,
    "instance": "classes.0.skills.6.slowPct",
    "pages": [
     "creation/classes",
@@ -8006,7 +8006,7 @@
    "pattern": "classes.*.skills.*.basicAttackBonus",
    "module": "characters/classes",
    "type": "number",
-   "count": 7,
+   "count": 10,
    "instance": "classes.0.skills.6.basicAttackBonus",
    "pages": [
     "creation/classes",
@@ -8036,7 +8036,7 @@
    "pattern": "classes.*.skills.*.skipChance",
    "module": "characters/classes",
    "type": "number",
-   "count": 7,
+   "count": 10,
    "instance": "classes.0.skills.6.skipChance",
    "pages": [
     "creation/classes",
@@ -8067,7 +8067,7 @@
    "pattern": "classes.*.skills.*.bossSkipChance",
    "module": "characters/classes",
    "type": "number",
-   "count": 7,
+   "count": 10,
    "instance": "classes.0.skills.6.bossSkipChance",
    "pages": [
     "creation/classes",
@@ -8096,7 +8096,7 @@
    "pattern": "classes.*.skills.*.damageReduction",
    "module": "characters/classes",
    "type": "number",
-   "count": 7,
+   "count": 10,
    "instance": "classes.0.skills.6.damageReduction",
    "pages": [
     "creation/classes",
@@ -8127,7 +8127,7 @@
    "pattern": "classes.*.skills.*.trapHp",
    "module": "characters/classes",
    "type": "integer",
-   "count": 7,
+   "count": 10,
    "instance": "classes.0.skills.6.trapHp",
    "pages": [
     "creation/classes",
@@ -8687,6 +8687,97 @@
    "edit": {
     "from": 3,
     "to": 4
+   },
+   "editor": "reverted",
+   "validator": "reverted",
+   "game": "reverted",
+   "source": "skillSystem.definitions",
+   "note": "舊版位置式技能陣列，由技能定義投影產生。已確認修改來源技能的 power 後此處同步改變。"
+  },
+  {
+   "pattern": "classes.*.skills.*.statusTargetStat",
+   "module": "characters/classes",
+   "type": "string",
+   "count": 1,
+   "instance": "classes.3.skills.15.statusTargetStat",
+   "pages": [
+    "creation/classes",
+    "roster/classes",
+    "character/classes"
+   ],
+   "reader": {
+    "key": "statusTargetStat",
+    "files": 2,
+    "sample": [
+     "js/core/game-catalog.js",
+     "js/skills/status-maker.js"
+    ]
+   },
+   "status": "derived",
+   "edit": {
+    "from": "attack",
+    "to": "attack·測"
+   },
+   "editor": "reverted",
+   "validator": "reverted",
+   "game": "reverted",
+   "source": "skillSystem.definitions",
+   "note": "舊版位置式技能陣列，由技能定義投影產生。已確認修改來源技能的 power 後此處同步改變。"
+  },
+  {
+   "pattern": "classes.*.skills.*.statusTargetOrder",
+   "module": "characters/classes",
+   "type": "string",
+   "count": 1,
+   "instance": "classes.3.skills.15.statusTargetOrder",
+   "pages": [
+    "creation/classes",
+    "roster/classes",
+    "character/classes"
+   ],
+   "reader": {
+    "key": "statusTargetOrder",
+    "files": 2,
+    "sample": [
+     "js/core/game-catalog.js",
+     "js/skills/status-maker.js"
+    ]
+   },
+   "status": "derived",
+   "edit": {
+    "from": "highest",
+    "to": "highest·測"
+   },
+   "editor": "reverted",
+   "validator": "reverted",
+   "game": "reverted",
+   "source": "skillSystem.definitions",
+   "note": "舊版位置式技能陣列，由技能定義投影產生。已確認修改來源技能的 power 後此處同步改變。"
+  },
+  {
+   "pattern": "classes.*.skills.*.statusTargetIncludeSelf",
+   "module": "characters/classes",
+   "type": "boolean",
+   "count": 1,
+   "instance": "classes.3.skills.15.statusTargetIncludeSelf",
+   "pages": [
+    "creation/classes",
+    "roster/classes",
+    "character/classes"
+   ],
+   "reader": {
+    "key": "statusTargetIncludeSelf",
+    "files": 3,
+    "sample": [
+     "js/core/game-catalog.js",
+     "js/skills/status-maker.js",
+     "js/combat/seconds-runtime.js"
+    ]
+   },
+   "status": "derived",
+   "edit": {
+    "from": false,
+    "to": true
    },
    "editor": "reverted",
    "validator": "reverted",
@@ -9639,6 +9730,34 @@
    "edit": {
     "from": 4,
     "to": 5
+   },
+   "editor": "reverted",
+   "validator": "reverted",
+   "game": "reverted",
+   "source": "skillSystem.definitions",
+   "note": "輔助技能陣列由技能定義投影產生。已確認修改來源技能的 value 後此處同步改變。"
+  },
+  {
+   "pattern": "supportSkills.*.*.effectPerLevel",
+   "module": "characters/support-skills",
+   "type": "integer",
+   "count": 17,
+   "instance": "supportSkills.0.0.effectPerLevel",
+   "pages": [],
+   "reader": {
+    "key": "effectPerLevel",
+    "files": 4,
+    "sample": [
+     "js/core/game-catalog.js",
+     "js/core/core-game.js",
+     "js/skills/support-debuff.js",
+     "js/skills/mastery-core.js"
+    ]
+   },
+   "status": "derived",
+   "edit": {
+    "from": 0,
+    "to": 1
    },
    "editor": "reverted",
    "validator": "reverted",
@@ -24288,17 +24407,14 @@
      "js/equipment/equipment-identity.js"
     ]
    },
-   "status": "constrained",
+   "status": "effective",
    "edit": {
     "from": 1,
     "to": 2
    },
-   "editor": "rejected",
-   "validator": "rejected",
-   "game": "rejected",
-   "editorReason": "掉落規則 map0_mob0_material_normal 數量必須是 1~999 整數，且最大值不可小於最小值。",
-   "validatorReason": "掉落規則資料無效：map0_mob0_material_normal",
-   "gameReason": "掉落規則資料無效：map0_mob0_material_normal"
+   "editor": "preserved",
+   "validator": "preserved",
+   "game": "preserved"
   },
   {
    "pattern": "balanceSettings.drops.entries.*.quantityMax",
@@ -37313,14 +37429,15 @@
      "js/ui/inventory-icon-model.js"
     ]
    },
-   "status": "dropped-by-editor",
+   "status": "constrained",
    "edit": {
     "from": "sword",
     "to": "sword·測"
    },
    "editor": "removed",
    "validator": "preserved",
-   "game": "preserved"
+   "game": "preserved",
+   "note": "列舉值（圖示類型、使用範圍、武器類型），平衡器會把無效值正規化回原值。"
   },
   {
    "pattern": "skillSystem.definitions.*.iconType",
@@ -37351,14 +37468,15 @@
      "js/ui/inventory-icon-model.js"
     ]
    },
-   "status": "dropped-by-editor",
+   "status": "constrained",
    "edit": {
     "from": "auto",
     "to": "auto·測"
    },
    "editor": "reverted",
    "validator": "preserved",
-   "game": "preserved"
+   "game": "preserved",
+   "note": "列舉值（圖示類型、使用範圍、武器類型），平衡器會把無效值正規化回原值。"
   },
   {
    "pattern": "skillSystem.definitions.*.usageScope",
@@ -37389,14 +37507,15 @@
      "js/balance/balance-modules.js"
     ]
    },
-   "status": "dropped-by-editor",
+   "status": "constrained",
    "edit": {
     "from": "character",
     "to": "character·測"
    },
    "editor": "reverted",
    "validator": "preserved",
-   "game": "preserved"
+   "game": "preserved",
+   "note": "列舉值（圖示類型、使用範圍、武器類型），平衡器會把無效值正規化回原值。"
   },
   {
    "pattern": "skillSystem.definitions.*.partnerId",
@@ -38937,14 +39056,15 @@
      "js/skills/mastery-core.js"
     ]
    },
-   "status": "dropped-by-editor",
+   "status": "fixed-by-game",
    "edit": {
     "from": 0,
     "to": 1
    },
    "editor": "reverted",
    "validator": "preserved",
-   "game": "preserved"
+   "game": "preserved",
+   "note": "技能等級已移除，遊戲固定為 0（js/skills/mastery-core.js），平衡器同樣固定。"
   },
   {
    "pattern": "skillSystem.definitions.*.unlockConditions.eliteKills.*.mapIndex",
@@ -39363,14 +39483,15 @@
      "js/combat/control-status-summon.js"
     ]
    },
-   "status": "dropped-by-editor",
+   "status": "fixed-by-game",
    "edit": {
     "from": 0,
     "to": 1
    },
    "editor": "reverted",
    "validator": "preserved",
-   "game": "preserved"
+   "game": "preserved",
+   "note": "技能等級已移除，遊戲固定為 0（js/skills/mastery-core.js），平衡器同樣固定。"
   },
   {
    "pattern": "skillSystem.definitions.*.hitCount",
