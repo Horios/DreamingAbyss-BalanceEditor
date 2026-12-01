@@ -1,5 +1,5 @@
 {
-  "gameCommit": "b850caa7b9d14bc1e3cc3c10fc08be0499bcd7a1",
+  "gameCommit": "fc60a02fccb71a50309427ca9bba77ced52922de",
   "files": [
     {
       "path": "js/balance/apply-guard.js",
@@ -983,7 +983,7 @@
     },
     {
       "path": "data/preview-version.json",
-      "sha256": "75f230985822a9710d96c837dd7805ccb15bba167a9162ae58ffe8fb91d74599"
+      "sha256": "27629a3d53b7d6e9af31479152ec237934892452f6f664f76ddfa4b8b2a2e31d"
     },
     {
       "path": "index.html",
