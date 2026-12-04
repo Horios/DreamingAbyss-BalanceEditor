@@ -1,5 +1,5 @@
 {
-  "gameCommit": "475de9e9f5f8b45e7aadc66ec5f1585c82124842",
+  "gameCommit": "a63be049cfd18392e601420e312bcd3f40b5d8ad",
   "files": [
     {
       "path": "js/balance/apply-guard.js",
@@ -839,7 +839,7 @@
     },
     {
       "path": "data/balance/characters/classes.json",
-      "sha256": "63d5ffcc1cf43532b4ffded3f9f499d88a7c7d1d0c9db6107b918b547c046452"
+      "sha256": "5dac7edcd2cc8d380f2e540714b83219935f929c555535702c2982bf9df72ade"
     },
     {
       "path": "data/balance/characters/companion-settings.json",
@@ -875,7 +875,7 @@
     },
     {
       "path": "data/balance/combat/skills.json",
-      "sha256": "6cc3e4674133b63260ef06e5c2039f39dee390dd917ab621f4a7eb8bd0e05ae7"
+      "sha256": "971abecf94f60ca5f9f717d3a4ab1d3c216d75fcaa756d37d0fa386684bf91bc"
     },
     {
       "path": "data/balance/combat/statuses.json",
@@ -919,7 +919,7 @@
     },
     {
       "path": "data/balance/manifest.json",
-      "sha256": "614803e7636203d9ac463edfc7ba45ddb5713ffc3cd852fa58c17efc041c7064"
+      "sha256": "63e0d3f0b3e88e2c7c0906f5c1d1f0c9a69a601605b7e80159f20d03a5f51a31"
     },
     {
       "path": "data/balance/meta/balance-settings.json",
@@ -987,7 +987,7 @@
     },
     {
       "path": "data/balance.json",
-      "sha256": "9cd0176a4fa1ef32017d9663091e9c2c0f7559b6129e16775dfacad993e96d09"
+      "sha256": "fd8f78492cec1f23460e59c42681ac01b640fe8012689b75c97fd1293c998abc"
     },
     {
       "path": "data/build.json",
@@ -995,7 +995,7 @@
     },
     {
       "path": "data/preview-version.json",
-      "sha256": "babecbf8d363d58766e1fc902cadcb21347adcaca24b407bdae951259610c257"
+      "sha256": "b1904057260b07a1720ec296666633389cb3fcb455669c0cf6711f587b6e0edb"
     },
     {
       "path": "index.html",
