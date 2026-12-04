@@ -1,10 +1,10 @@
 {
  "schema": "dreaming-abyss-traceability-v1",
  "game": {
-  "dataCommit": "475de9e9f5f8b45e7aadc66ec5f1585c82124842",
-  "dataSha256": "9cd0176a4fa1ef32017d9663091e9c2c0f7559b6129e16775dfacad993e96d09"
+  "dataCommit": "ca138fcfff530a0499174f3e2ed40c01307d912f",
+  "dataSha256": "f07224248a94efdeb13f576c2389dc94ef8423c7b52d9ece7dfb4e0610f0033b"
  },
- "leaves": 14372,
+ "leaves": 14308,
  "statuses": {
   "effective": "可編輯，三個程式都保留編輯值",
   "normalized": "可編輯，但值會被正規化（四捨五入、夾限或衍生）",
@@ -7676,6 +7676,38 @@
    "note": "舊版位置式技能陣列，由技能定義投影產生。已確認修改來源技能的 power 後此處同步改變。"
   },
   {
+   "pattern": "classes.*.skills.*.deleted",
+   "module": "characters/classes",
+   "type": "boolean",
+   "count": 38,
+   "instance": "classes.0.skills.0.deleted",
+   "pages": [
+    "creation/classes",
+    "roster/classes",
+    "character/classes"
+   ],
+   "reader": {
+    "key": "deleted",
+    "files": 5,
+    "sample": [
+     "js/character/companions.js",
+     "js/ui/inventory-icon-model.js",
+     "js/balance/balance-modules.js",
+     "js/character/companion-unlocks.js"
+    ]
+   },
+   "status": "derived",
+   "edit": {
+    "from": true,
+    "to": false
+   },
+   "editor": "reverted",
+   "validator": "reverted",
+   "game": "reverted",
+   "source": "skillSystem.definitions",
+   "note": "舊版位置式技能陣列，由技能定義投影產生。已確認修改來源技能的 power 後此處同步改變。"
+  },
+  {
    "pattern": "classes.*.skills.*.powerPerLevel",
    "module": "characters/classes",
    "type": "integer",
@@ -9613,6 +9645,34 @@
    "note": "輔助技能陣列由技能定義投影產生。已確認修改來源技能的 value 後此處同步改變。"
   },
   {
+   "pattern": "supportSkills.*.*.deleted",
+   "module": "characters/support-skills",
+   "type": "boolean",
+   "count": 16,
+   "instance": "supportSkills.0.0.deleted",
+   "pages": [],
+   "reader": {
+    "key": "deleted",
+    "files": 5,
+    "sample": [
+     "js/character/companions.js",
+     "js/ui/inventory-icon-model.js",
+     "js/balance/balance-modules.js",
+     "js/character/companion-unlocks.js"
+    ]
+   },
+   "status": "derived",
+   "edit": {
+    "from": true,
+    "to": false
+   },
+   "editor": "reverted",
+   "validator": "reverted",
+   "game": "reverted",
+   "source": "skillSystem.definitions",
+   "note": "輔助技能陣列由技能定義投影產生。已確認修改來源技能的 value 後此處同步改變。"
+  },
+  {
    "pattern": "supportSkills.*.*.unlockConditions.eliteKills.*.mapIndex",
    "module": "characters/support-skills",
    "type": "integer",
@@ -9655,6 +9715,34 @@
      "js/skills/companion-skill-model.js",
      "js/character/team-model.js",
      "js/combat/seconds-schema.js"
+    ]
+   },
+   "status": "derived",
+   "edit": {
+    "from": 10,
+    "to": 11
+   },
+   "editor": "reverted",
+   "validator": "reverted",
+   "game": "reverted",
+   "source": "skillSystem.definitions",
+   "note": "輔助技能陣列由技能定義投影產生。已確認修改來源技能的 value 後此處同步改變。"
+  },
+  {
+   "pattern": "supportSkills.*.*.requiredLevel",
+   "module": "characters/support-skills",
+   "type": "integer",
+   "count": 1,
+   "instance": "supportSkills.0.4.requiredLevel",
+   "pages": [],
+   "reader": {
+    "key": "requiredLevel",
+    "files": 15,
+    "sample": [
+     "js/skills/passive-model.js",
+     "js/skills/companion-skill-model.js",
+     "js/balance/gameplay-defaults.js",
+     "js/core/core-game.js"
     ]
    },
    "status": "derived",
@@ -22104,14 +22192,17 @@
      "js/items/inventory-model.js"
     ]
    },
-   "status": "effective",
+   "status": "constrained",
    "edit": {
     "from": 4,
     "to": 5
    },
-   "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
+   "editor": "rejected",
+   "validator": "rejected",
+   "game": "rejected",
+   "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
+   "validatorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
+   "gameReason": "支線 slime_gel：需求類型、數量或消耗設定無效"
   },
   {
    "pattern": "balanceSettings.quests.design.side.*.objectives.*.quantityMax",
@@ -22134,14 +22225,17 @@
      "js/world/dynamic-world.js"
     ]
    },
-   "status": "effective",
+   "status": "constrained",
    "edit": {
     "from": 4,
     "to": 5
    },
-   "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
+   "editor": "rejected",
+   "validator": "rejected",
+   "game": "rejected",
+   "editorReason": "支線 slime_gel：支線或已抽取需求使用固定數量",
+   "validatorReason": "支線 slime_gel：支線或已抽取需求使用固定數量",
+   "gameReason": "支線 slime_gel：支線或已抽取需求使用固定數量"
   },
   {
    "pattern": "balanceSettings.quests.design.side.*.objectives.*.perTier",
@@ -23369,6 +23463,31 @@
    "note": "資料格式版本旗標，由遊戲在載入與匯出時設定。"
   },
   {
+   "pattern": "balanceSettings.meta.characterLevelVersion",
+   "module": "meta/balance-settings",
+   "type": "integer",
+   "count": 1,
+   "instance": "balanceSettings.meta.characterLevelVersion",
+   "pages": [],
+   "reader": {
+    "key": "characterLevelVersion",
+    "files": 2,
+    "sample": [
+     "js/core/core-game.js",
+     "js/character/character-level-core.js"
+    ]
+   },
+   "status": "fixed-by-game",
+   "edit": {
+    "from": 1,
+    "to": 2
+   },
+   "editor": "reverted",
+   "validator": "reverted",
+   "game": "reverted",
+   "note": "資料格式版本旗標，由遊戲在載入與匯出時設定。"
+  },
+  {
    "pattern": "balanceSettings.meta.skillSystemVersion",
    "module": "meta/balance-settings",
    "type": "integer",
@@ -23454,31 +23573,6 @@
    "status": "constrained"
   },
   {
-   "pattern": "balanceSettings.meta.characterLevelVersion",
-   "module": "meta/balance-settings",
-   "type": "integer",
-   "count": 1,
-   "instance": "balanceSettings.meta.characterLevelVersion",
-   "pages": [],
-   "reader": {
-    "key": "characterLevelVersion",
-    "files": 2,
-    "sample": [
-     "js/core/core-game.js",
-     "js/character/character-level-core.js"
-    ]
-   },
-   "status": "fixed-by-game",
-   "edit": {
-    "from": 1,
-    "to": 2
-   },
-   "editor": "reverted",
-   "validator": "reverted",
-   "game": "reverted",
-   "note": "資料格式版本旗標，由遊戲在載入與匯出時設定。"
-  },
-  {
    "pattern": "balanceSettings.maps.levelRanges.*.min",
    "module": "world/maps",
    "type": "integer",
@@ -23539,14 +23633,16 @@
      "js/character/team-model.js"
     ]
    },
-   "status": "effective",
+   "status": "derived",
    "edit": {
     "from": 5,
     "to": 6
    },
-   "editor": "preserved",
+   "editor": "reverted",
    "validator": "preserved",
-   "game": "preserved"
+   "game": "preserved",
+   "source": "balanceSettings.maps.catalog",
+   "note": "等級範圍由地圖清單的 min／max 重新產生（js/world/dynamic-world.js）。"
   },
   {
    "pattern": "balanceSettings.maps.catalog.*.id",
@@ -24378,14 +24474,16 @@
      "js/equipment/equipment-identity.js"
     ]
    },
-   "status": "effective",
+   "status": "constrained",
    "edit": {
     "from": 1,
     "to": 2
    },
    "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
+   "validator": "rejected",
+   "game": "rejected",
+   "validatorReason": "掉落規則資料無效：map0_mob0_material_normal",
+   "gameReason": "掉落規則資料無效：map0_mob0_material_normal"
   },
   {
    "pattern": "balanceSettings.drops.entries.*.quantityMax",
@@ -27385,8 +27483,8 @@
    },
    "status": "effective",
    "edit": {
-    "from": "專注劍術輸出；技能：裂地斬、嘲諷、反擊之刃、攻擊強化。",
-    "to": "專注劍術輸出；技能：裂地斬、嘲諷、反擊之刃、攻擊強化。·測"
+    "from": "專注劍術輸出；技能：嘲諷、攻擊強化、破甲怒吼。",
+    "to": "專注劍術輸出；技能：嘲諷、攻擊強化、破甲怒吼。·測"
    },
    "editor": "preserved",
    "validator": "preserved",
@@ -27396,7 +27494,7 @@
    "pattern": "companions.*.core.*",
    "module": "characters/companions",
    "type": "integer",
-   "count": 6,
+   "count": 4,
    "instance": "companions.0.core.0",
    "pages": [
     "roster/companions",
@@ -27420,21 +27518,21 @@
    },
    "status": "constrained",
    "edit": {
-    "from": 7,
-    "to": 8
+    "from": 17,
+    "to": 18
    },
    "editor": "rejected",
    "validator": "rejected",
    "game": "rejected",
-   "editorReason": "夥伴 10 的 core 技能清單無效或重複。\n夥伴 10 的技能配置與職業技能池不符。",
-   "validatorReason": "夥伴技能索引無效：10 core",
-   "gameReason": "夥伴技能索引無效：10 core"
+   "editorReason": "夥伴 10 的技能配置與職業技能池不符。\n夥伴只能配置自己的核心技能：10",
+   "validatorReason": "夥伴技能與職業技能池不相容：10",
+   "gameReason": "夥伴技能與職業技能池不相容：10"
   },
   {
    "pattern": "companions.*.active.*",
    "module": "characters/companions",
    "type": "integer",
-   "count": 4,
+   "count": 3,
    "instance": "companions.0.active.0",
    "pages": [
     "roster/companions",
@@ -27458,8 +27556,8 @@
    },
    "status": "constrained",
    "edit": {
-    "from": 7,
-    "to": 8
+    "from": 17,
+    "to": 18
    },
    "editor": "rejected",
    "validator": "rejected",
@@ -27469,11 +27567,11 @@
    "gameReason": "夥伴技能與職業技能池不相容：10"
   },
   {
-   "pattern": "companions.*.proc.*",
+   "pattern": "companions.*.proc",
    "module": "characters/companions",
-   "type": "integer",
-   "count": 2,
-   "instance": "companions.0.proc.0",
+   "type": "empty-array",
+   "count": 1,
+   "instance": "companions.0.proc",
    "pages": [
     "roster/companions",
     "roster/companionUnlocks",
@@ -27494,24 +27592,14 @@
      "js/core/game-catalog.js"
     ]
    },
-   "status": "constrained",
-   "edit": {
-    "from": 8,
-    "to": 9
-   },
-   "editor": "rejected",
-   "validator": "rejected",
-   "game": "rejected",
-   "editorReason": "夥伴 10 的技能配置與職業技能池不符。",
-   "validatorReason": "夥伴技能與職業技能池不相容：10",
-   "gameReason": "夥伴技能與職業技能池不相容：10"
+   "status": "no-value"
   },
   {
-   "pattern": "companions.*.support",
+   "pattern": "companions.*.support.*",
    "module": "characters/companions",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "companions.0.support",
+   "type": "integer",
+   "count": 1,
+   "instance": "companions.0.support.0",
    "pages": [
     "roster/companions",
     "roster/companionUnlocks",
@@ -27532,7 +27620,17 @@
      "js/combat/seconds-schema.js"
     ]
    },
-   "status": "no-value"
+   "status": "constrained",
+   "edit": {
+    "from": 4,
+    "to": 5
+   },
+   "editor": "rejected",
+   "validator": "rejected",
+   "game": "rejected",
+   "editorReason": "夥伴 10 的技能配置與職業技能池不符。\n夥伴只能配置自己的輔助技能：10",
+   "validatorReason": "夥伴技能與職業技能池不相容：10",
+   "gameReason": "夥伴技能與職業技能池不相容：10"
   },
   {
    "pattern": "companions.*.weapon",
@@ -27684,7 +27782,7 @@
    "pattern": "companions.*.passives.*",
    "module": "characters/companions",
    "type": "string",
-   "count": 2,
+   "count": 1,
    "instance": "companions.0.passives.0",
    "pages": [
     "roster/companions",
@@ -28728,10 +28826,104 @@
    "status": "constrained"
   },
   {
+   "pattern": "companions.*.proc.*",
+   "module": "characters/companions",
+   "type": "integer",
+   "count": 1,
+   "instance": "companions.1.proc.0",
+   "pages": [
+    "roster/companions",
+    "roster/companionUnlocks",
+    "partnerRoster/companions",
+    "partnerRoster/companionBalance",
+    "partnerRoster/companionUnlocks",
+    "character/companionBalance",
+    "skills/companions",
+    "wishingLake/companions"
+   ],
+   "reader": {
+    "key": "proc",
+    "files": 34,
+    "sample": [
+     "js/character/companion-model.js",
+     "js/skills/companion-skill-model.js",
+     "js/character/team-model.js",
+     "js/core/game-catalog.js"
+    ]
+   },
+   "status": "constrained",
+   "edit": {
+    "from": 10,
+    "to": 11
+   },
+   "editor": "rejected",
+   "validator": "rejected",
+   "game": "rejected",
+   "editorReason": "夥伴 13 的技能配置與職業技能池不符。",
+   "validatorReason": "夥伴技能與職業技能池不相容：13",
+   "gameReason": "夥伴技能與職業技能池不相容：13"
+  },
+  {
+   "pattern": "companions.*.support",
+   "module": "characters/companions",
+   "type": "empty-array",
+   "count": 1,
+   "instance": "companions.1.support",
+   "pages": [
+    "roster/companions",
+    "roster/companionUnlocks",
+    "partnerRoster/companions",
+    "partnerRoster/companionBalance",
+    "partnerRoster/companionUnlocks",
+    "character/companionBalance",
+    "skills/companions",
+    "wishingLake/companions"
+   ],
+   "reader": {
+    "key": "support",
+    "files": 35,
+    "sample": [
+     "js/character/companion-model.js",
+     "js/skills/companion-skill-model.js",
+     "js/character/team-model.js",
+     "js/combat/seconds-schema.js"
+    ]
+   },
+   "status": "no-value"
+  },
+  {
+   "pattern": "companions.*.passives",
+   "module": "characters/companions",
+   "type": "empty-array",
+   "count": 1,
+   "instance": "companions.1.passives",
+   "pages": [
+    "roster/companions",
+    "roster/companionUnlocks",
+    "partnerRoster/companions",
+    "partnerRoster/companionBalance",
+    "partnerRoster/companionUnlocks",
+    "character/companionBalance",
+    "skills/companions",
+    "wishingLake/companions"
+   ],
+   "reader": {
+    "key": "passives",
+    "files": 10,
+    "sample": [
+     "js/skills/companion-skill-model.js",
+     "js/combat/attack-speed.js",
+     "js/equipment/equipment-identity.js",
+     "js/character/companions.js"
+    ]
+   },
+   "status": "no-value"
+  },
+  {
    "pattern": "passiveDefinitions.*.id",
    "module": "characters/passives",
    "type": "string",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.id",
    "pages": [],
    "reader": {
@@ -28759,7 +28951,7 @@
    "pattern": "passiveDefinitions.*.name",
    "module": "characters/passives",
    "type": "string",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.name",
    "pages": [],
    "reader": {
@@ -28787,7 +28979,7 @@
    "pattern": "passiveDefinitions.*.description",
    "module": "characters/passives",
    "type": "string",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.description",
    "pages": [],
    "reader": {
@@ -28815,7 +29007,7 @@
    "pattern": "passiveDefinitions.*.kind",
    "module": "characters/passives",
    "type": "string",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.kind",
    "pages": [],
    "reader": {
@@ -28843,7 +29035,7 @@
    "pattern": "passiveDefinitions.*.target",
    "module": "characters/passives",
    "type": "string",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.target",
    "pages": [],
    "reader": {
@@ -28871,7 +29063,7 @@
    "pattern": "passiveDefinitions.*.effects.*.key",
    "module": "characters/passives",
    "type": "string",
-   "count": 4,
+   "count": 3,
    "instance": "passiveDefinitions.0.effects.0.key",
    "pages": [],
    "reader": {
@@ -28899,7 +29091,7 @@
    "pattern": "passiveDefinitions.*.effects.*.value",
    "module": "characters/passives",
    "type": "integer",
-   "count": 4,
+   "count": 3,
    "instance": "passiveDefinitions.0.effects.0.value",
    "pages": [],
    "reader": {
@@ -28927,7 +29119,7 @@
    "pattern": "passiveDefinitions.*.requiredLevel",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.requiredLevel",
    "pages": [],
    "reader": {
@@ -28955,7 +29147,7 @@
    "pattern": "passiveDefinitions.*.partnerId",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.partnerId",
    "pages": [],
    "reader": {
@@ -28983,7 +29175,7 @@
    "pattern": "passiveDefinitions.*.timing.cooldownSeconds",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.cooldownSeconds",
    "pages": [],
    "reader": {
@@ -29011,7 +29203,7 @@
    "pattern": "passiveDefinitions.*.timing.mpCost",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.mpCost",
    "pages": [],
    "reader": {
@@ -29039,7 +29231,7 @@
    "pattern": "passiveDefinitions.*.timing.castSeconds",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.castSeconds",
    "pages": [],
    "reader": {
@@ -29067,7 +29259,7 @@
    "pattern": "passiveDefinitions.*.timing.actionCostSeconds",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.actionCostSeconds",
    "pages": [],
    "reader": {
@@ -29094,7 +29286,7 @@
    "pattern": "passiveDefinitions.*.timing.priority",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.priority",
    "pages": [],
    "reader": {
@@ -29122,7 +29314,7 @@
    "pattern": "passiveDefinitions.*.timing.durationSeconds",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.durationSeconds",
    "pages": [],
    "reader": {
@@ -29150,7 +29342,7 @@
    "pattern": "passiveDefinitions.*.timing.bossDurationSeconds",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.bossDurationSeconds",
    "pages": [],
    "reader": {
@@ -29176,7 +29368,7 @@
    "pattern": "passiveDefinitions.*.timing.tickIntervalSeconds",
    "module": "characters/passives",
    "type": "integer",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.tickIntervalSeconds",
    "pages": [],
    "reader": {
@@ -29203,7 +29395,7 @@
    "pattern": "passiveDefinitions.*.timing.condition",
    "module": "characters/passives",
    "type": "string",
-   "count": 6,
+   "count": 3,
    "instance": "passiveDefinitions.0.timing.condition",
    "pages": [],
    "reader": {
@@ -29223,698 +29415,6 @@
    },
    "editor": "reverted",
    "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.usageScope",
-   "module": "characters/passives",
-   "type": "string",
-   "count": 2,
-   "instance": "passiveDefinitions.2.usageScope",
-   "pages": [],
-   "reader": {
-    "key": "usageScope",
-    "files": 6,
-    "sample": [
-     "js/skills/companion-skill-model.js",
-     "js/combat/shared-skill-runtime.js",
-     "js/skills/skill-system-model.js",
-     "js/balance/balance-modules.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": "character",
-    "to": "character·測"
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.requiresAdvanced",
-   "module": "characters/passives",
-   "type": "boolean",
-   "count": 2,
-   "instance": "passiveDefinitions.2.requiresAdvanced",
-   "pages": [],
-   "reader": {
-    "key": "requiresAdvanced",
-    "files": 7,
-    "sample": [
-     "js/skills/companion-skill-model.js",
-     "js/core/core-game.js",
-     "js/combat/control-status-summon.js",
-     "js/story/story-model.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": false,
-    "to": true
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.unlockConditions.characterLevel",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.unlockConditions.characterLevel",
-   "pages": [],
-   "reader": {
-    "key": "characterLevel",
-    "files": 22,
-    "sample": [
-     "js/character/team-model.js",
-     "js/core/core-game.js",
-     "js/core/progression-stages.js",
-     "js/ui/expedition-ui.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 0,
-    "to": 1
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.unlockConditions.quests",
-   "module": "characters/passives",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "passiveDefinitions.2.unlockConditions.quests",
-   "pages": [],
-   "reader": {
-    "key": "quests",
-    "files": 29,
-    "sample": [
-     "js/character/achievement-model.js",
-     "js/character/team-model.js",
-     "js/world/quest-design-model.js",
-     "js/balance/gameplay-defaults.js"
-    ]
-   },
-   "status": "no-value"
-  },
-  {
-   "pattern": "passiveDefinitions.*.unlockConditions.materials",
-   "module": "characters/passives",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "passiveDefinitions.2.unlockConditions.materials",
-   "pages": [],
-   "reader": {
-    "key": "materials",
-    "files": 40,
-    "sample": [
-     "js/character/team-model.js",
-     "js/world/quest-design-model.js",
-     "js/core/save-validation.js",
-     "js/ui/core-screen-views.js"
-    ]
-   },
-   "status": "no-value"
-  },
-  {
-   "pattern": "passiveDefinitions.*.unlockConditions.bossKills",
-   "module": "characters/passives",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "passiveDefinitions.2.unlockConditions.bossKills",
-   "pages": [],
-   "reader": {
-    "key": "bossKills",
-    "files": 13,
-    "sample": [
-     "js/character/achievement-model.js",
-     "js/character/team-model.js",
-     "js/core/core-game.js",
-     "js/character/character-level-core.js"
-    ]
-   },
-   "status": "no-value"
-  },
-  {
-   "pattern": "passiveDefinitions.*.unlockConditions.eliteKills",
-   "module": "characters/passives",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "passiveDefinitions.2.unlockConditions.eliteKills",
-   "pages": [],
-   "reader": {
-    "key": "eliteKills",
-    "files": 11,
-    "sample": [
-     "js/character/achievement-model.js",
-     "js/skills/companion-skill-model.js",
-     "js/character/team-model.js",
-     "js/character/character-level-core.js"
-    ]
-   },
-   "status": "no-value"
-  },
-  {
-   "pattern": "passiveDefinitions.*.unlockConditions.bossEquipment",
-   "module": "characters/passives",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "passiveDefinitions.2.unlockConditions.bossEquipment",
-   "pages": [],
-   "reader": {
-    "key": "bossEquipment",
-    "files": 7,
-    "sample": [
-     "js/character/team-model.js",
-     "js/character/character-level-core.js",
-     "js/character/team-runtime.js",
-     "js/skills/skill-system-model.js"
-    ]
-   },
-   "status": "no-value"
-  },
-  {
-   "pattern": "passiveDefinitions.*.iconType",
-   "module": "characters/passives",
-   "type": "string",
-   "count": 2,
-   "instance": "passiveDefinitions.2.iconType",
-   "pages": [],
-   "reader": {
-    "key": "iconType",
-    "files": 7,
-    "sample": [
-     "js/items/inventory-model.js",
-     "js/character/character-level-core.js",
-     "js/ui/skill-ui.js",
-     "js/ui/inventory-icon-model.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": "auto",
-    "to": "auto·測"
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.powerPerLevel",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.powerPerLevel",
-   "pages": [],
-   "reader": {
-    "key": "powerPerLevel",
-    "files": 6,
-    "sample": [
-     "js/core/core-game.js",
-     "js/equipment/equipment-stat-source.js",
-     "js/character/character-level-core.js",
-     "js/combat/control-status-summon.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 0,
-    "to": 1
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.power",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.power",
-   "pages": [],
-   "reader": {
-    "key": "power",
-    "files": 30,
-    "sample": [
-     "js/balance/progression-model.js",
-     "js/items/companion-token-model.js",
-     "js/skills/passive-model.js",
-     "js/combat/seconds-schema.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 0,
-    "to": 1
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.cooldown",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.cooldown",
-   "pages": [],
-   "reader": {
-    "key": "cooldown",
-    "files": 24,
-    "sample": [
-     "js/items/companion-token-model.js",
-     "js/combat/seconds-timeline.js",
-     "js/combat/seconds-schema.js",
-     "js/core/game-catalog.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 0,
-    "to": 1
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.element",
-   "module": "characters/passives",
-   "type": "string",
-   "count": 2,
-   "instance": "passiveDefinitions.2.element",
-   "pages": [],
-   "reader": {
-    "key": "element",
-    "files": 46,
-    "sample": [
-     "js/items/companion-token-model.js",
-     "js/skills/passive-model.js",
-     "js/items/timed-boosts.js",
-     "js/core/game-catalog.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": "physical",
-    "to": "physical·測"
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.maxTargets",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.maxTargets",
-   "pages": [],
-   "reader": {
-    "key": "maxTargets",
-    "files": 13,
-    "sample": [
-     "js/combat/seconds-schema.js",
-     "js/skills/skill-presentation-metadata.js",
-     "js/core/core-game.js",
-     "js/combat/control-status-summon.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 99,
-    "to": 100
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.hitCount",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.hitCount",
-   "pages": [],
-   "reader": {
-    "key": "hitCount",
-    "files": 4,
-    "sample": [
-     "js/skills/skill-effect-schema.js",
-     "js/combat/skill-effect-runtime.js",
-     "js/skills/skill-system-model.js",
-     "js/balance/balance-document.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 1,
-    "to": 2
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.baseCritRate",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.baseCritRate",
-   "pages": [],
-   "reader": {
-    "key": "baseCritRate",
-    "files": 4,
-    "sample": [
-     "js/skills/support-debuff.js",
-     "js/balance/numeric-compression-formula.js",
-     "js/combat/shared-skill-runtime.js",
-     "js/skills/skill-system-model.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 0,
-    "to": 1
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.baseCritDamage",
-   "module": "characters/passives",
-   "type": "number",
-   "count": 2,
-   "instance": "passiveDefinitions.2.baseCritDamage",
-   "pages": [],
-   "reader": {
-    "key": "baseCritDamage",
-    "files": 10,
-    "sample": [
-     "js/character/companion-model.js",
-     "js/balance/gameplay-defaults.js",
-     "js/equipment/equipment-stat-source.js",
-     "js/skills/support-debuff.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 1.5,
-    "to": 1.65
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.defensePenetration",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.defensePenetration",
-   "pages": [],
-   "reader": {
-    "key": "defensePenetration",
-    "files": 5,
-    "sample": [
-     "js/skills/support-debuff.js",
-     "js/balance/numeric-compression-formula.js",
-     "js/combat/shared-skill-runtime.js",
-     "js/combat/skill-effect-runtime.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 0,
-    "to": 1
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.defenseIgnore",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 2,
-   "instance": "passiveDefinitions.2.defenseIgnore",
-   "pages": [],
-   "reader": {
-    "key": "defenseIgnore",
-    "files": 17,
-    "sample": [
-     "js/items/companion-token-model.js",
-     "js/character/companion-model.js",
-     "js/skills/passive-model.js",
-     "js/core/core-game.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 0,
-    "to": 1
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.effect",
-   "module": "characters/passives",
-   "type": "string",
-   "count": 2,
-   "instance": "passiveDefinitions.2.effect",
-   "pages": [],
-   "reader": {
-    "key": "effect",
-    "files": 43,
-    "sample": [
-     "js/items/companion-token-model.js",
-     "js/skills/passive-model.js",
-     "js/skills/skill-effect-schema.js",
-     "js/combat/seconds-timeline.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": "damage",
-    "to": "damage·測"
-   },
-   "editor": "reverted",
-   "validator": "removed",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.effects",
-   "module": "characters/passives",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "passiveDefinitions.2.effects",
-   "pages": [],
-   "reader": {
-    "key": "effects",
-    "files": 47,
-    "sample": [
-     "js/balance/progression-model.js",
-     "js/items/companion-token-model.js",
-     "js/skills/passive-model.js",
-     "js/skills/companion-skill-model.js"
-    ]
-   },
-   "status": "no-value"
-  },
-  {
-   "pattern": "passiveDefinitions.*.eventPassive.event",
-   "module": "characters/passives",
-   "type": "string",
-   "count": 2,
-   "instance": "passiveDefinitions.2.eventPassive.event",
-   "pages": [],
-   "reader": {
-    "key": "event",
-    "files": 31,
-    "sample": [
-     "js/ui/themes.js",
-     "js/core/startup-guard.js",
-     "js/items/companion-token-model.js",
-     "js/combat/seconds-timeline.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": "kill",
-    "to": "kill·測"
-   },
-   "editor": "reverted",
-   "validator": "reverted",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.eventPassive.power",
-   "module": "characters/passives",
-   "type": "number",
-   "count": 1,
-   "instance": "passiveDefinitions.2.eventPassive.power",
-   "pages": [],
-   "reader": {
-    "key": "power",
-    "files": 30,
-    "sample": [
-     "js/balance/progression-model.js",
-     "js/items/companion-token-model.js",
-     "js/skills/passive-model.js",
-     "js/combat/seconds-schema.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 0.8,
-    "to": 0.88
-   },
-   "editor": "reverted",
-   "validator": "reverted",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.eventPassive.maxAttacks",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 1,
-   "instance": "passiveDefinitions.2.eventPassive.maxAttacks",
-   "pages": [],
-   "reader": {
-    "key": "maxAttacks",
-    "files": 3,
-    "sample": [
-     "js/skills/skill-system-model.js",
-     "js/combat/event-trigger-runtime.js",
-     "js/ui/seconds-battle.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 3,
-    "to": 4
-   },
-   "editor": "reverted",
-   "validator": "reverted",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.weaponTypes",
-   "module": "characters/passives",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "passiveDefinitions.2.weaponTypes",
-   "pages": [],
-   "reader": {
-    "key": "weaponTypes",
-    "files": 6,
-    "sample": [
-     "js/character/character-level-core.js",
-     "js/ui/skill-ui.js",
-     "js/combat/control-status-summon.js",
-     "js/ui/inventory-icon-model.js"
-    ]
-   },
-   "status": "no-value"
-  },
-  {
-   "pattern": "passiveDefinitions.*.eventPassive.reduction",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 1,
-   "instance": "passiveDefinitions.3.eventPassive.reduction",
-   "pages": [],
-   "reader": {
-    "key": "reduction",
-    "files": 9,
-    "sample": [
-     "js/combat/seconds-timeline.js",
-     "js/combat/seconds-schema.js",
-     "js/skills/support-debuff.js",
-     "js/equipment/equipment-identity.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 1,
-    "to": 2
-   },
-   "editor": "reverted",
-   "validator": "reverted",
-   "game": "reverted",
-   "source": "skillSystem.definitions",
-   "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
-  },
-  {
-   "pattern": "passiveDefinitions.*.eventPassive.cooldown",
-   "module": "characters/passives",
-   "type": "integer",
-   "count": 1,
-   "instance": "passiveDefinitions.3.eventPassive.cooldown",
-   "pages": [],
-   "reader": {
-    "key": "cooldown",
-    "files": 24,
-    "sample": [
-     "js/items/companion-token-model.js",
-     "js/combat/seconds-timeline.js",
-     "js/combat/seconds-schema.js",
-     "js/core/game-catalog.js"
-    ]
-   },
-   "status": "derived",
-   "edit": {
-    "from": 2,
-    "to": 3
-   },
-   "editor": "reverted",
-   "validator": "reverted",
    "game": "reverted",
    "source": "skillSystem.definitions",
    "note": "被動陣列由技能定義投影產生。已確認修改來源技能的 name 後此處同步改變。"
@@ -34864,7 +34364,7 @@
    "pattern": "story.quests.*.stages.*.rewards.items",
    "module": "systems/story",
    "type": "empty-array",
-   "count": 16,
+   "count": 17,
    "instance": "story.quests.0.stages.0.rewards.items",
    "pages": [
     "creation/story",
@@ -35809,7 +35309,7 @@
    "pattern": "story.quests.*.stages.*.rewards.items.*.type",
    "module": "systems/story",
    "type": "string",
-   "count": 6,
+   "count": 2,
    "instance": "story.quests.1.stages.1.rewards.items.0.type",
    "pages": [
     "creation/story",
@@ -35834,7 +35334,7 @@
    "pattern": "story.quests.*.stages.*.rewards.items.*.key",
    "module": "systems/story",
    "type": "string",
-   "count": 6,
+   "count": 2,
    "instance": "story.quests.1.stages.1.rewards.items.0.key",
    "pages": [
     "creation/story",
@@ -35859,7 +35359,7 @@
    "pattern": "story.quests.*.stages.*.rewards.items.*.quantity",
    "module": "systems/story",
    "type": "integer",
-   "count": 6,
+   "count": 2,
    "instance": "story.quests.1.stages.1.rewards.items.0.quantity",
    "pages": [
     "creation/story",
@@ -36000,31 +35500,6 @@
    "editor": "preserved",
    "validator": "preserved",
    "game": "preserved"
-  },
-  {
-   "pattern": "story.quests.*.stages.*.rewards.items.*.job",
-   "module": "systems/story",
-   "type": "integer",
-   "count": 4,
-   "instance": "story.quests.1.stages.4.rewards.items.0.job",
-   "pages": [
-    "creation/story",
-    "shop/story",
-    "story-main/story",
-    "story-side/story",
-    "story-npc/story"
-   ],
-   "reader": {
-    "key": "job",
-    "files": 84,
-    "sample": [
-     "js/balance/progression-model.js",
-     "js/items/companion-token-model.js",
-     "js/character/companion-model.js",
-     "js/skills/companion-skill-model.js"
-    ]
-   },
-   "status": "constrained"
   },
   {
    "pattern": "story.quests.*.stages.*.encounter.training",
@@ -36632,7 +36107,7 @@
    "pattern": "skillSystem.definitions.*.id",
    "module": "combat/skills",
    "type": "string",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.id",
    "pages": [
     "creation/skillSystem",
@@ -36663,7 +36138,7 @@
    "pattern": "skillSystem.definitions.*.name",
    "module": "combat/skills",
    "type": "string",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.name",
    "pages": [
     "creation/skillSystem",
@@ -36732,7 +36207,7 @@
    "pattern": "skillSystem.definitions.*.requiredLevel",
    "module": "combat/skills",
    "type": "integer",
-   "count": 66,
+   "count": 64,
    "instance": "skillSystem.definitions.0.requiredLevel",
    "pages": [
     "creation/skillSystem",
@@ -36770,7 +36245,7 @@
    "pattern": "skillSystem.definitions.*.cooldown",
    "module": "combat/skills",
    "type": "integer",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.cooldown",
    "pages": [
     "creation/skillSystem",
@@ -36808,7 +36283,7 @@
    "pattern": "skillSystem.definitions.*.power",
    "module": "combat/skills",
    "type": "number",
-   "count": 62,
+   "count": 60,
    "instance": "skillSystem.definitions.0.power",
    "pages": [
     "creation/skillSystem",
@@ -36846,7 +36321,7 @@
    "pattern": "skillSystem.definitions.*.effect",
    "module": "combat/skills",
    "type": "string",
-   "count": 62,
+   "count": 60,
    "instance": "skillSystem.definitions.0.effect",
    "pages": [
     "creation/skillSystem",
@@ -36887,7 +36362,7 @@
    "pattern": "skillSystem.definitions.*.element",
    "module": "combat/skills",
    "type": "string",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.element",
    "pages": [
     "creation/skillSystem",
@@ -36928,7 +36403,7 @@
    "pattern": "skillSystem.definitions.*.maxTargets",
    "module": "combat/skills",
    "type": "integer",
-   "count": 62,
+   "count": 60,
    "instance": "skillSystem.definitions.0.maxTargets",
    "pages": [
     "creation/skillSystem",
@@ -36966,7 +36441,7 @@
    "pattern": "skillSystem.definitions.*.requiresAdvanced",
    "module": "combat/skills",
    "type": "boolean",
-   "count": 62,
+   "count": 60,
    "instance": "skillSystem.definitions.0.requiresAdvanced",
    "pages": [
     "creation/skillSystem",
@@ -37004,7 +36479,7 @@
    "pattern": "skillSystem.definitions.*.description",
    "module": "combat/skills",
    "type": "string",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.description",
    "pages": [
     "creation/skillSystem",
@@ -37042,7 +36517,7 @@
    "pattern": "skillSystem.definitions.*.baseCritRate",
    "module": "combat/skills",
    "type": "integer",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.baseCritRate",
    "pages": [
     "creation/skillSystem",
@@ -37080,7 +36555,7 @@
    "pattern": "skillSystem.definitions.*.baseCritDamage",
    "module": "combat/skills",
    "type": "number",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.baseCritDamage",
    "pages": [
     "creation/skillSystem",
@@ -37118,7 +36593,7 @@
    "pattern": "skillSystem.definitions.*.defensePenetration",
    "module": "combat/skills",
    "type": "integer",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.defensePenetration",
    "pages": [
     "creation/skillSystem",
@@ -37156,7 +36631,7 @@
    "pattern": "skillSystem.definitions.*.defenseIgnore",
    "module": "combat/skills",
    "type": "integer",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.defenseIgnore",
    "pages": [
     "creation/skillSystem",
@@ -37233,7 +36708,7 @@
    "pattern": "skillSystem.definitions.*.iconType",
    "module": "combat/skills",
    "type": "string",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.iconType",
    "pages": [
     "creation/skillSystem",
@@ -37272,7 +36747,7 @@
    "pattern": "skillSystem.definitions.*.usageScope",
    "module": "combat/skills",
    "type": "string",
-   "count": 62,
+   "count": 60,
    "instance": "skillSystem.definitions.0.usageScope",
    "pages": [
     "creation/skillSystem",
@@ -37311,7 +36786,7 @@
    "pattern": "skillSystem.definitions.*.partnerId",
    "module": "combat/skills",
    "type": "null",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.partnerId",
    "pages": [
     "creation/skillSystem",
@@ -37342,7 +36817,7 @@
    "pattern": "skillSystem.definitions.*.unlockConditions.characterLevel",
    "module": "combat/skills",
    "type": "integer",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.unlockConditions.characterLevel",
    "pages": [
     "creation/skillSystem",
@@ -37380,7 +36855,7 @@
    "pattern": "skillSystem.definitions.*.unlockConditions.quests",
    "module": "combat/skills",
    "type": "empty-array",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.unlockConditions.quests",
    "pages": [
     "creation/skillSystem",
@@ -37411,7 +36886,7 @@
    "pattern": "skillSystem.definitions.*.unlockConditions.materials",
    "module": "combat/skills",
    "type": "empty-array",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.unlockConditions.materials",
    "pages": [
     "creation/skillSystem",
@@ -37442,7 +36917,7 @@
    "pattern": "skillSystem.definitions.*.unlockConditions.bossKills",
    "module": "combat/skills",
    "type": "empty-array",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.unlockConditions.bossKills",
    "pages": [
     "creation/skillSystem",
@@ -37473,7 +36948,7 @@
    "pattern": "skillSystem.definitions.*.unlockConditions.eliteKills",
    "module": "combat/skills",
    "type": "empty-array",
-   "count": 74,
+   "count": 72,
    "instance": "skillSystem.definitions.0.unlockConditions.eliteKills",
    "pages": [
     "creation/skillSystem",
@@ -37504,7 +36979,7 @@
    "pattern": "skillSystem.definitions.*.unlockConditions.bossEquipment",
    "module": "combat/skills",
    "type": "empty-array",
-   "count": 79,
+   "count": 77,
    "instance": "skillSystem.definitions.0.unlockConditions.bossEquipment",
    "pages": [
     "creation/skillSystem",
@@ -37535,7 +37010,7 @@
    "pattern": "skillSystem.definitions.*.type",
    "module": "combat/skills",
    "type": "string",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.type",
    "pages": [
     "creation/skillSystem",
@@ -37566,7 +37041,7 @@
    "pattern": "skillSystem.definitions.*.jobs.*",
    "module": "combat/skills",
    "type": "integer",
-   "count": 101,
+   "count": 98,
    "instance": "skillSystem.definitions.0.jobs.0",
    "pages": [
     "creation/skillSystem",
@@ -37597,7 +37072,7 @@
    "pattern": "skillSystem.definitions.*.adapter.job",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.adapter.job",
    "pages": [
     "creation/skillSystem",
@@ -37628,7 +37103,7 @@
    "pattern": "skillSystem.definitions.*.adapter.index",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.adapter.index",
    "pages": [
     "creation/skillSystem",
@@ -37659,7 +37134,7 @@
    "pattern": "skillSystem.definitions.*.adapter.kind",
    "module": "combat/skills",
    "type": "string",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.adapter.kind",
    "pages": [
     "creation/skillSystem",
@@ -37690,7 +37165,7 @@
    "pattern": "skillSystem.definitions.*.sources",
    "module": "combat/skills",
    "type": "empty-array",
-   "count": 25,
+   "count": 24,
    "instance": "skillSystem.definitions.0.sources",
    "pages": [
     "creation/skillSystem",
@@ -37721,7 +37196,7 @@
    "pattern": "skillSystem.definitions.*.timing.cooldownSeconds",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.cooldownSeconds",
    "pages": [
     "creation/skillSystem",
@@ -37759,7 +37234,7 @@
    "pattern": "skillSystem.definitions.*.timing.mpCost",
    "module": "combat/skills",
    "type": "number",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.mpCost",
    "pages": [
     "creation/skillSystem",
@@ -37797,7 +37272,7 @@
    "pattern": "skillSystem.definitions.*.timing.castSeconds",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.castSeconds",
    "pages": [
     "creation/skillSystem",
@@ -37835,7 +37310,7 @@
    "pattern": "skillSystem.definitions.*.timing.actionCostSeconds",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.actionCostSeconds",
    "pages": [
     "creation/skillSystem",
@@ -37872,7 +37347,7 @@
    "pattern": "skillSystem.definitions.*.timing.priority",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.priority",
    "pages": [
     "creation/skillSystem",
@@ -37910,7 +37385,7 @@
    "pattern": "skillSystem.definitions.*.timing.durationSeconds",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.durationSeconds",
    "pages": [
     "creation/skillSystem",
@@ -37948,7 +37423,7 @@
    "pattern": "skillSystem.definitions.*.timing.bossDurationSeconds",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.bossDurationSeconds",
    "pages": [
     "creation/skillSystem",
@@ -37984,7 +37459,7 @@
    "pattern": "skillSystem.definitions.*.timing.tickIntervalSeconds",
    "module": "combat/skills",
    "type": "integer",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.tickIntervalSeconds",
    "pages": [
     "creation/skillSystem",
@@ -38021,7 +37496,7 @@
    "pattern": "skillSystem.definitions.*.timing.condition",
    "module": "combat/skills",
    "type": "string",
-   "count": 83,
+   "count": 80,
    "instance": "skillSystem.definitions.0.timing.condition",
    "pages": [
     "creation/skillSystem",
@@ -38086,10 +37561,86 @@
    "game": "preserved"
   },
   {
+   "pattern": "skillSystem.definitions.*.disabled",
+   "module": "combat/skills",
+   "type": "boolean",
+   "count": 55,
+   "instance": "skillSystem.definitions.0.disabled",
+   "pages": [
+    "creation/skillSystem",
+    "battle/skillSystem",
+    "roster/skillSystem",
+    "partnerRoster/skillSystem",
+    "character/skillSystem",
+    "skills/skillSystem",
+    "skills/combatMigration",
+    "equipment/skillSystem",
+    "worn/skillSystem",
+    "forge/skillSystem",
+    "story-main/skillSystem"
+   ],
+   "reader": {
+    "key": "disabled",
+    "files": 48,
+    "sample": [
+     "js/ui/core-screen-views.js",
+     "js/ui/core-equipment-views.js",
+     "js/core/core-game.js",
+     "js/equipment/equipment-stat-source.js"
+    ]
+   },
+   "status": "effective",
+   "edit": {
+    "from": true,
+    "to": false
+   },
+   "editor": "preserved",
+   "validator": "preserved",
+   "game": "preserved"
+  },
+  {
+   "pattern": "skillSystem.definitions.*.deleted",
+   "module": "combat/skills",
+   "type": "boolean",
+   "count": 54,
+   "instance": "skillSystem.definitions.0.deleted",
+   "pages": [
+    "creation/skillSystem",
+    "battle/skillSystem",
+    "roster/skillSystem",
+    "partnerRoster/skillSystem",
+    "character/skillSystem",
+    "skills/skillSystem",
+    "skills/combatMigration",
+    "equipment/skillSystem",
+    "worn/skillSystem",
+    "forge/skillSystem",
+    "story-main/skillSystem"
+   ],
+   "reader": {
+    "key": "deleted",
+    "files": 5,
+    "sample": [
+     "js/character/companions.js",
+     "js/ui/inventory-icon-model.js",
+     "js/balance/balance-modules.js",
+     "js/character/companion-unlocks.js"
+    ]
+   },
+   "status": "effective",
+   "edit": {
+    "from": true,
+    "to": false
+   },
+   "editor": "preserved",
+   "validator": "preserved",
+   "game": "preserved"
+  },
+  {
    "pattern": "skillSystem.definitions.*.sources.*.type",
    "module": "combat/skills",
    "type": "string",
-   "count": 58,
+   "count": 56,
    "instance": "skillSystem.definitions.1.sources.0.type",
    "pages": [
     "creation/skillSystem",
@@ -38155,10 +37706,48 @@
    "game": "preserved"
   },
   {
+   "pattern": "skillSystem.definitions.*.sources.*.level",
+   "module": "combat/skills",
+   "type": "integer",
+   "count": 18,
+   "instance": "skillSystem.definitions.5.sources.0.level",
+   "pages": [
+    "creation/skillSystem",
+    "battle/skillSystem",
+    "roster/skillSystem",
+    "partnerRoster/skillSystem",
+    "character/skillSystem",
+    "skills/skillSystem",
+    "skills/combatMigration",
+    "equipment/skillSystem",
+    "worn/skillSystem",
+    "forge/skillSystem",
+    "story-main/skillSystem"
+   ],
+   "reader": {
+    "key": "level",
+    "files": 58,
+    "sample": [
+     "js/balance/progression-model.js",
+     "js/character/companion-model.js",
+     "js/world/quest-design-model.js",
+     "js/world/drop-rework-model.js"
+    ]
+   },
+   "status": "effective",
+   "edit": {
+    "from": 10,
+    "to": 11
+   },
+   "editor": "preserved",
+   "validator": "preserved",
+   "game": "preserved"
+  },
+  {
    "pattern": "skillSystem.definitions.*.weaponTypes",
    "module": "combat/skills",
    "type": "empty-array",
-   "count": 47,
+   "count": 45,
    "instance": "skillSystem.definitions.6.weaponTypes",
    "pages": [
     "creation/skillSystem",
@@ -38511,48 +38100,10 @@
    "game": "preserved"
   },
   {
-   "pattern": "skillSystem.definitions.*.disabled",
-   "module": "combat/skills",
-   "type": "boolean",
-   "count": 2,
-   "instance": "skillSystem.definitions.6.disabled",
-   "pages": [
-    "creation/skillSystem",
-    "battle/skillSystem",
-    "roster/skillSystem",
-    "partnerRoster/skillSystem",
-    "character/skillSystem",
-    "skills/skillSystem",
-    "skills/combatMigration",
-    "equipment/skillSystem",
-    "worn/skillSystem",
-    "forge/skillSystem",
-    "story-main/skillSystem"
-   ],
-   "reader": {
-    "key": "disabled",
-    "files": 48,
-    "sample": [
-     "js/ui/core-screen-views.js",
-     "js/ui/core-equipment-views.js",
-     "js/core/core-game.js",
-     "js/equipment/equipment-stat-source.js"
-    ]
-   },
-   "status": "effective",
-   "edit": {
-    "from": false,
-    "to": true
-   },
-   "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
-  },
-  {
    "pattern": "skillSystem.definitions.*.sources.*.companionId",
    "module": "combat/skills",
    "type": "integer",
-   "count": 15,
+   "count": 14,
    "instance": "skillSystem.definitions.7.sources.0.companionId",
    "pages": [
     "creation/skillSystem",
@@ -38590,7 +38141,7 @@
    "pattern": "skillSystem.definitions.*.target",
    "module": "combat/skills",
    "type": "string",
-   "count": 43,
+   "count": 40,
    "instance": "skillSystem.definitions.10.target",
    "pages": [
     "creation/skillSystem",
@@ -38630,7 +38181,7 @@
    "pattern": "skillSystem.definitions.*.kind",
    "module": "combat/skills",
    "type": "string",
-   "count": 23,
+   "count": 20,
    "instance": "skillSystem.definitions.10.kind",
    "pages": [
     "creation/skillSystem",
@@ -39131,7 +38682,7 @@
    "pattern": "skillSystem.definitions.*.effects.*.key",
    "module": "combat/skills",
    "type": "string",
-   "count": 4,
+   "count": 3,
    "instance": "skillSystem.definitions.55.effects.0.key",
    "pages": [
     "creation/skillSystem",
@@ -39172,7 +38723,7 @@
    "pattern": "skillSystem.definitions.*.effects.*.value",
    "module": "combat/skills",
    "type": "integer",
-   "count": 4,
+   "count": 3,
    "instance": "skillSystem.definitions.55.effects.0.value",
    "pages": [
     "creation/skillSystem",
@@ -39207,49 +38758,11 @@
    "game": "preserved"
   },
   {
-   "pattern": "skillSystem.definitions.*.sources.*.level",
-   "module": "combat/skills",
-   "type": "integer",
-   "count": 16,
-   "instance": "skillSystem.definitions.57.sources.0.level",
-   "pages": [
-    "creation/skillSystem",
-    "battle/skillSystem",
-    "roster/skillSystem",
-    "partnerRoster/skillSystem",
-    "character/skillSystem",
-    "skills/skillSystem",
-    "skills/combatMigration",
-    "equipment/skillSystem",
-    "worn/skillSystem",
-    "forge/skillSystem",
-    "story-main/skillSystem"
-   ],
-   "reader": {
-    "key": "level",
-    "files": 58,
-    "sample": [
-     "js/balance/progression-model.js",
-     "js/character/companion-model.js",
-     "js/world/quest-design-model.js",
-     "js/world/drop-rework-model.js"
-    ]
-   },
-   "status": "effective",
-   "edit": {
-    "from": 5,
-    "to": 6
-   },
-   "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
-  },
-  {
    "pattern": "skillSystem.definitions.*.powerPerLevel",
    "module": "combat/skills",
    "type": "integer",
-   "count": 23,
-   "instance": "skillSystem.definitions.57.powerPerLevel",
+   "count": 21,
+   "instance": "skillSystem.definitions.56.powerPerLevel",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39287,8 +38800,8 @@
    "pattern": "skillSystem.definitions.*.hitCount",
    "module": "combat/skills",
    "type": "integer",
-   "count": 21,
-   "instance": "skillSystem.definitions.57.hitCount",
+   "count": 19,
+   "instance": "skillSystem.definitions.56.hitCount",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39326,7 +38839,7 @@
    "module": "combat/skills",
    "type": "string",
    "count": 19,
-   "instance": "skillSystem.definitions.57.commonEffectKeys.0",
+   "instance": "skillSystem.definitions.56.commonEffectKeys.0",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39363,7 +38876,7 @@
    "module": "combat/skills",
    "type": "boolean",
    "count": 17,
-   "instance": "skillSystem.definitions.57.targetLimit",
+   "instance": "skillSystem.definitions.56.targetLimit",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39399,7 +38912,7 @@
    "module": "combat/skills",
    "type": "string",
    "count": 8,
-   "instance": "skillSystem.definitions.57.systemEffect",
+   "instance": "skillSystem.definitions.56.systemEffect",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39430,7 +38943,7 @@
    "module": "combat/skills",
    "type": "integer",
    "count": 1,
-   "instance": "skillSystem.definitions.69.procChancePerLevel",
+   "instance": "skillSystem.definitions.68.procChancePerLevel",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39468,7 +38981,7 @@
    "module": "combat/skills",
    "type": "empty-array",
    "count": 1,
-   "instance": "skillSystem.definitions.69.commonEffectKeys",
+   "instance": "skillSystem.definitions.68.commonEffectKeys",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39498,7 +39011,7 @@
    "module": "combat/skills",
    "type": "integer",
    "count": 16,
-   "instance": "skillSystem.definitions.69.adapters.0.job",
+   "instance": "skillSystem.definitions.68.adapters.0.job",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39529,7 +39042,7 @@
    "module": "combat/skills",
    "type": "integer",
    "count": 16,
-   "instance": "skillSystem.definitions.69.adapters.0.index",
+   "instance": "skillSystem.definitions.68.adapters.0.index",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39570,7 +39083,7 @@
    "module": "combat/skills",
    "type": "string",
    "count": 16,
-   "instance": "skillSystem.definitions.69.adapters.0.kind",
+   "instance": "skillSystem.definitions.68.adapters.0.kind",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39597,224 +39110,11 @@
    "status": "constrained"
   },
   {
-   "pattern": "skillSystem.definitions.*.effects",
-   "module": "combat/skills",
-   "type": "empty-array",
-   "count": 2,
-   "instance": "skillSystem.definitions.70.effects",
-   "pages": [
-    "creation/skillSystem",
-    "battle/skillSystem",
-    "roster/skillSystem",
-    "partnerRoster/skillSystem",
-    "character/skillSystem",
-    "skills/skillSystem",
-    "skills/combatMigration",
-    "equipment/skillSystem",
-    "worn/skillSystem",
-    "forge/skillSystem",
-    "story-main/skillSystem"
-   ],
-   "reader": {
-    "key": "effects",
-    "files": 47,
-    "sample": [
-     "js/balance/progression-model.js",
-     "js/items/companion-token-model.js",
-     "js/skills/passive-model.js",
-     "js/skills/companion-skill-model.js"
-    ]
-   },
-   "status": "no-value"
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.event",
-   "module": "combat/skills",
-   "type": "string",
-   "count": 2,
-   "instance": "skillSystem.definitions.70.eventPassive.event",
-   "pages": [
-    "creation/skillSystem",
-    "battle/skillSystem",
-    "roster/skillSystem",
-    "partnerRoster/skillSystem",
-    "character/skillSystem",
-    "skills/skillSystem",
-    "skills/combatMigration",
-    "equipment/skillSystem",
-    "worn/skillSystem",
-    "forge/skillSystem",
-    "story-main/skillSystem"
-   ],
-   "reader": {
-    "key": "event",
-    "files": 31,
-    "sample": [
-     "js/ui/themes.js",
-     "js/core/startup-guard.js",
-     "js/items/companion-token-model.js",
-     "js/combat/seconds-timeline.js"
-    ]
-   },
-   "status": "constrained"
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.power",
-   "module": "combat/skills",
-   "type": "number",
-   "count": 1,
-   "instance": "skillSystem.definitions.70.eventPassive.power",
-   "pages": [
-    "creation/skillSystem",
-    "battle/skillSystem",
-    "roster/skillSystem",
-    "partnerRoster/skillSystem",
-    "character/skillSystem",
-    "skills/skillSystem",
-    "skills/combatMigration",
-    "equipment/skillSystem",
-    "worn/skillSystem",
-    "forge/skillSystem",
-    "story-main/skillSystem"
-   ],
-   "reader": {
-    "key": "power",
-    "files": 30,
-    "sample": [
-     "js/balance/progression-model.js",
-     "js/items/companion-token-model.js",
-     "js/skills/passive-model.js",
-     "js/combat/seconds-schema.js"
-    ]
-   },
-   "status": "effective",
-   "edit": {
-    "from": 0.8,
-    "to": 0.88
-   },
-   "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.maxAttacks",
-   "module": "combat/skills",
-   "type": "integer",
-   "count": 1,
-   "instance": "skillSystem.definitions.70.eventPassive.maxAttacks",
-   "pages": [
-    "creation/skillSystem",
-    "battle/skillSystem",
-    "roster/skillSystem",
-    "partnerRoster/skillSystem",
-    "character/skillSystem",
-    "skills/skillSystem",
-    "skills/combatMigration",
-    "equipment/skillSystem",
-    "worn/skillSystem",
-    "forge/skillSystem",
-    "story-main/skillSystem"
-   ],
-   "reader": {
-    "key": "maxAttacks",
-    "files": 3,
-    "sample": [
-     "js/skills/skill-system-model.js",
-     "js/combat/event-trigger-runtime.js",
-     "js/ui/seconds-battle.js"
-    ]
-   },
-   "status": "effective",
-   "edit": {
-    "from": 3,
-    "to": 4
-   },
-   "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.reduction",
-   "module": "combat/skills",
-   "type": "integer",
-   "count": 1,
-   "instance": "skillSystem.definitions.71.eventPassive.reduction",
-   "pages": [
-    "creation/skillSystem",
-    "battle/skillSystem",
-    "roster/skillSystem",
-    "partnerRoster/skillSystem",
-    "character/skillSystem",
-    "skills/skillSystem",
-    "skills/combatMigration",
-    "equipment/skillSystem",
-    "worn/skillSystem",
-    "forge/skillSystem",
-    "story-main/skillSystem"
-   ],
-   "reader": {
-    "key": "reduction",
-    "files": 9,
-    "sample": [
-     "js/combat/seconds-timeline.js",
-     "js/combat/seconds-schema.js",
-     "js/skills/support-debuff.js",
-     "js/equipment/equipment-identity.js"
-    ]
-   },
-   "status": "effective",
-   "edit": {
-    "from": 1,
-    "to": 2
-   },
-   "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.cooldown",
-   "module": "combat/skills",
-   "type": "integer",
-   "count": 1,
-   "instance": "skillSystem.definitions.71.eventPassive.cooldown",
-   "pages": [
-    "creation/skillSystem",
-    "battle/skillSystem",
-    "roster/skillSystem",
-    "partnerRoster/skillSystem",
-    "character/skillSystem",
-    "skills/skillSystem",
-    "skills/combatMigration",
-    "equipment/skillSystem",
-    "worn/skillSystem",
-    "forge/skillSystem",
-    "story-main/skillSystem"
-   ],
-   "reader": {
-    "key": "cooldown",
-    "files": 24,
-    "sample": [
-     "js/items/companion-token-model.js",
-     "js/combat/seconds-timeline.js",
-     "js/combat/seconds-schema.js",
-     "js/core/game-catalog.js"
-    ]
-   },
-   "status": "effective",
-   "edit": {
-    "from": 2,
-    "to": 3
-   },
-   "editor": "preserved",
-   "validator": "preserved",
-   "game": "preserved"
-  },
-  {
    "pattern": "skillSystem.definitions.*.statusMaxTargets",
    "module": "combat/skills",
    "type": "integer",
    "count": 1,
-   "instance": "skillSystem.definitions.73.statusMaxTargets",
+   "instance": "skillSystem.definitions.70.statusMaxTargets",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39850,7 +39150,7 @@
    "module": "combat/skills",
    "type": "integer",
    "count": 1,
-   "instance": "skillSystem.definitions.75.attackSpeedPct",
+   "instance": "skillSystem.definitions.72.attackSpeedPct",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39888,7 +39188,7 @@
    "module": "combat/skills",
    "type": "number",
    "count": 1,
-   "instance": "skillSystem.definitions.80.reviveHpRatio",
+   "instance": "skillSystem.definitions.77.reviveHpRatio",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39924,7 +39224,7 @@
    "module": "combat/skills",
    "type": "string",
    "count": 1,
-   "instance": "skillSystem.definitions.81.summonMonsterId",
+   "instance": "skillSystem.definitions.78.summonMonsterId",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39959,7 +39259,7 @@
    "module": "combat/skills",
    "type": "integer",
    "count": 1,
-   "instance": "skillSystem.definitions.81.summonCount",
+   "instance": "skillSystem.definitions.78.summonCount",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -39994,7 +39294,7 @@
    "module": "combat/skills",
    "type": "string",
    "count": 1,
-   "instance": "skillSystem.definitions.81.summonKind",
+   "instance": "skillSystem.definitions.78.summonKind",
    "pages": [
     "creation/skillSystem",
     "battle/skillSystem",
@@ -40057,7 +39357,7 @@
    "pattern": "skillSystem.classRules.*.initial.*.skillId",
    "module": "combat/skill-system",
    "type": "string",
-   "count": 8,
+   "count": 12,
    "instance": "skillSystem.classRules.0.initial.0.skillId",
    "pages": [
     "creation/skillSystem",
@@ -40086,7 +39386,7 @@
    "pattern": "skillSystem.classRules.*.initial.*.level",
    "module": "combat/skill-system",
    "type": "integer",
-   "count": 8,
+   "count": 12,
    "instance": "skillSystem.classRules.0.initial.0.level",
    "pages": [
     "creation/skillSystem",
