@@ -84,7 +84,7 @@ function labelOf(v,k){
 // 完整欄位名稱對照；查不到時以下方單字表拆解駝峰命名組合
 const KEY_ZH={
  id:'識別碼',name:'名稱',title:'標題',label:'標籤',text:'文字',description:'說明',hint:'提示',type:'類型',kind:'種類',key:'鍵值',value:'數值',values:'數值表',version:'版本',schemaVersion:'結構版本',schema:'資料格式',revision:'修訂號',enabled:'啟用',disabled:'停用',hidden:'隱藏',order:'排序',priority:'優先度',category:'分類',group:'群組',groups:'群組',tags:'標籤',icon:'圖示',iconType:'圖示類型',color:'顏色',
- hp:'生命',atk:'攻擊',def:'防禦',mp:'魔力',maxMp:'最大魔力',crit:'暴擊率',critDamage:'暴擊傷害倍率',pierce:'防禦穿透',defenseIgnore:'無視防禦比例',lifesteal:'生命竊取',evasion:'閃避率',elementBonus:'屬性增傷',bossDamage:'對首領增傷',speedBonus:'速度加成',attackSpeed:'攻擊速度',attackSpeedPct:'攻擊速度 %',
+ hp:'生命',atk:'攻擊',def:'防禦',mp:'魔力',maxMp:'最大魔力',crit:'暴擊率',critDamage:'暴擊傷害倍率',pierce:'防禦穿透',defenseIgnore:'無視防禦比例',lifesteal:'生命竊取',evasion:'閃避率',elementBonus:'屬性增傷',bossDamage:'對首領增傷',speedBonus:'速度加成',attackSpeed:'攻擊速度',speedPct:'速度 %',attackSpeedPct:'速度 %（舊名）',
  job:'職業編號',jobs:'適用職業',main:'主屬性',advanced:'進階職業名稱',classes:'職業',skills:'技能',active:'主動技能',proc:'觸發技能',support:'輔助技能',core:'核心技能',passives:'被動技能',weapon:'武器',weaponType:'武器類型',weaponTypes:'可用武器類型',rating:'評級',
  activation:'施放方式',effect:'效果類型',element:'屬性',race:'種族',power:'技能倍率',cooldown:'冷卻（舊回合制相容值）',cooldownSeconds:'冷卻秒數',duration:'持續時間',durationSeconds:'持續秒數',durationMinutes:'持續分鐘',maxTargets:'最多目標數',hitCount:'攻擊段數',requiredLevel:'需求人物等級',requiresAdvanced:'需要轉職',characterLevel:'人物等級',baseCritRate:'基礎暴擊率',baseCritDamage:'基礎暴擊傷害',defensePenetration:'防禦穿透',mpCost:'魔力消耗',castSeconds:'詠唱秒數',initialCooldownSeconds:'開場冷卻秒數',timing:'時間設定',
  cost:'價格',sellPrice:'賣出價格',buyCost:'購買價格',shopPrice:'商店價格',shopEnabled:'商店販售',shopAvailable:'商店可購買',requiredVip:'需求 VIP 等級',healAmount:'治療量',healFraction:'治療生命比例',healThreshold:'治療門檻',boostType:'增益類型',bonusPercent:'加成百分點',statEffects:'能力效果',stackable:'可堆疊',quantity:'數量',
@@ -137,8 +137,8 @@ function valueHint(k,v){
  const R=base?._reference||{};if(typeof v!=='string')return '';
  const tables={element:R.elements,race:R.races,activation:R.activations,effect:R.effects,quality:R.qualities,type:R.itemTypes};
  const t=tables[k];if(t&&t[v])return t[v];
- if(k==='stat'&&{atk:1,attackSpeedPct:1,crit:1,hp:1,def:1}[v])return {atk:'攻擊',attackSpeedPct:'攻擊速度',crit:'暴擊率',hp:'生命',def:'防禦'}[v]+'（寶石可用：atk、attackSpeedPct、crit、hp、def）';
- if(k==='unit'&&{flat:1,percent:1,ratio:1}[v])return {flat:'固定值',percent:'百分比（1＝1%，攻擊速度用）',ratio:'比例（0.01＝1%）'}[v];
+ if(k==='stat'&&{atk:1,speedPct:1,crit:1,hp:1,def:1}[v])return {atk:'攻擊',speedPct:'速度',crit:'暴擊率',hp:'生命',def:'防禦'}[v]+'（寶石可用：atk、speedPct、crit、hp、def）';
+ if(k==='unit'&&{flat:1,percent:1,ratio:1}[v])return {flat:'固定值',percent:'百分比（1＝1%，速度用）',ratio:'比例（0.01＝1%）'}[v];
  for(const t2 of [R.elements,R.races,R.activations,R.effects,R.qualities])if(t2&&typeof t2[v]==='string'&&(k===undefined))return t2[v];
  if(R.equipmentExclusive?.[v])return R.equipmentExclusive[v];
  return '';
@@ -1191,7 +1191,7 @@ function friendlyLabel(path,v){
 // ---------- 寶石 ----------
 // skillSystem.gems 只有 5 種效果（kind 0～4），各 3 階數值；名稱、說明、顏色、圖示在 inventoryIcons 的 gem 列，
 // 識別碼 = (階級-1)×5 + kind（與遊戲 GEMS 編號相同）。
-const GEM_STAT={atk:'攻擊',attackSpeedPct:'攻擊速度',crit:'暴擊率',hp:'生命',def:'防禦'};
+const GEM_STAT={atk:'攻擊',speedPct:'速度',crit:'暴擊率',hp:'生命',def:'防禦'};
 const GEM_UNIT={flat:'固定值',percent:'百分比（1＝1%）',ratio:'比例（0.01＝1%）'};
 function gemRows(kind){const rows=Array.isArray(draft.inventoryIcons)?draft.inventoryIcons:[];return [0,1,2].map(t=>{const key=String(t*5+kind),i=rows.findIndex(r=>r.kind==='gem'&&String(r.key)===key);return {tier:t+1,key,index:i,row:rows[i]};});}
 function gemValue(g,v){return g.base?.unit==='ratio'?Math.round(v*1000)/10+'%':g.base?.unit==='percent'?v+'%':String(v);}
