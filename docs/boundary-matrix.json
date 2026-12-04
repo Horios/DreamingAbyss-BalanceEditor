@@ -1,8 +1,8 @@
 {
  "schema": "dreaming-abyss-boundary-v1",
  "game": {
-  "dataCommit": "88207aa249d2bf9ae4156761aabf636ea2b0c611",
-  "dataSha256": "fbb5b5deb9061cd0e235b6ce0b811f83ac4103d7edb652ffcd093f78a715f254"
+  "dataCommit": "50bf44d94b4e25ce87d58d638f5ee95396fe307f",
+  "dataSha256": "fa6dddbafe30c3be31ebfd7e10fac6488e0d4823c7e708c9df756731b9b75da6"
  },
  "kinds": {
   "zero": "0",
@@ -836,7 +836,7 @@
    }
   },
   {
-   "pattern": "balance.affixes.baseValues.attackPerTier.min",
+   "pattern": "balance.affixes.baseValues.attack.min",
    "module": "equipment/affix-pools",
    "type": "integer",
    "from": 0,
@@ -846,7 +846,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "baseValues.attackPerTier 範圍無效",
+     "validatorReason": "baseValues.attack 範圍無效",
      "verdict": "blocked"
     },
     "huge": {
@@ -868,7 +868,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.attackPerTier.min：型別必須為 number",
+     "validatorReason": "balance  balance.affixes.baseValues.attack.min：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -876,13 +876,13 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.attackPerTier.min：此欄位不可為 null",
+     "validatorReason": "balance  balance.affixes.baseValues.attack.min：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
   },
   {
-   "pattern": "balance.affixes.baseValues.attackPerTier.max",
+   "pattern": "balance.affixes.baseValues.attack.max",
    "module": "equipment/affix-pools",
    "type": "integer",
    "from": 1,
@@ -899,7 +899,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "baseValues.attackPerTier 範圍無效",
+     "validatorReason": "baseValues.attack 範圍無效",
      "verdict": "blocked"
     },
     "huge": {
@@ -921,7 +921,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.attackPerTier.max：型別必須為 number",
+     "validatorReason": "balance  balance.affixes.baseValues.attack.max：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -929,13 +929,13 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.attackPerTier.max：此欄位不可為 null",
+     "validatorReason": "balance  balance.affixes.baseValues.attack.max：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
   },
   {
-   "pattern": "balance.affixes.baseValues.hpPerTier.min",
+   "pattern": "balance.affixes.baseValues.hp.min",
    "module": "equipment/affix-pools",
    "type": "integer",
    "from": 1,
@@ -952,7 +952,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "baseValues.hpPerTier 範圍無效",
+     "validatorReason": "baseValues.hp 範圍無效",
      "verdict": "blocked"
     },
     "huge": {
@@ -960,7 +960,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "baseValues.hpPerTier 範圍無效",
+     "validatorReason": "baseValues.hp 範圍無效",
      "verdict": "blocked"
     },
     "fraction": {
@@ -975,7 +975,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.hpPerTier.min：型別必須為 number",
+     "validatorReason": "balance  balance.affixes.baseValues.hp.min：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -983,13 +983,13 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.hpPerTier.min：此欄位不可為 null",
+     "validatorReason": "balance  balance.affixes.baseValues.hp.min：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
   },
   {
-   "pattern": "balance.affixes.baseValues.hpPerTier.max",
+   "pattern": "balance.affixes.baseValues.hp.max",
    "module": "equipment/affix-pools",
    "type": "integer",
    "from": 3,
@@ -1006,7 +1006,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "baseValues.hpPerTier 範圍無效",
+     "validatorReason": "baseValues.hp 範圍無效",
      "verdict": "blocked"
     },
     "huge": {
@@ -1028,7 +1028,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.hpPerTier.max：型別必須為 number",
+     "validatorReason": "balance  balance.affixes.baseValues.hp.max：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -1036,13 +1036,13 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.hpPerTier.max：此欄位不可為 null",
+     "validatorReason": "balance  balance.affixes.baseValues.hp.max：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
   },
   {
-   "pattern": "balance.affixes.baseValues.defensePerTier.min",
+   "pattern": "balance.affixes.baseValues.defense.min",
    "module": "equipment/affix-pools",
    "type": "integer",
    "from": 0,
@@ -1052,7 +1052,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "baseValues.defensePerTier 範圍無效",
+     "validatorReason": "baseValues.defense 範圍無效",
      "verdict": "blocked"
     },
     "huge": {
@@ -1060,7 +1060,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "baseValues.defensePerTier 範圍無效",
+     "validatorReason": "baseValues.defense 範圍無效",
      "verdict": "blocked"
     },
     "fraction": {
@@ -1075,7 +1075,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.defensePerTier.min：型別必須為 number",
+     "validatorReason": "balance  balance.affixes.baseValues.defense.min：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -1083,13 +1083,13 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.defensePerTier.min：此欄位不可為 null",
+     "validatorReason": "balance  balance.affixes.baseValues.defense.min：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
   },
   {
-   "pattern": "balance.affixes.baseValues.defensePerTier.max",
+   "pattern": "balance.affixes.baseValues.defense.max",
    "module": "equipment/affix-pools",
    "type": "integer",
    "from": 1,
@@ -1106,7 +1106,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "baseValues.defensePerTier 範圍無效",
+     "validatorReason": "baseValues.defense 範圍無效",
      "verdict": "blocked"
     },
     "huge": {
@@ -1128,7 +1128,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.defensePerTier.max：型別必須為 number",
+     "validatorReason": "balance  balance.affixes.baseValues.defense.max：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -1136,7 +1136,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.baseValues.defensePerTier.max：此欄位不可為 null",
+     "validatorReason": "balance  balance.affixes.baseValues.defense.max：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
@@ -3965,10 +3965,10 @@
    }
   },
   {
-   "pattern": "balance.affixes.rerollCost.goldPerTier",
+   "pattern": "balance.affixes.rerollCost.gold",
    "module": "equipment/affix-pools",
    "type": "integer",
-   "from": 80,
+   "from": 120,
    "cases": {
     "zero": {
      "to": 0,
@@ -3993,7 +3993,7 @@
      "verdict": "accepted"
     },
     "fraction": {
-     "to": 80.5,
+     "to": 120.5,
      "rules": "accepted",
      "editor": "preserved",
      "validator": "preserved",
@@ -4004,7 +4004,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.rerollCost.goldPerTier：型別必須為 number",
+     "validatorReason": "balance  balance.affixes.rerollCost.gold：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -4012,7 +4012,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "balance  balance.affixes.rerollCost.goldPerTier：此欄位不可為 null",
+     "validatorReason": "balance  balance.affixes.rerollCost.gold：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
@@ -4021,7 +4021,7 @@
    "pattern": "balance.affixes.rerollCost.dustPerRoll",
    "module": "equipment/affix-pools",
    "type": "integer",
-   "from": 10,
+   "from": 20,
    "cases": {
     "zero": {
      "to": 0,
@@ -4046,7 +4046,7 @@
      "verdict": "accepted"
     },
     "fraction": {
-     "to": 10.5,
+     "to": 20.5,
      "rules": "accepted",
      "editor": "preserved",
      "validator": "preserved",
@@ -5451,6 +5451,604 @@
    }
   },
   {
+   "pattern": "balanceSettings.progression.characterLevel.xpBase",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 120,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "validator": "changed",
+     "validatorBecame": 1,
+     "verdict": "changed"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "validator": "changed",
+     "validatorBecame": 1,
+     "verdict": "changed"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 120.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 8,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.xpBase：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 8,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.xpBase：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.xpLinear",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 160,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 0,
+     "validator": "changed",
+     "validatorBecame": 0,
+     "verdict": "changed"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 160.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 5,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.xpLinear：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 5,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.xpLinear：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.xpQuadratic",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 45,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 0,
+     "validator": "changed",
+     "validatorBecame": 0,
+     "verdict": "changed"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 45.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.xpQuadratic：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.xpQuadratic：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.monsterKillXp",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 1,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "rejected",
+     "editorReason": "人物等級設定 progression.characterLevel.monsterKillXp 無效。",
+     "validator": "changed",
+     "validatorBecame": 0,
+     "verdict": "editor-stricter"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 1.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "changed",
+     "validatorBecame": 1,
+     "validatorReverted": true,
+     "verdict": "changed"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.monsterKillXp：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.monsterKillXp：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.eliteKillXp",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 3,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "rejected",
+     "editorReason": "人物等級設定 progression.characterLevel.eliteKillXp 無效。",
+     "validator": "changed",
+     "validatorBecame": 0,
+     "verdict": "editor-stricter"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 3.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "changed",
+     "validatorBecame": 3,
+     "validatorReverted": true,
+     "verdict": "changed"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 3,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.eliteKillXp：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 3,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.eliteKillXp：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.bossKillXp",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 10,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "rejected",
+     "editorReason": "人物等級設定 progression.characterLevel.bossKillXp 無效。",
+     "validator": "changed",
+     "validatorBecame": 0,
+     "verdict": "editor-stricter"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 10.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "changed",
+     "validatorBecame": 10,
+     "validatorReverted": true,
+     "verdict": "changed"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 10,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.bossKillXp：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 10,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.bossKillXp：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.maxLevel",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 10,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "validator": "changed",
+     "validatorBecame": 1,
+     "verdict": "changed"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "rejected",
+     "verdict": "rejected"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 10.5,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 10,
+     "editorReverted": true,
+     "validator": "changed",
+     "validatorBecame": 10,
+     "validatorReverted": true,
+     "verdict": "changed"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 10,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.maxLevel：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 10,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.maxLevel：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.classBonus.*.hp",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 6,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "rejected",
+     "verdict": "rejected"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "changed",
+     "validatorBecame": 2,
+     "verdict": "changed"
+    },
+    "fraction": {
+     "to": 6.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.classBonus.0.hp：型別必須為 number",
+     "verdict": "blocked"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.classBonus.0.hp：此欄位不可為 null",
+     "verdict": "blocked"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.classBonus.*.atk",
+   "module": "characters/progression",
+   "type": "number",
+   "from": 1.2,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "rejected",
+     "verdict": "rejected"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "changed",
+     "validatorBecame": 0.2,
+     "verdict": "changed"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.classBonus.0.atk：型別必須為 number",
+     "verdict": "blocked"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.classBonus.0.atk：此欄位不可為 null",
+     "verdict": "blocked"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.classBonus.*.def",
+   "module": "characters/progression",
+   "type": "number",
+   "from": 1.2,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "rejected",
+     "verdict": "rejected"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "changed",
+     "validatorBecame": 0.6,
+     "verdict": "changed"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.classBonus.0.def：型別必須為 number",
+     "verdict": "blocked"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.classBonus.0.def：此欄位不可為 null",
+     "verdict": "blocked"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.progression.characterLevel.classBonus.*.crit",
+   "module": "characters/progression",
+   "type": "integer",
+   "from": 0,
+   "cases": {
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "changed",
+     "validatorBecame": 0,
+     "validatorReverted": true,
+     "verdict": "changed"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "changed",
+     "validatorBecame": 0,
+     "validatorReverted": true,
+     "verdict": "changed"
+    },
+    "fraction": {
+     "to": 0.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.classBonus.0.crit：型別必須為 number",
+     "verdict": "blocked"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.progression.characterLevel.classBonus.0.crit：此欄位不可為 null",
+     "verdict": "blocked"
+    }
+   }
+  },
+  {
    "pattern": "balanceSettings.skills.proc.baseChance",
    "module": "combat/skill-settings",
    "type": "number",
@@ -5959,549 +6557,6 @@
    }
   },
   {
-   "pattern": "balanceSettings.skills.mastery.xpBase",
-   "module": "combat/skill-settings",
-   "type": "integer",
-   "from": 8,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "validator": "changed",
-     "validatorBecame": 1,
-     "verdict": "changed"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "validator": "changed",
-     "validatorBecame": 1,
-     "verdict": "changed"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 8.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 8,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.xpBase：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 8,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.xpBase：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.xpLinear",
-   "module": "combat/skill-settings",
-   "type": "integer",
-   "from": 5,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "changed",
-     "validatorBecame": 0,
-     "verdict": "changed"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 5.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 5,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.xpLinear：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 5,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.xpLinear：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.xpQuadratic",
-   "module": "combat/skill-settings",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "changed",
-     "validatorBecame": 0,
-     "verdict": "changed"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.xpQuadratic：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.xpQuadratic：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.skillUseXp",
-   "module": "combat/skill-settings",
-   "type": "integer",
-   "from": 2,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "changed",
-     "validatorBecame": 0,
-     "verdict": "changed"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 2.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 2,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.skillUseXp：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 2,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.skillUseXp：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.basicAttackXp",
-   "module": "combat/skill-settings",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "changed",
-     "validatorBecame": 0,
-     "verdict": "changed"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.basicAttackXp：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.basicAttackXp：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.maxLevel",
-   "module": "combat/skill-settings",
-   "type": "integer",
-   "from": 30,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "validator": "changed",
-     "validatorBecame": 1,
-     "verdict": "changed"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 30.5,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 30,
-     "editorReverted": true,
-     "validator": "changed",
-     "validatorBecame": 30,
-     "validatorReverted": true,
-     "verdict": "changed"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 30,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.maxLevel：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 30,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.maxLevel：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.classBonus.*.hp",
-   "module": "combat/skill-settings",
-   "type": "integer",
-   "from": 2,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "changed",
-     "validatorBecame": 2,
-     "validatorReverted": true,
-     "verdict": "changed"
-    },
-    "fraction": {
-     "to": 2.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.classBonus.0.hp：型別必須為 number",
-     "verdict": "blocked"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.classBonus.0.hp：此欄位不可為 null",
-     "verdict": "blocked"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.classBonus.*.atk",
-   "module": "combat/skill-settings",
-   "type": "number",
-   "from": 0.2,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "changed",
-     "validatorBecame": 0.2,
-     "validatorReverted": true,
-     "verdict": "changed"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.classBonus.0.atk：型別必須為 number",
-     "verdict": "blocked"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.classBonus.0.atk：此欄位不可為 null",
-     "verdict": "blocked"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.classBonus.*.def",
-   "module": "combat/skill-settings",
-   "type": "number",
-   "from": 0.6,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "changed",
-     "validatorBecame": 0.6,
-     "validatorReverted": true,
-     "verdict": "changed"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.classBonus.0.def：型別必須為 number",
-     "verdict": "blocked"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.classBonus.0.def：此欄位不可為 null",
-     "verdict": "blocked"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.skills.mastery.classBonus.*.crit",
-   "module": "combat/skill-settings",
-   "type": "integer",
-   "from": 0,
-   "cases": {
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "changed",
-     "validatorBecame": 0,
-     "validatorReverted": true,
-     "verdict": "changed"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "changed",
-     "validatorBecame": 0,
-     "validatorReverted": true,
-     "verdict": "changed"
-    },
-    "fraction": {
-     "to": 0.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.classBonus.0.crit：型別必須為 number",
-     "verdict": "blocked"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.skills.mastery.classBonus.0.crit：此欄位不可為 null",
-     "verdict": "blocked"
-    }
-   }
-  },
-  {
    "pattern": "balanceSettings.equipment.bagCapacity",
    "module": "equipment/settings",
    "type": "integer",
@@ -6614,63 +6669,7 @@
    }
   },
   {
-   "pattern": "balanceSettings.equipment.requiredLevel.perTier",
-   "module": "equipment/settings",
-   "type": "integer",
-   "from": 5,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 5.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 5,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.requiredLevel.perTier：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 5,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.requiredLevel.perTier：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.baseStats.weaponAttackPerTier",
+   "pattern": "balanceSettings.equipment.baseStats.weaponAttack",
    "module": "equipment/settings",
    "type": "integer",
    "from": 3,
@@ -6686,8 +6685,9 @@
      "to": -1,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "裝備基礎白值 weaponAttack 必須為非負有限數值",
+     "verdict": "blocked"
     },
     "huge": {
      "to": 1000000000000,
@@ -6710,7 +6710,7 @@
      "editorBecame": 3,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.weaponAttackPerTier：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.weaponAttack：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -6720,13 +6720,13 @@
      "editorBecame": 3,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.weaponAttackPerTier：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.weaponAttack：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.baseStats.armorHpPerTier",
+   "pattern": "balanceSettings.equipment.baseStats.armorHp",
    "module": "equipment/settings",
    "type": "integer",
    "from": 8,
@@ -6742,8 +6742,9 @@
      "to": -1,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "裝備基礎白值 armorHp 必須為非負有限數值",
+     "verdict": "blocked"
     },
     "huge": {
      "to": 1000000000000,
@@ -6766,7 +6767,7 @@
      "editorBecame": 8,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.armorHpPerTier：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.armorHp：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -6776,13 +6777,13 @@
      "editorBecame": 8,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.armorHpPerTier：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.armorHp：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.baseStats.armorDefensePerTier",
+   "pattern": "balanceSettings.equipment.baseStats.armorDefense",
    "module": "equipment/settings",
    "type": "integer",
    "from": 2,
@@ -6798,8 +6799,9 @@
      "to": -1,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "裝備基礎白值 armorDefense 必須為非負有限數值",
+     "verdict": "blocked"
     },
     "huge": {
      "to": 1000000000000,
@@ -6822,7 +6824,7 @@
      "editorBecame": 2,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.armorDefensePerTier：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.armorDefense：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -6832,13 +6834,13 @@
      "editorBecame": 2,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.armorDefensePerTier：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.armorDefense：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.baseStats.accessoryAttackPerTier",
+   "pattern": "balanceSettings.equipment.baseStats.offhandAttack",
    "module": "equipment/settings",
    "type": "integer",
    "from": 1,
@@ -6854,8 +6856,9 @@
      "to": -1,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "裝備基礎白值 offhandAttack 必須為非負有限數值",
+     "verdict": "blocked"
     },
     "huge": {
      "to": 1000000000000,
@@ -6878,7 +6881,7 @@
      "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.accessoryAttackPerTier：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandAttack：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -6888,13 +6891,13 @@
      "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.accessoryAttackPerTier：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandAttack：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.baseStats.accessoryHpPerTier",
+   "pattern": "balanceSettings.equipment.baseStats.offhandHp",
    "module": "equipment/settings",
    "type": "integer",
    "from": 3,
@@ -6910,8 +6913,9 @@
      "to": -1,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "裝備基礎白值 offhandHp 必須為非負有限數值",
+     "verdict": "blocked"
     },
     "huge": {
      "to": 1000000000000,
@@ -6934,7 +6938,7 @@
      "editorBecame": 3,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.accessoryHpPerTier：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandHp：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -6944,13 +6948,70 @@
      "editorBecame": 3,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.accessoryHpPerTier：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandHp：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.baseStats.offhandAttackPerTier",
+   "pattern": "balanceSettings.equipment.baseStats.offhandDefense",
+   "module": "equipment/settings",
+   "type": "integer",
+   "from": 2,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "裝備基礎白值 offhandDefense 必須為非負有限數值",
+     "verdict": "blocked"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 2.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 2,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandDefense：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 2,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandDefense：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.equipment.baseStats.accessoryAttack",
    "module": "equipment/settings",
    "type": "integer",
    "from": 1,
@@ -6966,8 +7027,9 @@
      "to": -1,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "裝備基礎白值 accessoryAttack 必須為非負有限數值",
+     "verdict": "blocked"
     },
     "huge": {
      "to": 1000000000000,
@@ -6990,7 +7052,7 @@
      "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandAttackPerTier：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.accessoryAttack：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -7000,13 +7062,13 @@
      "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandAttackPerTier：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.accessoryAttack：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.baseStats.offhandHpPerTier",
+   "pattern": "balanceSettings.equipment.baseStats.accessoryHp",
    "module": "equipment/settings",
    "type": "integer",
    "from": 3,
@@ -7022,8 +7084,9 @@
      "to": -1,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "裝備基礎白值 accessoryHp 必須為非負有限數值",
+     "verdict": "blocked"
     },
     "huge": {
      "to": 1000000000000,
@@ -7046,7 +7109,7 @@
      "editorBecame": 3,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandHpPerTier：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.accessoryHp：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -7056,7 +7119,7 @@
      "editorBecame": 3,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.offhandHpPerTier：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.baseStats.accessoryHp：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
@@ -7125,7 +7188,7 @@
    "pattern": "balanceSettings.equipment.enhance.levels.*.cost.dust",
    "module": "equipment/settings",
    "type": "integer",
-   "from": 2,
+   "from": 10,
    "cases": {
     "zero": {
      "to": 0,
@@ -7150,7 +7213,7 @@
      "verdict": "accepted"
     },
     "fraction": {
-     "to": 2.5,
+     "to": 10.5,
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
@@ -7161,7 +7224,7 @@
      "to": "x",
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 2,
+     "editorBecame": 10,
      "editorReverted": true,
      "validator": "rejected",
      "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.cost.dust：型別必須為 number",
@@ -7171,7 +7234,7 @@
      "to": null,
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 2,
+     "editorBecame": 10,
      "editorReverted": true,
      "validator": "rejected",
      "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.cost.dust：此欄位不可為 null",
@@ -7331,107 +7394,7 @@
    }
   },
   {
-   "pattern": "balanceSettings.equipment.enhance.levels.*.baseBonus",
-   "module": "equipment/settings",
-   "type": "number",
-   "from": 0.05,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "強化表 +1：基礎能力加成無效",
-     "verdict": "blocked"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "rejected",
-     "validatorReason": "強化表 +1：基礎能力加成無效",
-     "verdict": "blocked"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.05,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.baseBonus：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.05,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.baseBonus：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.enhance.statPerLevel",
-   "module": "equipment/settings",
-   "type": "number",
-   "from": 0.05,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.05,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.statPerLevel：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.05,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.statPerLevel：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.enhance.orePerTierPerLevel",
+   "pattern": "balanceSettings.equipment.enhance.levels.*.stats.weapon.atk",
    "module": "equipment/settings",
    "type": "integer",
    "from": 2,
@@ -7445,10 +7408,8 @@
     },
     "negative": {
      "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "rules": "rejected",
+     "verdict": "rejected"
     },
     "huge": {
      "to": 1000000000000,
@@ -7461,8 +7422,9 @@
      "to": 2.5,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "強化表 +1：強化白值必須是 null，或含 weapon、armor、attackHp、defense 的非負整數",
+     "verdict": "blocked"
     },
     "string": {
      "to": "x",
@@ -7471,7 +7433,7 @@
      "editorBecame": 2,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.orePerTierPerLevel：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.weapon.atk：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -7481,16 +7443,16 @@
      "editorBecame": 2,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.orePerTierPerLevel：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.weapon.atk：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.enhance.dustStartLevel",
+   "pattern": "balanceSettings.equipment.enhance.levels.*.stats.armor.hp",
    "module": "equipment/settings",
    "type": "integer",
-   "from": 6,
+   "from": 5,
    "cases": {
     "zero": {
      "to": 0,
@@ -7501,10 +7463,8 @@
     },
     "negative": {
      "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "rules": "rejected",
+     "verdict": "rejected"
     },
     "huge": {
      "to": 1000000000000,
@@ -7514,204 +7474,37 @@
      "verdict": "accepted"
     },
     "fraction": {
-     "to": 6.5,
+     "to": 5.5,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "強化表 +1：強化白值必須是 null，或含 weapon、armor、attackHp、defense 的非負整數",
+     "verdict": "blocked"
     },
     "string": {
      "to": "x",
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 6,
+     "editorBecame": 5,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.dustStartLevel：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.armor.hp：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
      "to": null,
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 6,
+     "editorBecame": 5,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.dustStartLevel：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.armor.hp：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.enhance.dustPerTierPerLevelAboveStart",
-   "module": "equipment/settings",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.dustPerTierPerLevelAboveStart：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.dustPerTierPerLevelAboveStart：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.enhance.etherStartLevel",
-   "module": "equipment/settings",
-   "type": "integer",
-   "from": 10,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 10.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 10,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.etherStartLevel：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 10,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.etherStartLevel：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.enhance.etherCost",
-   "module": "equipment/settings",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.etherCost：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.etherCost：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.enhance.flatStatsPerLevel.atk",
+   "pattern": "balanceSettings.equipment.enhance.levels.*.stats.armor.def",
    "module": "equipment/settings",
    "type": "integer",
    "from": 1,
@@ -7739,8 +7532,9 @@
      "to": 1.5,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "強化表 +1：強化白值必須是 null，或含 weapon、armor、attackHp、defense 的非負整數",
+     "verdict": "blocked"
     },
     "string": {
      "to": "x",
@@ -7749,7 +7543,7 @@
      "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerLevel.atk：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.armor.def：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -7759,13 +7553,13 @@
      "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerLevel.atk：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.armor.def：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.enhance.flatStatsPerLevel.hp",
+   "pattern": "balanceSettings.equipment.enhance.levels.*.stats.attackHp.atk",
    "module": "equipment/settings",
    "type": "integer",
    "from": 1,
@@ -7793,8 +7587,9 @@
      "to": 1.5,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "強化表 +1：強化白值必須是 null，或含 weapon、armor、attackHp、defense 的非負整數",
+     "verdict": "blocked"
     },
     "string": {
      "to": "x",
@@ -7803,7 +7598,7 @@
      "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerLevel.hp：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.attackHp.atk：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -7813,16 +7608,16 @@
      "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerLevel.hp：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.attackHp.atk：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.enhance.flatStatsPerLevel.def",
+   "pattern": "balanceSettings.equipment.enhance.levels.*.stats.attackHp.hp",
    "module": "equipment/settings",
-   "type": "number",
-   "from": 0.35,
+   "type": "integer",
+   "from": 3,
    "cases": {
     "zero": {
      "to": 0,
@@ -7843,33 +7638,41 @@
      "validator": "preserved",
      "verdict": "accepted"
     },
+    "fraction": {
+     "to": 3.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "強化表 +1：強化白值必須是 null，或含 weapon、armor、attackHp、defense 的非負整數",
+     "verdict": "blocked"
+    },
     "string": {
      "to": "x",
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 0.35,
+     "editorBecame": 3,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerLevel.def：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.attackHp.hp：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
      "to": null,
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 0.35,
+     "editorBecame": 3,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerLevel.def：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.attackHp.hp：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.atk",
+   "pattern": "balanceSettings.equipment.enhance.levels.*.stats.defense.def",
    "module": "equipment/settings",
-   "type": "number",
-   "from": 0.02,
+   "type": "integer",
+   "from": 1,
    "cases": {
     "zero": {
      "to": 0,
@@ -7890,33 +7693,41 @@
      "validator": "preserved",
      "verdict": "accepted"
     },
+    "fraction": {
+     "to": 1.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "強化表 +1：強化白值必須是 null，或含 weapon、armor、attackHp、defense 的非負整數",
+     "verdict": "blocked"
+    },
     "string": {
      "to": "x",
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 0.02,
+     "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.atk：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.defense.def：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
      "to": null,
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 0.02,
+     "editorBecame": 1,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.atk：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.stats.defense.def：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
   },
   {
-   "pattern": "balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.hp",
+   "pattern": "balanceSettings.equipment.enhance.levels.*.tokenBonus",
    "module": "equipment/settings",
    "type": "number",
-   "from": 0.08,
+   "from": 0.06,
    "cases": {
     "zero": {
      "to": 0,
@@ -7927,81 +7738,38 @@
     },
     "negative": {
      "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "強化表 +1：信物加成無效",
+     "verdict": "blocked"
     },
     "huge": {
      "to": 1000000000000,
      "rules": "accepted",
      "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "validator": "rejected",
+     "validatorReason": "強化表 +1：信物加成無效",
+     "verdict": "blocked"
     },
     "string": {
      "to": "x",
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 0.08,
+     "editorBecame": 0.06,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.hp：型別必須為 number",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.tokenBonus：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
      "to": null,
      "rules": "accepted",
      "editor": "changed",
-     "editorBecame": 0.08,
+     "editorBecame": 0.06,
      "editorReverted": true,
      "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.hp：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.def",
-   "module": "equipment/settings",
-   "type": "number",
-   "from": 0.015,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.015,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.def：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.015,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.def：此欄位不可為 null",
+     "validatorReason": "平衡設定  balanceSettings.equipment.enhance.levels.0.tokenBonus：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
@@ -8276,62 +8044,6 @@
    }
   },
   {
-   "pattern": "balanceSettings.equipment.boss.craftGoldPerTier",
-   "module": "equipment/settings",
-   "type": "integer",
-   "from": 250,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 250.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 250,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.boss.craftGoldPerTier：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 250,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.boss.craftGoldPerTier：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
    "pattern": "balanceSettings.equipment.boss.craftMaterialCount",
    "module": "equipment/settings",
    "type": "integer",
@@ -8383,6 +8095,62 @@
      "editorReverted": true,
      "validator": "rejected",
      "validatorReason": "平衡設定  balanceSettings.equipment.boss.craftMaterialCount：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.equipment.boss.craftGold",
+   "module": "equipment/settings",
+   "type": "integer",
+   "from": 250,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 250.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 250,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.boss.craftGold：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 250,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.boss.craftGold：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
@@ -8676,202 +8444,6 @@
    }
   },
   {
-   "pattern": "balanceSettings.equipment.difficultyAffix.baseAttackPerTier",
-   "module": "equipment/settings",
-   "type": "number",
-   "from": 0.6,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.6,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.baseAttackPerTier：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.6,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.baseAttackPerTier：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.difficultyAffix.baseHpPerTier",
-   "module": "equipment/settings",
-   "type": "number",
-   "from": 2.2,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 2.2,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.baseHpPerTier：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 2.2,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.baseHpPerTier：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.difficultyAffix.defenseBasePerTier",
-   "module": "equipment/settings",
-   "type": "number",
-   "from": 0.5,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.5,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.defenseBasePerTier：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.5,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.defenseBasePerTier：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.equipment.difficultyAffix.defensePerRankPerTier",
-   "module": "equipment/settings",
-   "type": "number",
-   "from": 0.2,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.2,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.defensePerRankPerTier：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.2,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.defensePerRankPerTier：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
    "pattern": "balanceSettings.equipment.difficultyAffix.critBase",
    "module": "equipment/settings",
    "type": "integer",
@@ -8979,6 +8551,202 @@
      "editorReverted": true,
      "validator": "rejected",
      "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.critPerRank：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.equipment.difficultyAffix.baseAttack",
+   "module": "equipment/settings",
+   "type": "number",
+   "from": 0.6,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 0.6,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.baseAttack：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 0.6,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.baseAttack：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.equipment.difficultyAffix.baseHp",
+   "module": "equipment/settings",
+   "type": "number",
+   "from": 2.2,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 2.2,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.baseHp：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 2.2,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.baseHp：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.equipment.difficultyAffix.defenseBase",
+   "module": "equipment/settings",
+   "type": "number",
+   "from": 0.5,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 0.5,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.defenseBase：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 0.5,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.defenseBase：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.equipment.difficultyAffix.defensePerRank",
+   "module": "equipment/settings",
+   "type": "number",
+   "from": 0.2,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 0.2,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.defensePerRank：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 0.2,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.equipment.difficultyAffix.defensePerRank：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
@@ -17360,10 +17128,10 @@
    }
   },
   {
-   "pattern": "balanceSettings.combat.seconds.attackSpeed.maxAttacksPerSecond",
+   "pattern": "balanceSettings.combat.seconds.classes.*.minIntervalSeconds",
    "module": "combat/rules",
    "type": "number",
-   "from": 1.5,
+   "from": 0.6666666666666666,
    "cases": {
     "zero": {
      "to": 0,
@@ -17393,7 +17161,7 @@
    }
   },
   {
-   "pattern": "balanceSettings.combat.seconds.attackSpeed.minimumBonusPct",
+   "pattern": "balanceSettings.combat.seconds.speedRule.minimumBonusPct",
    "module": "combat/rules",
    "type": "integer",
    "from": -90,
@@ -18569,62 +18337,6 @@
      "editorReverted": true,
      "validator": "rejected",
      "validatorReason": "平衡設定  balanceSettings.quests.tutorial.rewardOre：委託／支線：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.quests.tutorial.armorTier",
-   "module": "systems/quests",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.quests.tutorial.armorTier：委託／支線：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.quests.tutorial.armorTier：委託／支線：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
@@ -21493,122 +21205,6 @@
    }
   },
   {
-   "pattern": "balanceSettings.quests.design.side.*.objectives.*.quantity",
-   "module": "systems/quests",
-   "type": "integer",
-   "from": 4,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 4.5,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.quests.design.side.0.objectives.0.quantity：委託／支線：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.quests.design.side.0.objectives.0.quantity：委託／支線：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "balanceSettings.quests.design.side.*.objectives.*.quantityMax",
-   "module": "systems/quests",
-   "type": "integer",
-   "from": 4,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 4.5,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.quests.design.side.0.objectives.0.quantityMax：委託／支線：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "支線 slime_gel：需求類型、數量或消耗設定無效",
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.quests.design.side.0.objectives.0.quantityMax：委託／支線：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
    "pattern": "balanceSettings.quests.design.side.*.rewards.gold",
    "module": "systems/quests",
    "type": "integer",
@@ -23169,6 +22765,130 @@
    }
   },
   {
+   "pattern": "balanceSettings.maps.levelRanges.*.min",
+   "module": "world/maps",
+   "type": "integer",
+   "from": 1,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "editorReverted": true,
+     "validator": "preserved",
+     "verdict": "editor-stricter"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "editorReverted": true,
+     "validator": "preserved",
+     "verdict": "editor-stricter"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 1.5,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "editorReverted": true,
+     "validator": "preserved",
+     "verdict": "editor-stricter"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.maps.levelRanges.0.min：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 1,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.maps.levelRanges.0.min：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "balanceSettings.maps.levelRanges.*.max",
+   "module": "world/maps",
+   "type": "integer",
+   "from": 5,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 5,
+     "editorReverted": true,
+     "validator": "preserved",
+     "verdict": "editor-stricter"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 5,
+     "editorReverted": true,
+     "validator": "preserved",
+     "verdict": "editor-stricter"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "fraction": {
+     "to": 5.5,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 5,
+     "editorReverted": true,
+     "validator": "preserved",
+     "verdict": "editor-stricter"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 5,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.maps.levelRanges.0.max：型別必須為 number",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "changed",
+     "editorBecame": 5,
+     "editorReverted": true,
+     "validator": "rejected",
+     "validatorReason": "平衡設定  balanceSettings.maps.levelRanges.0.max：此欄位不可為 null",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
    "pattern": "balanceSettings.maps.catalog.*.min",
    "module": "world/maps",
    "type": "integer",
@@ -23195,11 +22915,9 @@
     "huge": {
      "to": 1000000000000,
      "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "無名密林 的等級範圍無效。",
-     "validator": "rejected",
-     "validatorReason": "地圖資料無效：map0",
-     "verdict": "rejected"
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
     },
     "fraction": {
      "to": 1.5,
@@ -23546,66 +23264,6 @@
    }
   },
   {
-   "pattern": "balanceSettings.drops.entries.*.quantityMin",
-   "module": "world/drops",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "掉落規則 map0_mob0_material_normal 數量必須是 1~999 整數，且最大值不可小於最小值。",
-     "validator": "rejected",
-     "validatorReason": "掉落規則資料無效：map0_mob0_material_normal",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "掉落規則 map0_mob0_material_normal 數量必須是 1~999 整數，且最大值不可小於最小值。",
-     "validator": "rejected",
-     "validatorReason": "掉落規則資料無效：map0_mob0_material_normal",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "掉落規則 map0_mob0_material_normal 數量必須是 1~999 整數，且最大值不可小於最小值。",
-     "validator": "rejected",
-     "validatorReason": "掉落規則資料無效：map0_mob0_material_normal",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.drops.entries.0.quantityMin：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "平衡設定  balanceSettings.drops.entries.0.quantityMin：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
    "pattern": "balanceSettings.drops.entries.*.quantityMax",
    "module": "world/drops",
    "type": "integer",
@@ -23764,446 +23422,6 @@
     "null": {
      "to": null,
      "rules": "rejected",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "equipmentPowerSystem.strength.multipliers.*",
-   "module": "equipment/power-system",
-   "type": "number",
-   "from": 0.8,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：multipliers",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：multipliers",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 100,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：multipliers",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.8,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.multipliers.0：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.multipliers.0：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "equipmentPowerSystem.strength.bossMultipliers.*",
-   "module": "equipment/power-system",
-   "type": "number",
-   "from": 1.15,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：bossMultipliers",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：bossMultipliers",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 100,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：bossMultipliers",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1.15,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.bossMultipliers.0：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.bossMultipliers.0：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "equipmentPowerSystem.strength.legacyMultipliers.*",
-   "module": "equipment/power-system",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：legacyMultipliers",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：legacyMultipliers",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 100,
-     "validator": "rejected",
-     "validatorReason": "T 級倍率無效：legacyMultipliers",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.8,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.legacyMultipliers.0：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.01,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.legacyMultipliers.0：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "equipmentPowerSystem.strength.legacyBossLevelBonus",
-   "module": "equipment/power-system",
-   "type": "integer",
-   "from": 7,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "preserved",
-     "verdict": "editor-stricter"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 100,
-     "validator": "preserved",
-     "verdict": "editor-stricter"
-    },
-    "fraction": {
-     "to": 7.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 7,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.legacyBossLevelBonus：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.legacyBossLevelBonus：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "equipmentPowerSystem.strength.weightsByDifficulty.*.*",
-   "module": "equipment/power-system",
-   "type": "integer",
-   "from": 8,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "rejected",
-     "validatorReason": "T 級權重無效",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1000000000,
-     "validator": "preserved",
-     "verdict": "editor-stricter"
-    },
-    "fraction": {
-     "to": 8.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 8,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.weightsByDifficulty.0.0：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.strength.weightsByDifficulty.0.0：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "equipmentPowerSystem.rerollItem.sellPrice",
-   "module": "equipment/power-system",
-   "type": "integer",
-   "from": 80,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1000000000,
-     "validator": "preserved",
-     "verdict": "editor-stricter"
-    },
-    "fraction": {
-     "to": 80.5,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 80,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.rerollItem.sellPrice：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.rerollItem.sellPrice：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "equipmentPowerSystem.rerollItem.shopChance",
-   "module": "equipment/power-system",
-   "type": "number",
-   "from": 0.06,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0.06,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.rerollItem.shopChance：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.rerollItem.shopChance：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "equipmentPowerSystem.rerollItem.shopPrice",
-   "module": "equipment/power-system",
-   "type": "integer",
-   "from": 650,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "validator": "preserved",
-     "verdict": "editor-stricter"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "validator": "preserved",
-     "verdict": "editor-stricter"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1000000000,
-     "validator": "preserved",
-     "verdict": "editor-stricter"
-    },
-    "fraction": {
-     "to": 650.5,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 651,
-     "validator": "preserved",
-     "verdict": "editor-stricter"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 650,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.rerollItem.shopPrice：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "validator": "rejected",
-     "validatorReason": "裝備  equipmentPowerSystem.rerollItem.shopPrice：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
@@ -25286,70 +24504,6 @@
    }
   },
   {
-   "pattern": "starterPacks.*.*.powerTier",
-   "module": "items/starter-packs",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "戰士新手禮包「武器」的固定 T 階必須為 1～10。",
-     "validator": "rejected",
-     "validatorReason": "starterPacks[0][0] 的初始 T 階無效",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "戰士新手禮包「武器」的固定 T 階必須為 1～10。",
-     "validator": "rejected",
-     "validatorReason": "starterPacks[0][0] 的初始 T 階無效",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "戰士新手禮包「武器」的固定 T 階必須為 1～10。",
-     "validator": "rejected",
-     "validatorReason": "starterPacks[0][0] 的初始 T 階無效",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "starterPacks[0][0] 的初始 T 階無效",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 1,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "starterPacks  starterPacks.0.0.powerTier：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "戰士新手禮包「武器」的固定 T 階必須為 1～10。",
-     "validator": "rejected",
-     "validatorReason": "starterPacks  starterPacks.0.0.powerTier：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
    "pattern": "starterPacks.*.*.plus",
    "module": "items/starter-packs",
    "type": "integer",
@@ -25359,7 +24513,7 @@
      "to": -1,
      "rules": "accepted",
      "editor": "rejected",
-     "editorReason": "戰士新手禮包「武器」的初始強化值必須為 0～12。",
+     "editorReason": "戰士新手禮包「武器」的初始強化值必須為 0～5。",
      "validator": "rejected",
      "validatorReason": "starterPacks[0][0] 的初始強化值無效",
      "verdict": "rejected"
@@ -25368,7 +24522,7 @@
      "to": 1000000000000,
      "rules": "accepted",
      "editor": "rejected",
-     "editorReason": "戰士新手禮包「武器」的初始強化值必須為 0～12。",
+     "editorReason": "戰士新手禮包「武器」的初始強化值必須為 0～5。",
      "validator": "rejected",
      "validatorReason": "starterPacks[0][0] 的初始強化值無效",
      "verdict": "rejected"
@@ -26821,6 +25975,109 @@
    }
   },
   {
+   "pattern": "companions.*.actionTiming.baseIntervalSeconds",
+   "module": "characters/companions",
+   "type": "integer",
+   "from": 2,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴行動間隔無效：10",
+     "verdict": "blocked"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴行動間隔無效：10",
+     "verdict": "blocked"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴行動間隔無效：10",
+     "verdict": "blocked"
+    },
+    "fraction": {
+     "to": 2.5,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴  companions.0.actionTiming.baseIntervalSeconds：型別必須為 number",
+     "verdict": "blocked"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴  companions.0.actionTiming.baseIntervalSeconds：此欄位不可為 null",
+     "verdict": "blocked"
+    }
+   }
+  },
+  {
+   "pattern": "companions.*.actionTiming.minIntervalSeconds",
+   "module": "characters/companions",
+   "type": "number",
+   "from": 0.6666666666666666,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴行動間隔無效：10",
+     "verdict": "blocked"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴行動間隔無效：10",
+     "verdict": "blocked"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴行動間隔無效：10",
+     "verdict": "blocked"
+    },
+    "string": {
+     "to": "x",
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴  companions.0.actionTiming.minIntervalSeconds：型別必須為 number",
+     "verdict": "blocked"
+    },
+    "null": {
+     "to": null,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "rejected",
+     "validatorReason": "夥伴  companions.0.actionTiming.minIntervalSeconds：此欄位不可為 null",
+     "verdict": "blocked"
+    }
+   }
+  },
+  {
    "pattern": "companionSettings.activeLimit",
    "module": "characters/companion-settings",
    "type": "integer",
@@ -27774,9 +27031,11 @@
     "huge": {
      "to": 1000000000000,
      "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "editor": "rejected",
+     "editorReason": "夥伴評級建議範圍無效：C",
+     "validator": "rejected",
+     "validatorReason": "夥伴評級建議範圍無效：C",
+     "verdict": "rejected"
     },
     "fraction": {
      "to": 57.5,
@@ -27879,9 +27138,11 @@
     "huge": {
      "to": 1000000000000,
      "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "editor": "rejected",
+     "editorReason": "夥伴評級建議範圍無效：C",
+     "validator": "rejected",
+     "validatorReason": "夥伴評級建議範圍無效：C",
+     "verdict": "rejected"
     },
     "string": {
      "to": "x",
@@ -28285,9 +27546,11 @@
     "huge": {
      "to": 1000000000000,
      "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "editor": "rejected",
+     "editorReason": "夥伴評級建議範圍無效：A",
+     "validator": "rejected",
+     "validatorReason": "夥伴評級建議範圍無效：A",
+     "verdict": "rejected"
     },
     "string": {
      "to": "x",
@@ -28383,9 +27646,11 @@
     "huge": {
      "to": 1000000000000,
      "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "editor": "rejected",
+     "editorReason": "夥伴評級建議範圍無效：S",
+     "validator": "rejected",
+     "validatorReason": "夥伴評級建議範圍無效：S",
+     "verdict": "rejected"
     },
     "fraction": {
      "to": 57.5,
@@ -28789,9 +28054,11 @@
     "huge": {
      "to": 1000000000000,
      "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
+     "editor": "rejected",
+     "editorReason": "夥伴評級建議範圍無效：SSS",
+     "validator": "rejected",
+     "validatorReason": "夥伴評級建議範圍無效：SSS",
+     "verdict": "rejected"
     },
     "fraction": {
      "to": 57.5,
@@ -28929,11 +28196,9 @@
     "zero": {
      "to": 0,
      "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "夥伴評級建議範圍無效：SSS",
-     "validator": "rejected",
-     "validatorReason": "夥伴評級建議範圍無效：SSS",
-     "verdict": "rejected"
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
     },
     "negative": {
      "to": -1,
@@ -29545,68 +28810,6 @@
      "editorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
      "validator": "rejected",
      "validatorReason": "shopSettings  shopSettings.equipmentStages.0.level：此欄位不可為 null",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "shopSettings.equipmentStages.*.powerTier",
-   "module": "systems/shop",
-   "type": "integer",
-   "from": 5,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "validator": "rejected",
-     "validatorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "validator": "rejected",
-     "validatorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "validator": "rejected",
-     "validatorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 5.5,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "validator": "rejected",
-     "validatorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "validator": "rejected",
-     "validatorReason": "shopSettings  shopSettings.equipmentStages.0.powerTier：型別必須為 number",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "accepted",
-     "editor": "rejected",
-     "editorReason": "裝備販售階段的等級／T 級／通關條件無效：equipment_lv1",
-     "validator": "rejected",
-     "validatorReason": "shopSettings  shopSettings.equipmentStages.0.powerTier：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
@@ -31288,44 +30491,6 @@
    }
   },
   {
-   "pattern": "story.gearRewards.*.powerTier",
-   "module": "systems/story",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "rejected",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
    "pattern": "story.gearRewards.*.rarity",
    "module": "systems/story",
    "type": "integer",
@@ -31362,8 +30527,15 @@
    "pattern": "skillSystem.definitions.*.requiredLevel",
    "module": "combat/skills",
    "type": "integer",
-   "from": 0,
+   "from": 1,
    "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
     "negative": {
      "to": -1,
      "rules": "rejected",
@@ -31375,7 +30547,7 @@
      "verdict": "rejected"
     },
     "fraction": {
-     "to": 0.5,
+     "to": 1.5,
      "rules": "accepted",
      "editor": "rejected",
      "editorReason": "角色 0 技能 0 的職業精通需求必須是非負整數。",
@@ -31698,58 +30870,34 @@
    }
   },
   {
-   "pattern": "skillSystem.definitions.*.unlockConditions.classMasteryLevel",
+   "pattern": "skillSystem.definitions.*.unlockConditions.characterLevel",
    "module": "combat/skills",
    "type": "integer",
    "from": 0,
    "cases": {
     "negative": {
      "to": -1,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "技能永久解鎖設定無效",
+     "rules": "rejected",
      "verdict": "rejected"
     },
     "huge": {
      "to": 1000000000000,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 100,
-     "validator": "rejected",
-     "validatorReason": "技能永久解鎖設定無效",
+     "rules": "rejected",
      "verdict": "rejected"
     },
     "fraction": {
      "to": 0.5,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "技能永久解鎖設定無效",
+     "rules": "rejected",
      "verdict": "rejected"
     },
     "string": {
      "to": "x",
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.0.unlockConditions.classMasteryLevel：型別必須為 number",
+     "rules": "rejected",
      "verdict": "rejected"
     },
     "null": {
      "to": null,
-     "rules": "accepted",
-     "editor": "changed",
-     "editorBecame": 0,
-     "editorReverted": true,
-     "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.0.unlockConditions.classMasteryLevel：此欄位不可為 null",
+     "rules": "rejected",
      "verdict": "rejected"
     }
    }
@@ -32113,6 +31261,46 @@
     },
     "huge": {
      "to": 1000000000000,
+     "rules": "rejected",
+     "verdict": "rejected"
+    },
+    "string": {
+     "to": "x",
+     "rules": "rejected",
+     "verdict": "rejected"
+    },
+    "null": {
+     "to": null,
+     "rules": "rejected",
+     "verdict": "rejected"
+    }
+   }
+  },
+  {
+   "pattern": "skillSystem.definitions.*.sources.*.level",
+   "module": "combat/skills",
+   "type": "integer",
+   "from": 10,
+   "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
+    "negative": {
+     "to": -1,
+     "rules": "rejected",
+     "verdict": "rejected"
+    },
+    "huge": {
+     "to": 1000000000000,
+     "rules": "rejected",
+     "verdict": "rejected"
+    },
+    "fraction": {
+     "to": 10.5,
      "rules": "rejected",
      "verdict": "rejected"
     },
@@ -32632,14 +31820,21 @@
    "pattern": "skillSystem.definitions.*.level",
    "module": "combat/skills",
    "type": "integer",
-   "from": 0,
+   "from": 1,
    "cases": {
+    "zero": {
+     "to": 0,
+     "rules": "accepted",
+     "editor": "preserved",
+     "validator": "preserved",
+     "verdict": "accepted"
+    },
     "negative": {
      "to": -1,
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "輔助技能回合／精通等級無效：0-0",
+     "validatorReason": "輔助技能回合／人物等級無效：0-0",
      "verdict": "blocked"
     },
     "huge": {
@@ -32650,11 +31845,11 @@
      "verdict": "accepted"
     },
     "fraction": {
-     "to": 0.5,
+     "to": 1.5,
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "輔助技能回合／精通等級無效：0-0",
+     "validatorReason": "輔助技能回合／人物等級無效：0-0",
      "verdict": "blocked"
     },
     "string": {
@@ -32848,46 +32043,6 @@
    }
   },
   {
-   "pattern": "skillSystem.definitions.*.sources.*.masteryLevel",
-   "module": "combat/skills",
-   "type": "integer",
-   "from": 4,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 4.5,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "rejected",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
    "pattern": "skillSystem.definitions.*.hitCount",
    "module": "combat/skills",
    "type": "integer",
@@ -32924,7 +32079,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.57.hitCount：型別必須為 number",
+     "validatorReason": "skillSystem  skillSystem.definitions.56.hitCount：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -32932,7 +32087,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.57.hitCount：此欄位不可為 null",
+     "validatorReason": "skillSystem  skillSystem.definitions.56.hitCount：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
@@ -32966,7 +32121,7 @@
      "editor": "rejected",
      "editorReason": "角色 0 技能 13 的逐技能觸發率必須介於 0~1。",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.69.procChancePerLevel：型別必須為 number",
+     "validatorReason": "skillSystem  skillSystem.definitions.68.procChancePerLevel：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -32974,161 +32129,8 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.69.procChancePerLevel：此欄位不可為 null",
+     "validatorReason": "skillSystem  skillSystem.definitions.68.procChancePerLevel：此欄位不可為 null",
      "verdict": "blocked"
-    }
-   }
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.power",
-   "module": "combat/skills",
-   "type": "number",
-   "from": 0.8,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "rejected",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.maxAttacks",
-   "module": "combat/skills",
-   "type": "integer",
-   "from": 3,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 3.5,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "rejected",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.reduction",
-   "module": "combat/skills",
-   "type": "integer",
-   "from": 1,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 1.5,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "rejected",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "skillSystem.definitions.*.eventPassive.cooldown",
-   "module": "combat/skills",
-   "type": "integer",
-   "from": 2,
-   "cases": {
-    "zero": {
-     "to": 0,
-     "rules": "accepted",
-     "editor": "preserved",
-     "validator": "preserved",
-     "verdict": "accepted"
-    },
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 2.5,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "rejected",
-     "verdict": "rejected"
     }
    }
   },
@@ -33171,7 +32173,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.73.statusMaxTargets：型別必須為 number",
+     "validatorReason": "skillSystem  skillSystem.definitions.70.statusMaxTargets：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -33179,13 +32181,13 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.73.statusMaxTargets：此欄位不可為 null",
+     "validatorReason": "skillSystem  skillSystem.definitions.70.statusMaxTargets：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
   },
   {
-   "pattern": "skillSystem.definitions.*.attackSpeedPct",
+   "pattern": "skillSystem.definitions.*.speedPct",
    "module": "combat/skills",
    "type": "integer",
    "from": 18,
@@ -33263,7 +32265,7 @@
      "editor": "rejected",
      "editorReason": "技能 3-19：reviveHpRatio 必須介於 0.001～1",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.80.reviveHpRatio：型別必須為 number",
+     "validatorReason": "skillSystem  skillSystem.definitions.77.reviveHpRatio：型別必須為 number",
      "verdict": "rejected"
     },
     "null": {
@@ -33272,7 +32274,7 @@
      "editor": "rejected",
      "editorReason": "技能 3-19：reviveHpRatio 必須介於 0.001～1",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.80.reviveHpRatio：此欄位不可為 null",
+     "validatorReason": "skillSystem  skillSystem.definitions.77.reviveHpRatio：此欄位不可為 null",
      "verdict": "rejected"
     }
    }
@@ -33316,7 +32318,7 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.81.summonCount：型別必須為 number",
+     "validatorReason": "skillSystem  skillSystem.definitions.78.summonCount：型別必須為 number",
      "verdict": "blocked"
     },
     "null": {
@@ -33324,49 +32326,16 @@
      "rules": "accepted",
      "editor": "preserved",
      "validator": "rejected",
-     "validatorReason": "skillSystem  skillSystem.definitions.81.summonCount：此欄位不可為 null",
+     "validatorReason": "skillSystem  skillSystem.definitions.78.summonCount：此欄位不可為 null",
      "verdict": "blocked"
     }
    }
   },
   {
-   "pattern": "skillSystem.classRules.*.initial.*.masteryLevel",
+   "pattern": "skillSystem.classRules.*.initial.*.level",
    "module": "combat/skill-system",
    "type": "integer",
-   "from": 0,
-   "cases": {
-    "negative": {
-     "to": -1,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "huge": {
-     "to": 1000000000000,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "fraction": {
-     "to": 0.5,
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "string": {
-     "to": "x",
-     "rules": "rejected",
-     "verdict": "rejected"
-    },
-    "null": {
-     "to": null,
-     "rules": "rejected",
-     "verdict": "rejected"
-    }
-   }
-  },
-  {
-   "pattern": "skillSystem.classRules.*.advanced.*.masteryLevel",
-   "module": "combat/skill-system",
-   "type": "integer",
-   "from": 14,
+   "from": 1,
    "cases": {
     "zero": {
      "to": 0,
@@ -33386,7 +32355,7 @@
      "verdict": "rejected"
     },
     "fraction": {
-     "to": 14.5,
+     "to": 1.5,
      "rules": "rejected",
      "verdict": "rejected"
     },
