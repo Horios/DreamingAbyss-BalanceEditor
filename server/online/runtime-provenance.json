@@ -1,6 +1,6 @@
 {
   "sourceRepository": "Horios/DreamingAbyss",
-  "sourceCommit": "a63be049cfd18392e601420e312bcd3f40b5d8ad",
+  "sourceCommit": "6dd4a9a544e5488605094169ed1382b2233204a0",
   "files": [
     {
       "path": "js/ui/themes.js?v=20261016-themes1",
@@ -28,7 +28,7 @@
     },
     {
       "path": "js/story/tutorial-model.js?v=20261126-v0216-material-economy",
-      "sha256": "acb80244000d59c0179b7c3185b4c374e744c2330c381d7e6f2daf45565ed4f4"
+      "sha256": "38324615ab37453a1a1b7da838fecafe14490a9070e799645b0b83ef1d4c495a"
     },
     {
       "path": "js/skills/skill-system-model.js?v=20261123-v0196-aspd",
@@ -376,7 +376,7 @@
     },
     {
       "path": "js/items/companion-tokens.js?v=20261124-v0213-bag",
-      "sha256": "09799233aa1a42c453065cad501d8cbd00aa1394019ba072d75de756e602c67d"
+      "sha256": "2e1004d785de4ceb6649a8ded169d4575726c8482a8709b373e5423f2bcd367d"
     },
     {
       "path": "js/character/team-runtime.js?v=20261126-v0220-upstream-fix",
@@ -480,7 +480,7 @@
     },
     {
       "path": "js/skills/skill-system-runtime.js?v=20261126-v0215-merge",
-      "sha256": "ef13dfa35275780c48af8d2d1c1426f167ab85c86f833a4903930dc4e306778a"
+      "sha256": "666a6dda68a8033bdfcb406ee2cc0b3a786d5b5b29cf09060e685404f714a513"
     },
     {
       "path": "js/skills/gear-skills.js?v=20261123-v0196-aspd",

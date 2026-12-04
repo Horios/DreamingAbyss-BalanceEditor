@@ -1,5 +1,5 @@
 {
-  "gameCommit": "a63be049cfd18392e601420e312bcd3f40b5d8ad",
+  "gameCommit": "6dd4a9a544e5488605094169ed1382b2233204a0",
   "files": [
     {
       "path": "js/balance/apply-guard.js",
@@ -239,7 +239,7 @@
     },
     {
       "path": "js/items/companion-tokens.js",
-      "sha256": "09799233aa1a42c453065cad501d8cbd00aa1394019ba072d75de756e602c67d"
+      "sha256": "2e1004d785de4ceb6649a8ded169d4575726c8482a8709b373e5423f2bcd367d"
     },
     {
       "path": "js/items/crafting.js",
@@ -327,7 +327,7 @@
     },
     {
       "path": "js/skills/skill-system-runtime.js",
-      "sha256": "ef13dfa35275780c48af8d2d1c1426f167ab85c86f833a4903930dc4e306778a"
+      "sha256": "666a6dda68a8033bdfcb406ee2cc0b3a786d5b5b29cf09060e685404f714a513"
     },
     {
       "path": "js/skills/skill-tooltip-reroll.js",
@@ -367,7 +367,7 @@
     },
     {
       "path": "js/story/tutorial-model.js",
-      "sha256": "acb80244000d59c0179b7c3185b4c374e744c2330c381d7e6f2daf45565ed4f4"
+      "sha256": "38324615ab37453a1a1b7da838fecafe14490a9070e799645b0b83ef1d4c495a"
     },
     {
       "path": "js/story/tutorial-runtime.js",
@@ -839,7 +839,7 @@
     },
     {
       "path": "data/balance/characters/classes.json",
-      "sha256": "5dac7edcd2cc8d380f2e540714b83219935f929c555535702c2982bf9df72ade"
+      "sha256": "a5804567d2fc111e917a00a82ebf57046392937fd35f382e4798f2de51bbf61c"
     },
     {
       "path": "data/balance/characters/companion-settings.json",
@@ -847,11 +847,11 @@
     },
     {
       "path": "data/balance/characters/companions.json",
-      "sha256": "f94c6b933cc055c5f2eb87c09993843dbd9b11ccde4f7ea991434a6f72403f6b"
+      "sha256": "48ea29c27928f95e52ed018a93b4836ab4cd2042d4921c23067d752871d44770"
     },
     {
       "path": "data/balance/characters/passives.json",
-      "sha256": "b69ac8d53352050b34bf2b3d78ed7990174e0a5691ad9f5875f5d6d0b2d18011"
+      "sha256": "e17503f4c6c8ff36dcce753d0ed29a737e89a42b106cc4f9dfe2485b0c488cb5"
     },
     {
       "path": "data/balance/characters/progression.json",
@@ -859,7 +859,7 @@
     },
     {
       "path": "data/balance/characters/support-skills.json",
-      "sha256": "d026ae601880d76b8ebff8db61a8d32b3a3e7b751ff609dfd9ac802b890662dc"
+      "sha256": "431e28d9739e3a6966e7bd39f7581da0a714abaf3218626628216fa5844cd4fb"
     },
     {
       "path": "data/balance/combat/rules.json",
@@ -871,11 +871,11 @@
     },
     {
       "path": "data/balance/combat/skill-system.json",
-      "sha256": "c86d76142eccacdbefaaea0bdb10faa58040c2bedce7a761823b551f5850f618"
+      "sha256": "abde73e4e0d4f56168a3a7300465acd9f8ef60353ab3dcfe0b004c065da10977"
     },
     {
       "path": "data/balance/combat/skills.json",
-      "sha256": "971abecf94f60ca5f9f717d3a4ab1d3c216d75fcaa756d37d0fa386684bf91bc"
+      "sha256": "8a9f1f5becd83fdb9438c1139703f875f3aea09270ab39c25a2ae7838ac80272"
     },
     {
       "path": "data/balance/combat/statuses.json",
@@ -919,11 +919,11 @@
     },
     {
       "path": "data/balance/manifest.json",
-      "sha256": "63e0d3f0b3e88e2c7c0906f5c1d1f0c9a69a601605b7e80159f20d03a5f51a31"
+      "sha256": "d5db1e562e11a419708f724dccd9c7d847dede69582adb3e892250d14daf8d36"
     },
     {
       "path": "data/balance/meta/balance-settings.json",
-      "sha256": "725172fa3bced5773c1369ae52d8e6cb8b0330a3c83f74365114936c6253ac1d"
+      "sha256": "e8acc4f28694c0bff7aee92d77b5c99ac6e6f0ba09cc80664b6fd66473af5ab6"
     },
     {
       "path": "data/balance/meta/document.json",
@@ -959,11 +959,11 @@
     },
     {
       "path": "data/balance/systems/story.json",
-      "sha256": "f49030cd9f10daadffe18cb568bc493e7dbf53e25445a425b14264e1576f452b"
+      "sha256": "61ccf024392bdaa00f7ae8a696b7b77685d6104d66f52bb5ceabbc06dca767e6"
     },
     {
       "path": "data/balance/systems/tutorials.json",
-      "sha256": "bd49ef937a433d8b76a9026172dd47786c0d219c67569dc2e264c252eb9ec525"
+      "sha256": "3c1247a57ecb3d1227502731d7bedcc0f5b8edcdf9b35eb935c185c81a81c1c1"
     },
     {
       "path": "data/balance/systems/wishing-lake.json",
@@ -987,7 +987,7 @@
     },
     {
       "path": "data/balance.json",
-      "sha256": "fd8f78492cec1f23460e59c42681ac01b640fe8012689b75c97fd1293c998abc"
+      "sha256": "f07224248a94efdeb13f576c2389dc94ef8423c7b52d9ece7dfb4e0610f0033b"
     },
     {
       "path": "data/build.json",
@@ -995,7 +995,7 @@
     },
     {
       "path": "data/preview-version.json",
-      "sha256": "b1904057260b07a1720ec296666633389cb3fcb455669c0cf6711f587b6e0edb"
+      "sha256": "67479bc4cc88cdada42438f4534c5a8f847532b86f56e4ec87b8a8d09827e8f5"
     },
     {
       "path": "index.html",
