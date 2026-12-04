@@ -9,7 +9,8 @@ const read=(r,code)=>JSON.parse(r.run('JSON.stringify('+code+')'));
 function boot(){const r=loadRuntime(process.cwd());r.ctx.source=structuredClone(source);r.run('__EMBERWILD_RELEASE_EDITOR.load(source)');return r;}
 test('published clearing skills load, compare without differences and retain event settings through export/reload',()=>{
  const r=boot();assert.deepEqual(read(r,'__EMBERWILD_RELEASE_EDITOR.current()'),source);
- for(const id of ['warrior-cleave-chain','mage-mana-cycle','archer-arrow-rain','priest-holy-prison'])assert(r.run(`data.skillSystem.definitions.some(s=>s.id===${JSON.stringify(id)})`));
+ // Game v0.262 removed warrior-cleave-chain and mage-mana-cycle.
+ for(const id of ['archer-arrow-rain','priest-holy-prison'])assert(r.run(`data.skillSystem.definitions.some(s=>s.id===${JSON.stringify(id)})`));
  r.run('__EMBERWILD_STATUS_EDITOR_TEST_API.select("holy-prison-mark")');assert(r.elements.get('app').innerHTML.includes('受術者死亡'));assert(r.elements.get('app').innerHTML.includes('eventPermanent'));
  r.run(`globalThis.triggers=structuredClone(data.statusDefinitions.find(s=>s.id==='holy-prison-mark').triggers);triggers[1].power=.45;__EMBERWILD_EVENT_STATUS_EDITOR.update('holy-prison-mark',{triggers});`);
  const out=read(r,'__EMBERWILD_RELEASE_EDITOR.current()'),v=createGameValidator().validate(out);
@@ -27,9 +28,9 @@ test('individual death and turn-end mechanisms copy into independent status defi
  assert.equal(r.run(`data.statusDefinitions.find(s=>s.id==='holy-prison-mark').triggers.length`),2);
  createGameValidator().validate(read(r,'__EMBERWILD_LEVEL_EDITOR.cleanExport()'));assert.deepEqual(r.errors,[]);
 });
-test('passive events copy with their parameters and invalid trigger edits fail without modifying the document',()=>{
- const r=boot();r.run(`globalThis.passiveId=__EMBERWILD_SKILL_SYSTEM_EDITOR.addSkill(1,'passive');__EMBERWILD_SKILL_SYSTEM_EDITOR.transfer('mage-mana-cycle',['eventPassive'],passiveId,{});`);
- assert.equal(r.run('data.skillSystem.definitions.find(s=>s.id===passiveId).eventPassive.cooldown'),2);
+// Game v0.262 removed the last eventPassive skill (mage-mana-cycle), so only the trigger validation remains to test.
+test('invalid trigger edits fail without modifying the document',()=>{
+ const r=boot();
  const before=r.run('JSON.stringify(data)');assert.throws(()=>r.run(`__EMBERWILD_EVENT_STATUS_EDITOR.update('holy-prison-mark',{triggers:[{event:'unknown'}]})`));assert.equal(r.run('JSON.stringify(data)'),before);
  createGameValidator().validate(read(r,'__EMBERWILD_LEVEL_EDITOR.cleanExport()'));
 });

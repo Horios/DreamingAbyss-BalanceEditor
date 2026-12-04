@@ -13,14 +13,12 @@ test('permanence and finite duration round-trip together; invalid edits do not m
  assert.equal(r.run(`__EMBERWILD_RELEASE_EDITOR.current().statusDefinitions.find(s=>s.id==='pain-spread').permanent`),true);
  assert.deepEqual(r.errors,[]);
 });
-test('legacy skill edits fail explicitly; canonical seconds and event seconds remain editable',()=>{
+test('legacy skill edits fail explicitly; canonical seconds remain editable',()=>{
  const r=loadRuntime(root),before=r.run('JSON.stringify(data)');
  assert.throws(()=>r.run(`__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill('class1-initial0',{cooldown:99})`),/唯讀相容/);assert.equal(r.run('JSON.stringify(data)'),before);
  r.run(`__EMBERWILD_COMBAT_MIGRATION_AUDIT.open();__EMBERWILD_COMBAT_MIGRATION_AUDIT.select('skills','class1-initial0');__EMBERWILD_COMBAT_MIGRATION_AUDIT.update('class1-initial0',{cooldownSeconds:4.125})`);
  assert.equal(r.run(`__EMBERWILD_RELEASE_EDITOR.current().skillSystem.definitions.find(s=>s.id==='class1-initial0').timing.cooldownSeconds`),4.125);
- r.run(`__EMBERWILD_COMBAT_MIGRATION_AUDIT.select('passiveEvents','event:mage-mana-cycle');__EMBERWILD_COMBAT_MIGRATION_AUDIT.update('event:mage-mana-cycle',{reductionSeconds:6,cooldownSeconds:9})`);
- assert.equal(r.run(`data.skillSystem.definitions.find(s=>s.id==='mage-mana-cycle').eventPassive.reduction`),2);assert.equal(r.run(`data.skillSystem.definitions.find(s=>s.id==='mage-mana-cycle').eventPassive.cooldown`),3);
- const changed=r.run('JSON.stringify(data)');assert.throws(()=>r.run(`__EMBERWILD_COMBAT_MIGRATION_AUDIT.update('event:mage-mana-cycle',{reductionSeconds:1.25})`),/步進/);assert.equal(r.run('JSON.stringify(data)'),changed);
+ // Game v0.262 removed mage-mana-cycle, the last passive with event seconds; the event list is empty.
  assert.deepEqual(r.errors,[]);
 });
 test('equipment seconds preserve point semantics and unused token timers are hidden',()=>{

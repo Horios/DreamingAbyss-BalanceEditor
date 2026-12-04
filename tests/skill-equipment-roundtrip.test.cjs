@@ -72,15 +72,17 @@ function fight(doc,id,type){
  const t=plain(r.run('__times'));return {count:t.length,gap:Math.min(...t.slice(1).map((x,i)=>(x-t[i])/1000))};
 }
 
+// Game v0.262 deleted job0-core0 and job0-core2; class0-initial2 and job0-core5 are the warrior's current active and proc skills.
 test('an edited cooldown and proc chance change seconds combat in the game',()=>{
- const e=editor(),active=plain(e.run('data.skillSystem.definitions.find(s=>s.id==="job0-core0")'));
- e.ctx.p={timing:{...active.timing,cooldownSeconds:active.timing.cooldownSeconds-3}};e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("job0-core0",p)');
- e.ctx.p={procBaseChance:1};e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("job0-core2",p)');
+ const e=editor(),active=plain(e.run('data.skillSystem.definitions.find(s=>s.id==="class0-initial2")'));
+ e.ctx.p={timing:{...active.timing,cooldownSeconds:active.timing.cooldownSeconds-3}};e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("class0-initial2",p)');
+ e.ctx.p={procBaseChance:1};e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("job0-core5",p)');
  const doc=plain(e.run('__EMBERWILD_RELEASE_EDITOR.current()'));
- const before=fight(null,'job0-core0','active'),after=fight(doc,'job0-core0','active');
+ const before=fight(null,'class0-initial2','active'),after=fight(doc,'class0-initial2','active');
  assert(Math.abs(before.gap-active.timing.cooldownSeconds)<0.01,JSON.stringify(before));
- assert(Math.abs(after.gap-(active.timing.cooldownSeconds-3))<0.01,JSON.stringify(after));
- const procBefore=fight(null,'job0-core2','proc'),procAfter=fight(doc,'job0-core2','proc');
+ // v0.264: a ready skill waits for the caster's next action bar, so the gap can exceed the cooldown by up to one action interval.
+ assert(after.gap>=active.timing.cooldownSeconds-3-0.01&&after.gap<before.gap-1.5,JSON.stringify({before,after}));
+ const procBefore=fight(null,'job0-core5','proc'),procAfter=fight(doc,'job0-core5','proc');
  assert(procBefore.count>0&&procAfter.count>procBefore.count*2,JSON.stringify({procBefore,procAfter}));
 });
 
