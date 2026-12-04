@@ -3,7 +3,7 @@
  "typeLeaks": [
  ],
  "changed": [
-  {"match": "^balanceSettings\\.skills\\.mastery\\.", "note": "精通設定被夾限到允許範圍（下限 0 或 1，等級取整數），工作台與驗證器結果相同。"},
+  {"match": "^balanceSettings\\.progression\\.characterLevel\\.", "note": "人物等級設定（v0.258 前為 skills.mastery）被夾限到允許範圍（下限 0 或 1，等級取整數），工作台與驗證器結果相同。"},
   {"match": "^statusDefinitions\\.\\*\\.(duration|uses|modifiers\\.\\*\\.targets)$", "note": "被夾限到允許範圍（上限 99）並取整數，工作台與驗證器結果相同。"},
   {"match": "^starterPacks\\.", "note": "起始等級取整數，工作台與驗證器結果相同。"},
   {"match": "^balance\\.affixes\\.poolBySlotRank\\.", "note": "驗證器把詞綴上限取整數，工作台保留小數；發布摘要顯示的是取整後的值。"},
