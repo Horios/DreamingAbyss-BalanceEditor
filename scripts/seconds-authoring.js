@@ -32,7 +32,7 @@ function update(row,patch){const old=clone(row.source);try{
 function describe(s){const e=s.eventPassive;if(e?.event==='enemyDeath')return '冷卻減少 '+e.reduction*unitFor(s.jobs?.[0]??s.adapter?.job??0)+' 秒；內部冷卻 '+e.cooldown*config().actionReferenceSeconds+' 秒。';if(s.statusId){const d=data.statusDefinitions.find(x=>x.id===s.statusId);if(d?.triggers?.some(t=>t.event==='targetTurnEnd'))return '固定每 '+d.timing.triggerIntervalSeconds+' 秒觸發（受控仍會觸發），不是行動次數；持續 '+(d.timing.durationSeconds===null?'永久':d.timing.durationSeconds+' 秒')+'。';}return '';}
 const api={active,status,assertSkillPatch,validateStatuses,eventRows,equipmentRows,update,describe};globalThis.EmberwildSecondsAuthoring=api;
 const check=__EMBERWILD_VALIDATE_DOCUMENT;__EMBERWILD_VALIDATE_DOCUMENT=function(doc,...args){validateStatuses(doc);return check(doc,...args);};
-const exportBase=__EMBERWILD_MASTERY_EDITOR.cleanExport;__EMBERWILD_MASTERY_EDITOR.cleanExport=function(...args){validateStatuses(data);return exportBase(...args);};
+const exportBase=__EMBERWILD_LEVEL_EDITOR.cleanExport;__EMBERWILD_LEVEL_EDITOR.cleanExport=function(...args){validateStatuses(data);return exportBase(...args);};
 const dirty=validateData;validateData=function(...args){const issues=dirty(...args);try{validateStatuses(data);}catch(e){issues.push(e.message);}return issues;};
 // Existing fixed-effect selectors keep their point storage and now explain the seconds conversion.
 for(const key of ['allCooldownReduction','skillCooldownReduction']){const d=EQUIPMENT_FIXED_EFFECT_BY_KEY[key];d.unit='冷卻點數';d.help='主動／輔助技能：每點減少該職業一個基礎間隔的秒數；指定觸發技能仍轉成觸發率點數。請使用秒數／MP 戰鬥的裝備冷卻頁編輯秒數。';}

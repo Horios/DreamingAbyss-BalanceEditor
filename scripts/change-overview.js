@@ -31,7 +31,7 @@
  // ---- categories follow the editor's own sections.
  const CATEGORIES=[
   ['characters','角色與職業',p=>/^(classes(\.|$)(?!.*\.skills\.)|companions|companionSettings|companionUnlocks|teamSettings|starterPacks|balanceSettings\.progression)/.test(p)],
-  ['skills','技能與技能機制',p=>/^(skillSystem|supportSkills|passiveDefinitions|statusDefinitions|skillIcons|masteryTypes|classes\.\d+\.skills|balanceSettings\.skills|balanceSettings\.combat\.seconds\.cooldownReduction)/.test(p)],
+  ['skills','技能與技能機制',p=>/^(skillSystem|supportSkills|passiveDefinitions|statusDefinitions|skillIcons|classes\.\d+\.skills|balanceSettings\.skills|balanceSettings\.combat\.seconds\.cooldownReduction)/.test(p)],
   ['equipment','裝備、詞綴與強化',p=>/^(equipmentForms|equipmentPowerSystem|starterPackItems|balance\.affixes|balanceSettings\.(equipment|enhancement)|companionTokens)/.test(p)],
   ['monsters','怪物與 BOSS',p=>/^balanceSettings\.monsters/.test(p)],
   ['maps','地圖與遭遇',p=>/^balanceSettings\.(maps|difficulty)/.test(p)],

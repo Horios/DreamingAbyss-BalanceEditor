@@ -25,11 +25,11 @@ test('individual death and turn-end mechanisms copy into independent status defi
  r.run(`__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill(targetId,{statusId:'holy-prison-mark'});__EMBERWILD_SKILL_SYSTEM_EDITOR.transfer('priest-holy-prison',['statusEvent:holy-prison-mark:targetTurnEnd'],targetId,{replace:true});`);
  assert.notEqual(r.run('data.skillSystem.definitions.find(s=>s.id===targetId).statusId'),'holy-prison-mark');
  assert.equal(r.run(`data.statusDefinitions.find(s=>s.id==='holy-prison-mark').triggers.length`),2);
- createGameValidator().validate(read(r,'__EMBERWILD_MASTERY_EDITOR.cleanExport()'));assert.deepEqual(r.errors,[]);
+ createGameValidator().validate(read(r,'__EMBERWILD_LEVEL_EDITOR.cleanExport()'));assert.deepEqual(r.errors,[]);
 });
 test('passive events copy with their parameters and invalid trigger edits fail without modifying the document',()=>{
  const r=boot();r.run(`globalThis.passiveId=__EMBERWILD_SKILL_SYSTEM_EDITOR.addSkill(1,'passive');__EMBERWILD_SKILL_SYSTEM_EDITOR.transfer('mage-mana-cycle',['eventPassive'],passiveId,{});`);
  assert.equal(r.run('data.skillSystem.definitions.find(s=>s.id===passiveId).eventPassive.cooldown'),2);
  const before=r.run('JSON.stringify(data)');assert.throws(()=>r.run(`__EMBERWILD_EVENT_STATUS_EDITOR.update('holy-prison-mark',{triggers:[{event:'unknown'}]})`));assert.equal(r.run('JSON.stringify(data)'),before);
- createGameValidator().validate(read(r,'__EMBERWILD_MASTERY_EDITOR.cleanExport()'));
+ createGameValidator().validate(read(r,'__EMBERWILD_LEVEL_EDITOR.cleanExport()'));
 });

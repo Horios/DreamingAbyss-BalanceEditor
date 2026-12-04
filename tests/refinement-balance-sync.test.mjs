@@ -36,7 +36,7 @@ test('editor imports, edits and exports all refinement growth coefficients for g
  for(const field of flatPaths)for(const stat of stats)
   assert(html.includes('balanceSettings.equipment.enhance.'+field+'.'+stat),'平衡設定頁沒有輸入欄位：'+field+'.'+stat);
  r.run('data.balanceSettings.equipment.enhance.flatStatsPerLevel.atk=1.25;data.balanceSettings.equipment.enhance.flatStatsPerLevel.hp=2.5;data.balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.def=.035;markDirty();');
- const exported=JSON.parse(r.run('JSON.stringify(__EMBERWILD_MASTERY_EDITOR.cleanExport())'));
+ const exported=JSON.parse(r.run('JSON.stringify(__EMBERWILD_LEVEL_EDITOR.cleanExport())'));
  assert.deepEqual(validator.validate(exported).balanceSettings.equipment.enhance,exported.balanceSettings.equipment.enhance);
  assert.equal(exported.balanceSettings.equipment.enhance.flatStatsPerLevel.atk,1.25);
  assert.equal(exported.balanceSettings.equipment.enhance.flatStatsPerLevel.hp,2.5);

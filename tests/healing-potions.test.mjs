@@ -9,7 +9,7 @@ test('fixed potion editor controls, shared model, drop bounds and online validat
  r.ctx.doc=d;r.run("data=__EMBERWILD_VALIDATE_DOCUMENT(doc);ensureArrays();currentSection='potions';selected.potion=1;render()");
  assert.match(r.elements.get('app').innerHTML,/固定恢復 HP/);assert.match(r.elements.get('app').innerHTML,/最低商店 VIP 等級/);assert.doesNotMatch(r.elements.get('app').innerHTML,/healFraction|恢復最大生命比例/);
  r.run("globalThis.E=__EMBERWILD_INVENTORY_ICON_EDITOR;E.open('inventoryIcons','all','item:heal_standard');E.selectTab('effects');E.stage('item:heal_standard','object.healAmount',61);E.stage('item:heal_standard','object.requiredVip',2);E.stage('item:heal_standard','object.shopAvailable',false);if(!E.save('item:heal_standard'))throw Error('save failed')");
- const exportDoc=JSON.parse(r.run('JSON.stringify(__EMBERWILD_MASTERY_EDITOR.cleanExport())')),live=createGameValidator().validate(exportDoc),p=live.items.find(x=>x.id==='heal_standard');
+ const exportDoc=JSON.parse(r.run('JSON.stringify(__EMBERWILD_LEVEL_EDITOR.cleanExport())')),live=createGameValidator().validate(exportDoc),p=live.items.find(x=>x.id==='heal_standard');
  assert.deepEqual([p.healAmount,p.requiredVip,p.shopAvailable],[61,2,false]);assert(!live.balanceSettings.drops.entries.some(r=>r.type==='item'&&r.key==='heal_supreme'));
  assert.deepEqual(r.errors,[]);
 });

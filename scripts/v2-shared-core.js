@@ -205,7 +205,7 @@
   'use strict';
   const VERSION=1,copy=x=>JSON.parse(JSON.stringify(x));
   const types=['active','proc','support','passive'],sources=['class','quest','equipment','advanced','companion'];
-  const emptyConditions=()=>({classMasteryLevel:0,quests:[],materials:[],bossKills:[],eliteKills:[],bossEquipment:[]});
+  const emptyConditions=()=>({characterLevel:0,quests:[],materials:[],bossKills:[],eliteKills:[],bossEquipment:[]});
   const integer=(v,min=0,max=1e12)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
   const finite=(v,min=0,max=1e9)=>Number.isFinite(v)&&v>=min&&v<=max;
   const safe=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(v)&&!['constructor','prototype','__proto__'].includes(v);
@@ -228,7 +228,7 @@
     ];
     for(let job=0;job<4;job++)for(let n=0;n<3;n++){
       const id=`class${job}-initial${n}`,index=d.classes[job].skills.length+n,t=templates[job][n];
-      const sk={id,name:names[job][n],description:descriptions[job][n],type:'active',activation:'active',jobs:[job],adapter:{job,index,kind:'core'},sources:[{type:'class',level:[1,3,5][n]}],usageScope:'character',partnerId:null,requiredLevel:[1,3,5][n],requiresAdvanced:false,requiredMastery:null,requiredMasteryLevel:0,mastery:['sword','fire','bow','light'][job],weaponTypes:[],unlockConditions:emptyConditions(),iconType:'auto',powerPerLevel:0,element:job===1?'fire':job===3?'light':'physical',maxTargets:1,hitCount:1,baseCritRate:0,baseCritDamage:1.5,defensePenetration:0,defenseIgnore:0,commonEffectKeys:['target'],targetLimit:true,...t};
+      const sk={id,name:names[job][n],description:descriptions[job][n],type:'active',activation:'active',jobs:[job],adapter:{job,index,kind:'core'},sources:[{type:'class',level:[1,3,5][n]}],usageScope:'character',partnerId:null,requiredLevel:[1,3,5][n],requiresAdvanced:false,weaponTypes:[],unlockConditions:emptyConditions(),iconType:'auto',powerPerLevel:0,element:job===1?'fire':job===3?'light':'physical',maxTargets:1,hitCount:1,baseCritRate:0,baseCritDamage:1.5,defensePenetration:0,defenseIgnore:0,commonEffectKeys:['target'],targetLimit:true,...t};
       if(!sk.systemEffect&&sk.hitCount>1)sk.commonEffectKeys.push('hitCount');
       definitions.push(sk);classRules[job].initial.push({skillId:id,level:sk.requiredLevel});
     }
@@ -244,12 +244,12 @@
     for(let job=0;job<4;job++){
       if(s.definitions.some(x=>x.id===ids[job]))continue;
       const passive=job<2,kind=passive?'passive':'core',legacyIndex=(passive?d.passiveDefinitions||[]:d.classes[job].skills).findIndex(x=>x.id===ids[job]),index=legacyIndex>=0?legacyIndex:passive?Math.max(d.passiveDefinitions?.length||0,...s.definitions.filter(x=>x.adapter.kind==='passive').map(x=>x.adapter.index+1)):Math.max(d.classes[job].skills.length,...s.definitions.flatMap(adapters).filter(x=>x.kind==='core'&&x.job===job).map(x=>x.index+1));
-      const sk={id:ids[job],name:names[job],description:descriptions[job],type:passive?'passive':'active',...(passive?{}:{activation:'active'}),jobs:[job],adapter:{job,index,kind},sources:[{type:'class',level:3}],usageScope:'character',partnerId:null,requiredLevel:3,requiresAdvanced:false,requiredMastery:null,requiredMasteryLevel:0,mastery:null,weaponTypes:[],unlockConditions:emptyConditions(),iconType:'auto',powerPerLevel:0,power:job===2?1.3:0,cooldown:passive?0:3,element:job===3?'light':'physical',target:passive?'self':'enemies',maxTargets:job===3?3:99,hitCount:1,baseCritRate:0,baseCritDamage:1.5,defensePenetration:0,defenseIgnore:0,effect:job===3?'applyStatus':'damage'};
+      const sk={id:ids[job],name:names[job],description:descriptions[job],type:passive?'passive':'active',...(passive?{}:{activation:'active'}),jobs:[job],adapter:{job,index,kind},sources:[{type:'class',level:3}],usageScope:'character',partnerId:null,requiredLevel:3,requiresAdvanced:false,weaponTypes:[],unlockConditions:emptyConditions(),iconType:'auto',powerPerLevel:0,power:job===2?1.3:0,cooldown:passive?0:3,element:job===3?'light':'physical',target:passive?'self':'enemies',maxTargets:job===3?3:99,hitCount:1,baseCritRate:0,baseCritDamage:1.5,defensePenetration:0,defenseIgnore:0,effect:job===3?'applyStatus':'damage'};
       if(passive)Object.assign(sk,{kind:'buff',effects:[],eventPassive:job===0?{event:'kill',power:.8,maxAttacks:3}:{event:'enemyDeath',reduction:1,cooldown:2}});
       else if(job===2)Object.assign(sk,{commonEffectKeys:['target'],targetLimit:false});
       else Object.assign(sk,{statusId:'holy-prison-mark',statusTarget:'enemies',statusMaxTargets:3});
-      // A document already on class-mastery gates gets the converted values (LV3 -> mastery 2).
-      if(s.masteryGateVersion===1){sk.requiredLevel=2;sk.sources=[{type:'class',masteryLevel:2}];s.definitions.push(sk);s.classRules.find(r=>r.job===job).initial.push({skillId:sk.id,masteryLevel:2});continue;}
+      // A document still on the 0-based gates of v0.161–v0.256 gets the 0-based values (LV3 -> 2); migrateLevelGates converts them.
+      if(s.masteryGateVersion===1&&s.levelGateVersion!==LEVEL_GATE_VERSION){sk.requiredLevel=2;sk.sources=[{type:'class',masteryLevel:2}];s.definitions.push(sk);s.classRules.find(r=>r.job===job).initial.push({skillId:sk.id,masteryLevel:2});continue;}
       s.definitions.push(sk);s.classRules.find(r=>r.job===job).initial.push({skillId:sk.id,level:3});
     }
     s.clearingSkillsVersion=1;return s;
@@ -272,13 +272,15 @@
       // v0.196: 'haste' grants attack speed percent points (18 = +18%); power is not read for it.
       if(sk.systemEffect==='haste'&&(typeof sk.attackSpeedPct!=='number'||!Number.isFinite(sk.attackSpeedPct)||sk.attackSpeedPct<=0||sk.attackSpeedPct>1000))fail('攻擊速度加成必須是 0～1000 的百分點：'+sk.id);
       if(sk.systemEffect!=='haste'&&sk.attackSpeedPct!==undefined)fail('只有攻速技能可以設定 attackSpeedPct：'+sk.id);
-      for(const src of sk.sources)if(src.level!==undefined||src.masteryLevel!==undefined&&!integer(src.masteryLevel,0,100))fail('技能取得精通等級無效：'+sk.id);
+      for(const src of sk.sources)if(src.masteryLevel!==undefined||src.level!==undefined&&!integer(src.level,0,101))fail('技能取得人物等級無效：'+sk.id);
+      if(sk.unlockConditions!==undefined&&(sk.unlockConditions.classMasteryLevel!==undefined||sk.unlockConditions.characterLevel!==undefined&&!integer(sk.unlockConditions.characterLevel,0,101)))fail('技能解鎖人物等級無效：'+sk.id);
+      for(const key of ['mastery','requiredMastery','requiredMasteryLevel'])if(sk[key]!==undefined)fail('技能含有已移除的欄位：'+sk.id+' '+key);
       ids.set(sk.id,sk);positions.add(`${a.job}:${a.kind}:${a.index}`);
     }
     const classJobs=new Set();
     for(const rule of s.classRules){
       if(!integer(rule.job,0,3)||classJobs.has(rule.job))fail('職業設定重複');classJobs.add(rule.job);
-      for(const k of ['initial','advanced']){if(!Array.isArray(rule[k]))fail('職業技能清單無效');for(const row of rule[k])if(!ids.has(row.skillId)||!ids.get(row.skillId).jobs.includes(rule.job)||row.level!==undefined||!integer(row.masteryLevel,0,100))fail('職業引用不存在或精通等級無效：'+row.skillId);}
+      for(const k of ['initial','advanced']){if(!Array.isArray(rule[k]))fail('職業技能清單無效');for(const row of rule[k])if(!ids.has(row.skillId)||!ids.get(row.skillId).jobs.includes(rule.job)||row.masteryLevel!==undefined||!integer(row.level,0,101))fail('職業引用不存在或人物等級無效：'+row.skillId);}
       for(const stage of ['first','advanced'])for(const type of ['active','proc','support'])if(!integer(rule.slots?.[stage]?.[type],0,type==='active'?3:2))fail('職業槽位超出上限');
       // Skill tree (v0.161): optional prerequisites (skills of the same class tree) and display position per node.
       const nodes=[...rule.initial,...rule.advanced],inTree=new Set(nodes.map(r=>r.skillId));
@@ -290,7 +292,7 @@
       const byId=new Map(nodes.map(r=>[r.skillId,r])),done=new Set(),walking=new Set();
       const visit=id=>{if(walking.has(id))fail('技能樹前置技能形成循環：'+id);if(done.has(id))return;walking.add(id);for(const p of byId.get(id)?.prerequisites||[])visit(p);walking.delete(id);done.add(id);};
       for(const id of byId.keys())visit(id);
-      // A prerequisite that needs more mastery than its dependant, or that sits in the second-class list under a
+      // A prerequisite that needs a higher character level than its dependant, or that sits in the second-class list under a
       // first-class node, would hold the dependant behind a later gate than its own; such trees are rejected.
       for(const row of nodes)for(const p of row.prerequisites||[]){const q=byId.get(p);}
     }
@@ -305,7 +307,7 @@
     return s;
   }
   function project(d){
-    const s=validate(migrateMasteryGates(d.skillSystem));
+    const s=validate(migrateLevelGates(d.skillSystem));
     const forms=new Set();
     for(const [job,slots] of (d.equipmentForms||[]).entries())for(const [slot,rows] of slots.entries())for(const [i,row] of rows.entries())forms.add(row.id||`job${job}-slot${slot}-form${i}`);
     const rules=s.equipment.formRules||[];
@@ -322,28 +324,42 @@
       if(kind==='passive'){d.passiveDefinitions[index]=row;continue;}
       const list=kind==='core'?d.classes[job].skills:d.supportSkills[job];
       if(index>list.length)throw Error('技能引擎對照不可跳號：'+sk.id);
-      if(kind==='core'){row.activation=type;row.requiredLevel??=0;row.requiresAdvanced=false;row.powerPerLevel??=0;if(type==='proc'){row.procChancePerLevel??=0;row.procBaseChance??=.245;}}
+      if(kind==='core'){row.activation=type;row.requiredLevel??=1;row.requiresAdvanced=false;row.powerPerLevel??=0;if(type==='proc'){row.procChancePerLevel??=0;row.procBaseChance??=.245;}}
       else row.level??=0;
       list[index]=row;
       }
     }
     return d;
   }
-  // v0.161 removed character levels. Skill gates that were character levels become class mastery levels once:
-  // a requirement of LV L becomes class mastery L-1 (LV1 means no requirement). Rows in classRules keep that number as
-  // masteryLevel; skills keep it in requiredLevel (support skills in level). masteryGateVersion marks the conversion.
-  const MASTERY_GATE_VERSION=1,toMastery=v=>Math.max(0,Math.floor(Number(v)||1)-1);
-  function migrateMasteryGates(s){
-    if(s.masteryGateVersion===MASTERY_GATE_VERSION)migrateAttackSpeed(s);
-    // Rows or sources written in the old shape after the conversion (an older editor, a test fixture) still carry `level`.
-    if(s.masteryGateVersion===MASTERY_GATE_VERSION){for(const rule of s.classRules||[])for(const k of ['initial','advanced'])for(const row of rule[k]||[])if(row.level!==undefined&&row.masteryLevel===undefined){row.masteryLevel=toMastery(row.level);delete row.level;}for(const sk of s.definitions||[])for(const src of sk.sources||[])if(src.level!==undefined&&src.masteryLevel===undefined){src.masteryLevel=toMastery(src.level);delete src.level;}return s;}
-    for(const sk of s.definitions){
-      if(sk.requiredLevel!==undefined)sk.requiredLevel=toMastery(sk.requiredLevel);
-      if(sk.type==='support'&&sk.level!==undefined)sk.level=toMastery(sk.level);
-      for(const src of sk.sources||[])if(src.level!==undefined){src.masteryLevel=toMastery(src.level);delete src.level;}
+  // Skill gates are character levels counted from 1 (Lv.1 means no requirement). Rows in classRules and skill sources
+  // carry `level`; skills keep it in requiredLevel (support skills in level); unlockConditions.characterLevel is 0 for none.
+  // v0.161–v0.256 documents stored 0-based gates (masteryGateVersion 1: masteryLevel, requiredLevel L-1,
+  // unlockConditions.classMasteryLevel). They convert once to levelGateVersion 2. Documents older than v0.161 already
+  // carry 1-based character levels in `level` and only get the version mark.
+  const LEVEL_GATE_VERSION=2,up=v=>Math.max(0,Math.floor(Number(v)||0))+1;
+  const DROPPED=['mastery','requiredMastery','requiredMasteryLevel'];
+  function migrateUnlock(u,zeroBased){
+    if(!u||typeof u!=='object')return;
+    if(u.classMasteryLevel!==undefined){const m=Math.max(0,Math.floor(Number(u.classMasteryLevel)||0));if(u.characterLevel===undefined)u.characterLevel=m>0?(zeroBased?m+1:m):0;delete u.classMasteryLevel;}
+  }
+  function migrateLevelGates(s){
+    if(!s||typeof s!=='object')return s;
+    const zeroBased=s.levelGateVersion!==LEVEL_GATE_VERSION&&s.masteryGateVersion===1;
+    for(const sk of s.definitions||[]){
+      for(const key of DROPPED)delete sk[key];
+      if(s.levelGateVersion!==LEVEL_GATE_VERSION){
+        if(zeroBased){if(sk.requiredLevel!==undefined)sk.requiredLevel=up(sk.requiredLevel);if(sk.type==='support'&&sk.level!==undefined)sk.level=up(sk.level);}
+        for(const src of sk.sources||[]){if(src.masteryLevel!==undefined){src.level=zeroBased?up(src.masteryLevel):Math.max(1,Math.floor(Number(src.masteryLevel)||0));delete src.masteryLevel;}}
+      }
+      // A source or condition written in the old shape after the conversion (an older editor, a test fixture).
+      for(const src of sk.sources||[])if(src.masteryLevel!==undefined){if(src.level===undefined)src.level=up(src.masteryLevel);delete src.masteryLevel;}
+      migrateUnlock(sk.unlockConditions,zeroBased||s.levelGateVersion===LEVEL_GATE_VERSION);
     }
-    for(const rule of s.classRules)for(const k of ['initial','advanced'])for(const row of rule[k]||[])if(row.level!==undefined){row.masteryLevel=toMastery(row.level);delete row.level;}
-    s.masteryGateVersion=MASTERY_GATE_VERSION;return migrateAttackSpeed(s);
+    for(const rule of s.classRules||[])for(const k of ['initial','advanced'])for(const row of rule[k]||[]){
+      if(row.masteryLevel!==undefined){if(row.level===undefined||zeroBased)row.level=up(row.masteryLevel);delete row.masteryLevel;}
+      else if(row.level===undefined)row.level=1;
+    }
+    delete s.masteryGateVersion;s.levelGateVersion=LEVEL_GATE_VERSION;return migrateAttackSpeed(s);
   }
   // v0.196 attack speed: speed points are gone. Documents written before it (an older editor or published file) carry the
   // speed gem as {stat:'speed',unit:'flat'} and haste as an interval cut in power (0.15 = -15% interval). They convert
@@ -354,7 +370,7 @@
     for(const sk of s?.definitions||[])if(sk?.systemEffect==='haste'&&sk.attackSpeedPct===undefined&&typeof sk.power==='number'&&sk.power>0&&sk.power<1){sk.attackSpeedPct=Math.round((1/(1-sk.power)-1)*100);sk.power=0;}
     return s;
   }
-  function normalizeDocument(input){const d=copy(input);d.skillSystem??=fromLegacy(d);if(!d.skillSystem.clearingSkillsVersion)addClearingSkills(d.skillSystem,d);migrateMasteryGates(d.skillSystem);return project(d);}
+  function normalizeDocument(input){const d=copy(input);d.skillSystem??=fromLegacy(d);if(!d.skillSystem.clearingSkillsVersion)addClearingSkills(d.skillSystem,d);migrateLevelGates(d.skillSystem);return project(d);}
   function slots(system,job,advanced){return copy(system.classRules.find(r=>r.job===job)?.slots[advanced?'advanced':'first']||{active:3,proc:1,support:1});}
   function gear(g,{legacy=false,source='drop',system,random=Math.random}={}){
     if(!g||g.type==='companionToken')return g;
@@ -381,7 +397,7 @@
     const ids=new Set();for(const member of members)for(const g of member.bag||[]){if(ids.has(g.id))throw Error('重複裝備 ID：'+g.id);ids.add(g.id);gear(g,{legacy:true,source:'legacy',system});}
     d.skillSystemVersion=VERSION;return d;
   }
-  return {VERSION,MASTERY_GATE_VERSION,migrateMasteryGates,migrateAttackSpeed,copy,adapters,adapterFor,types,sources,emptyConditions,fromLegacy,clearingStatus,addClearingSkills,validate,project,normalizeDocument,slots,gear,migrateSave};
+  return {VERSION,LEVEL_GATE_VERSION,migrateLevelGates,migrateUnlock,migrateAttackSpeed,copy,adapters,adapterFor,types,sources,emptyConditions,fromLegacy,clearingStatus,addClearingSkills,validate,project,normalizeDocument,slots,gear,migrateSave};
 });
 
 
@@ -450,7 +466,7 @@ function allocate(doc,sk){const kind=sk.adapter.kind,used=new Set(doc.skillSyste
 function cloneStates(doc,skill){const map=new Map();for(const key of ['statusId'])if(skill[key]){const id=skill[key],src=doc.statusDefinitions?.find(s=>s.id===id);if(!src)throw Error('缺少狀態來源：'+id);if(!map.has(id)){const fresh=newId('copied-status-',new Set(doc.statusDefinitions.map(s=>s.id)));doc.statusDefinitions.push({...copy(src),id:fresh,name:src.name+'（副本）'});map.set(id,fresh);}skill[key]=map.get(id);}return skill;}
 function duplicate(doc,id){const next=copy(doc),src=next.skillSystem.definitions.find(s=>s.id===id);if(!src)throw Error('技能不存在');const sk=allocate(next,copy(src));sk.id=newId('custom-skill-',new Set(next.skillSystem.definitions.map(s=>s.id)));sk.name=(sk.name.slice(0,72)+'（副本）');delete sk.deleted;cloneStates(next,sk);next.skillSystem.definitions.push(sk);return {document:next,skillId:sk.id,warnings:instances(src,doc).filter(x=>!x.reusable).map(x=>x.definition.name+'：'+x.definition.description)};}
 function blank(doc,job=0,type='active'){
- const next=copy(doc),sk={id:newId('custom-skill-',new Set(next.skillSystem.definitions.map(s=>s.id))),name:'新技能',description:'請設定機制與取得來源後再啟用。',type,jobs:[job],adapter:{job,kind:type==='support'?'support':type==='passive'?'passive':'core',index:0},sources:[{type:'quest',rewardOnly:true}],partnerId:null,usageScope:'character',requiredLevel:1,requiresAdvanced:false,disabled:true,unlockConditions:root.EmberwildSkillSystem.emptyConditions(),cooldown:3,power:0,powerPerLevel:0,element:'physical',maxTargets:1,baseCritRate:0,baseCritDamage:1.5,defensePenetration:0,defenseIgnore:0,requiredMastery:null,requiredMasteryLevel:0,mastery:null,weaponTypes:[]};
+ const next=copy(doc),sk={id:newId('custom-skill-',new Set(next.skillSystem.definitions.map(s=>s.id))),name:'新技能',description:'請設定機制與取得來源後再啟用。',type,jobs:[job],adapter:{job,kind:type==='support'?'support':type==='passive'?'passive':'core',index:0},sources:[{type:'quest',rewardOnly:true}],partnerId:null,usageScope:'character',requiredLevel:1,requiresAdvanced:false,disabled:true,unlockConditions:root.EmberwildSkillSystem.emptyConditions(),cooldown:3,power:0,powerPerLevel:0,element:'physical',maxTargets:1,baseCritRate:0,baseCritDamage:1.5,defensePenetration:0,defenseIgnore:0,weaponTypes:[]};
  if(type==='support')Object.assign(sk,{kind:'guard',target:'allies',value:0,duration:1,level:1,effectPerLevel:0});else if(type==='passive')Object.assign(sk,{kind:'buff',target:'self',effects:[{key:'flatAttack',value:0}]});else Object.assign(sk,{activation:type,effect:'damage',target:'enemy',commonEffectKeys:['target'],...(type==='proc'?{procBaseChance:0,procChancePerLevel:0}:{})});allocate(next,sk);next.skillSystem.definitions.push(sk);return {document:next,skillId:sk.id};
 }
 function check(doc){
@@ -564,7 +580,7 @@ root.EmberwildMechanisms={definitions:defs,compatible,instances,index,duplicate,
   if(root.EmberwildHealingPotions){for(const [i,item] of array(d.items).entries())if(item.type==='healPotion'&&item.healFraction===undefined)for(const reason of root.EmberwildHealingPotions.issues(item))add('items.'+i,reason,item);for(const [i,rule] of array(d.balanceSettings?.drops?.entries).entries())for(const reason of root.EmberwildHealingPotions.dropIssues(rule))add('balanceSettings.drops.entries.'+i,reason,rule);}
   });
   const chanceKey=/^(?:chance|.*Chance|.*ChancePerLevel|healFraction|critChance)$/;
-  const nonnegative=/^(?:hp|atk|def|cost|sellPrice|unitPrice|cooldown|duration|durationMinutes|periodMs|requiredLevel|requiredMasteryLevel|power|powerPerLevel|quantity|quantityMin|quantityMax|minLevel|maxLevel|weight|hitCount|delayTurns|intervalTurns)$/;
+  const nonnegative=/^(?:hp|atk|def|cost|sellPrice|unitPrice|cooldown|duration|durationMinutes|periodMs|requiredLevel|power|powerPerLevel|quantity|quantityMin|quantityMax|minLevel|maxLevel|weight|hitCount|delayTurns|intervalTurns)$/;
   const enums={activation:['active','proc'],availability:['visible','locked','hidden'],kind:null};
   function entry(k,v,p,owner){
     const field=p?p+'.'+k:k;
@@ -605,7 +621,7 @@ root.EmberwildMechanisms={definitions:defs,compatible,instances,index,duplicate,
   if(d.balanceSettings?.meta?.combatTimingVersion&&root.EmberwildSecondsSchema){try{root.EmberwildSecondsSchema.validateImport(d);}catch(e){add('balanceSettings.combat.seconds',e.message);}}
   });
   run('skillSystem',()=>{
-  if(d.skillSystem&&root.EmberwildSkillSystem){try{const sys=JSON.parse(JSON.stringify(d.skillSystem));root.EmberwildSkillSystem.validate(root.EmberwildSkillSystem.migrateMasteryGates?root.EmberwildSkillSystem.migrateMasteryGates(sys):sys);}catch(e){add('skillSystem',e.message);}}
+  if(d.skillSystem&&root.EmberwildSkillSystem){try{const sys=JSON.parse(JSON.stringify(d.skillSystem));root.EmberwildSkillSystem.validate(root.EmberwildSkillSystem.migrateLevelGates?root.EmberwildSkillSystem.migrateLevelGates(sys):sys);}catch(e){add('skillSystem',e.message);}}
   });
   // Detect destructive sanitization using the existing final status normalizer.
   // Its allowed enums are maintained by the status module, including late extensions.
@@ -656,7 +672,7 @@ root.EmberwildMechanisms={definitions:defs,compatible,instances,index,duplicate,
  }
  function validate(input,domainValidate,defaults){const d=migrate(input,defaults);
   const typeErrors=[];
-  function types(v,b,p){if(b===null||b===undefined||v===undefined)return;if(v===null){if(['mastery','requiredMastery','partnerId','unitPrice','control','durationSeconds'].includes(p.split('.').at(-1)))return;typeErrors.push(issue(p,'此欄位不可為 null'));return;}if(Array.isArray(b)){if(!Array.isArray(v)){typeErrors.push(issue(p,'必須為陣列'));return;}for(let i=0;i<v.length;i++)types(v[i],b[i]??b[0],p+'.'+i);return;}if(typeof b==='object'){if(!v||typeof v!=='object'||Array.isArray(v)){typeErrors.push(issue(p,'必須為物件'));return;}for(const k of Object.keys(v))types(v[k],b[k],p+'.'+k);return;}if(!/\.(key|value)$/.test(p)&&typeof v!==typeof b)typeErrors.push(issue(p,'型別必須為 '+typeof b));}
+  function types(v,b,p){if(b===null||b===undefined||v===undefined)return;if(v===null){if(['partnerId','unitPrice','control','durationSeconds'].includes(p.split('.').at(-1)))return;typeErrors.push(issue(p,'此欄位不可為 null'));return;}if(Array.isArray(b)){if(!Array.isArray(v)){typeErrors.push(issue(p,'必須為陣列'));return;}for(let i=0;i<v.length;i++)types(v[i],b[i]??b[0],p+'.'+i);return;}if(typeof b==='object'){if(!v||typeof v!=='object'||Array.isArray(v)){typeErrors.push(issue(p,'必須為物件'));return;}for(const k of Object.keys(v))types(v[k],b[k],p+'.'+k);return;}if(!/\.(key|value)$/.test(p)&&typeof v!==typeof b)typeErrors.push(issue(p,'型別必須為 '+typeof b));}
   if(defaults)types(d,defaults,'$');if(typeErrors.length)throw Object.assign(Error(typeErrors.map(x=>x.system+' '+x.object+' '+x.field+'：'+x.reason).join('\n')),{issues:typeErrors});
 if(domainValidate){try{domainValidate(copy(d));}catch(e){throw Object.assign(Error(e.message),{issues:e.issues||[issue('domain',e.message)]});}}return d;}
  const api={READS,balanceModulesVersion:1,tutorialsVersion:1,textOverridesVersion:1,combatTimingVersion:1,independentActionsVersion:1,continuousExplorationVersion:1,wishingLakeVersion:1,healingPotionVersion:1,attributeGemsVersion:1,storyEquipmentLessonsVersion:1,skillSystemVersion:1,questEncountersVersion:1,consumableClockVersion:1,equipmentAcquisitionVersion:1,storyVersion:1,starterMailVersion:1,monsterDesignVersion:1,iconColorTemplatesVersion:1,inventoryIconsVersion:2,VERSION,SCHEMA,REQUIRED,copy,inspect,migrate,validate,itemDetailsVersion:2,craftingVersion:1};root.EmberwildBalanceDocument=api;if(typeof module==='object'&&module.exports)module.exports=api;

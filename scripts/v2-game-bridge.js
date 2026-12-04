@@ -119,20 +119,20 @@ if(SIM){
  const numericStats=h=>Object.fromEntries(Object.entries(stats(h)).filter(([,v])=>typeof v==='number'&&Number.isFinite(v)));
  async function levelPace(doc,{job=0,companions=0,minutes=30}={},progress){
   prepare(doc,job);const members=recruit(companions);startSelectedExploration();closeModal();
-  const reached=[{level:classMasteryLevel(hero()),seconds:0}],total=minutes*60*2;let stopped=null;
+  const reached=[{level:characterLevel(hero()),seconds:0}],total=minutes*60*2;let stopped=null;
   for(let i=1;i<=total;i++){
-   step(500);if(classMasteryLevel(hero())>reached.at(-1).level)reached.push({level:classMasteryLevel(hero()),seconds:i/2});
+   step(500);if(characterLevel(hero())>reached.at(-1).level)reached.push({level:characterLevel(hero()),seconds:i/2});
    if(!running&&stopped===null)stopped=i/2;
    if(i%1200===0){progress?.(i/total);await pause();}
   }
-  return {job,companions:members,minutes,reached,finalLevel:classMasteryLevel(hero()),kills:state.totalKills||0,stoppedAt:stopped};
+  return {job,companions:members,minutes,reached,finalLevel:characterLevel(hero()),kills:state.totalKills||0,stoppedAt:stopped};
  }
  async function skillTrial(doc,{skillId,seconds=60}={},progress){
   const def=(doc?.skillSystem||__EMBERWILD_SKILLS.system()).definitions.find(s=>s.id===skillId);
   if(!def)throw Error('找不到技能：'+skillId);if(def.partnerId!=null)throw Error('夥伴專屬技能請在夥伴隊伍中試打');
   prepare(doc,def.jobs?.[0]??0);
-  const h=hero();setClassMasteryLevel(30,h);h.won=false;for(const k of Object.keys(h.mastery||{}))h.mastery[k]=1e9;
-  const sk=__EMBERWILD_SKILLS.byId(skillId);sk.unlockConditions={};sk.requiredMastery=null;sk.weaponTypes=[];sk.sources=[{type:'quest',rewardOnly:true}];
+  const h=hero();setCharacterLevel(31,h);h.won=false;
+  const sk=__EMBERWILD_SKILLS.byId(skillId);sk.unlockConditions={};sk.weaponTypes=[];sk.sources=[{type:'quest',rewardOnly:true}];
   h.acquiredSkillIds=[sk.id];for(const k of ['active','proc','support'])h.skillLoadout[k]=h.skillLoadout[k].map(()=>null);__EMBERWILD_SKILLS.refreshHero(h);
   if(sk.type==='passive'){
    const off=(setPassiveSkillEnabled(sk.id,false),numericStats(h)),on=(setPassiveSkillEnabled(sk.id,true),numericStats(h));

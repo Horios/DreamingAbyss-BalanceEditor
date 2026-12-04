@@ -6,8 +6,8 @@
  const group=NAV_GROUPS.find(g=>g[0]==='tools');if(group)group[2].push('combatMigration');
  const enabled=()=>data.balanceSettings?.meta?.combatTimingVersion===1;
  const validate=validateData;validateData=function(){try{M.assertSupported(data);return validate();}catch(e){return [e.message];}};
- const clean=__EMBERWILD_MASTERY_EDITOR.cleanExport;
- __EMBERWILD_MASTERY_EDITOR.cleanExport=function(){M.assertSupported(data);const out=clean();return enabled()?M.attachExport(out,data):out;};
+ const clean=__EMBERWILD_LEVEL_EDITOR.cleanExport;
+ __EMBERWILD_LEVEL_EDITOR.cleanExport=function(){M.assertSupported(data);const out=clean();return enabled()?M.attachExport(out,data):out;};
  function rows(){
   const c=data.balanceSettings?.combat?.seconds;
   if(category==='passiveEvents')return EmberwildSecondsAuthoring.eventRows();

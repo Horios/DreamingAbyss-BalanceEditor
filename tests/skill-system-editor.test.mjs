@@ -4,7 +4,7 @@ const require=createRequire(import.meta.url),{loadRuntime}=require('./headless-e
 const json=(r,s)=>JSON.parse(r.run('JSON.stringify('+s+')'));
 test('canonical editor edits skills and every configuration section and exports to the actual game validator',()=>{
  const r=loadRuntime(process.cwd());r.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("class1-initial0",{description:"新版魔爆說明",power:2.1});__EMBERWILD_SKILL_SYSTEM_EDITOR.select("skills","class1-initial0")');
- assert(r.elements.get('app').innerHTML.includes('新版魔爆說明'));const d=json(r,'__EMBERWILD_MASTERY_EDITOR.cleanExport()');assert.equal(d.classes[1].skills.find(x=>x.id==='class1-initial0').description,'新版魔爆說明');assert.equal(createGameValidator().validate(d).skillSystem.definitions.find(x=>x.id==='class1-initial0').power,2.1);
+ assert(r.elements.get('app').innerHTML.includes('新版魔爆說明'));const d=json(r,'__EMBERWILD_LEVEL_EDITOR.cleanExport()');assert.equal(d.classes[1].skills.find(x=>x.id==='class1-initial0').description,'新版魔爆說明');assert.equal(createGameValidator().validate(d).skillSystem.definitions.find(x=>x.id==='class1-initial0').power,2.1);
  for(const part of ['classRules','equipment','gems']){r.run(`__EMBERWILD_SKILL_SYSTEM_EDITOR.select('${part}')`);assert(r.elements.get('app').innerHTML.includes('canonicalPartJSON'));}
  assert.deepEqual(json(r,'validateData()'),[]);assert.deepEqual(r.errors,[]);
 });

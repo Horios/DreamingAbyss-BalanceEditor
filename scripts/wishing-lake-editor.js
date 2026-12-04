@@ -64,7 +64,7 @@
  const renderBase=render;render=function(...args){if(currentSection!=='wishingLake')return renderBase(...args);ensureArrays();renderNav(true);page();globalThis.__EMBERWILD_EXPERIENCE?.afterPage();};
  const countBase=count;count=function(section,...args){return section==='wishingLake'?config().inputs.length:countBase(section,...args);};
  const validateDataBase=validateData;validateData=function(){return [...validateDataBase(),...M.issues(config(),data).map(x=>'許願湖：'+x)];};
- const exportBase=__EMBERWILD_MASTERY_EDITOR.cleanExport;__EMBERWILD_MASTERY_EDITOR.cleanExport=function(){const out=exportBase();out.wishingLake=M.normalize(config(),out);return out;};
+ const exportBase=__EMBERWILD_LEVEL_EDITOR.cleanExport;__EMBERWILD_LEVEL_EDITOR.cleanExport=function(){const out=exportBase();out.wishingLake=M.normalize(config(),out);return out;};
  globalThis.__EMBERWILD_LAKE_EDITOR={config,update,add,remove,simulate:options=>M.simulate(config(),data,options),issues:()=>M.issues(config(),data),open:()=>{currentSection='wishingLake';render();}};
  requestEditorInitialRender();
 })();

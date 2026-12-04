@@ -9,8 +9,8 @@ test('lake CRUD, validation, future records, import/export and online comparison
  run("__EMBERWILD_LAKE_EDITOR.update('pools.1.enabled',false)");assert.throws(()=>run("__EMBERWILD_LAKE_EDITOR.simulate({mapId:'map0',inputId:data.wishingLake.inputs[newInputIndex].id,quantity:25,count:100})"),/停用/);
  run("__EMBERWILD_LAKE_EDITOR.remove('inputs.'+newInputIndex);__EMBERWILD_LAKE_EDITOR.remove('pools.1');");
  run("for(const k of ['fairyEvents','companionQuests','festivals'])__EMBERWILD_LAKE_EDITOR.add(k);");assert.equal(run('Object.values(data.wishingLake.future).filter(Array.isArray).every(rows=>rows.every(x=>x.enabled===false))'),true);
- const out=JSON.parse(run('JSON.stringify(__EMBERWILD_MASTERY_EDITOR.cleanExport())'));r.ctx.roundtrip=out;run('data=JSON.parse(JSON.stringify(roundtrip));ensureArrays();');assert.deepEqual(JSON.parse(run('JSON.stringify(__EMBERWILD_MASTERY_EDITOR.cleanExport().wishingLake)')),out.wishingLake);
- run("__EMBERWILD_LAKE_EDITOR.update('gold.max',20001)");assert.throws(()=>run('__EMBERWILD_MASTERY_EDITOR.cleanExport()'),/金幣/);run("__EMBERWILD_LAKE_EDITOR.update('gold.max',20000)");
+ const out=JSON.parse(run('JSON.stringify(__EMBERWILD_LEVEL_EDITOR.cleanExport())'));r.ctx.roundtrip=out;run('data=JSON.parse(JSON.stringify(roundtrip));ensureArrays();');assert.deepEqual(JSON.parse(run('JSON.stringify(__EMBERWILD_LEVEL_EDITOR.cleanExport().wishingLake)')),out.wishingLake);
+ run("__EMBERWILD_LAKE_EDITOR.update('gold.max',20001)");assert.throws(()=>run('__EMBERWILD_LEVEL_EDITOR.cleanExport()'),/金幣/);run("__EMBERWILD_LAKE_EDITOR.update('gold.max',20000)");
  const sim=JSON.parse(run("JSON.stringify(__EMBERWILD_LAKE_EDITOR.simulate({mapId:'map0',inputId:'gel',quantity:50,count:10000}))"));assert.equal(sim.invalid,0);assert(sim.goldMin>=500&&sim.goldMax<=20000);assert(Object.keys(sim.levels).every(x=>+x<=6));
  run("__EMBERWILD_LAKE_EDITOR.update('future.fairyEvents.0.enabled',true)");assert(run('__EMBERWILD_LAKE_EDITOR.issues().length')>0);
  assert.deepEqual(r.errors,[]);
