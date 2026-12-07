@@ -7313,6 +7313,22 @@ __EMBERWILD_OFFLINE_RULE_CACHE=globalThis.__EMBERWILD_OFFLINE_RULE_CACHE??__EMBE
     if(node&&node!==hovered)showTooltip(node,false);
   });
   document.addEventListener('focusout',()=>{if(!pointerHover)hideTooltip();});
+  // v0.276 touch: a long press (0.45 s) shows the same details card; the tap that ends it does not open the item.
+  let pressTimer=null,pressStart=null,swallowClick=false;
+  const cancelPress=()=>{clearTimeout(pressTimer);pressTimer=null;};
+  document.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch')return;
+    const node=e.target.closest?.('[data-item-kind]');
+    if(hovered&&!tooltip?.contains(e.target)&&node!==hovered)hideTooltip();
+    cancelPress();if(!node)return;
+    pressStart={x:e.clientX,y:e.clientY};
+    pressTimer=setTimeout(()=>{pressTimer=null;swallowClick=true;showTooltip(node,false);},450);
+  },true);
+  document.addEventListener('pointermove',e=>{if(pressTimer&&pressStart&&Math.hypot(e.clientX-pressStart.x,e.clientY-pressStart.y)>10)cancelPress();},true);
+  for(const type of ['pointerup','pointercancel'])document.addEventListener(type,cancelPress,true);
+  document.addEventListener('click',e=>{if(swallowClick){swallowClick=false;e.preventDefault();e.stopPropagation();}},true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest?.('.bag-cell[data-item-kind]'))e.preventDefault();});
+
   // Battle journal auto-scroll and unrelated panel scrolls must not close an item tooltip.
   document.addEventListener('scroll',queuePointerCheck,true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTooltip();});
@@ -24552,8 +24568,6 @@ __EMBERWILD_SKILL_ICONS=globalThis.__EMBERWILD_SKILL_ICONS??__EMBERWILD_SKILL_IC
   }
   function gearDetail(g){
     let html=inventoryGearDetail(g);
-    const cmp=wide.matches?'':compareOf(g);
-    if(cmp)html+=`<details class="bag-compare"><summary>與目前穿戴比較</summary>${cmp}</details>`;
     return html;
   }
   function stackDetail(t,e){
@@ -24651,10 +24665,12 @@ __EMBERWILD_SKILL_ICONS=globalThis.__EMBERWILD_SKILL_ICONS??__EMBERWILD_SKILL_IC
     const pad=filtered?0:Math.max(0,cap-Math.max(used,list.length));
     const tools=t.id==='equipment'?equipmentTools():t.id==='tokens'?tokenTools():stackTools(t);
     const full=t.id==='equipment'&&state.bag.length>=RULES.bagCapacity?'<p class="gear-overflow-note" role="status">裝備已達保存上限，後續掉落的裝備會自動分解。</p>':'';
-    const cmp=wide.matches&&t.id==='equipment'&&e?.g?compareOf(e.g):'';
+    const cmp='';/* v0.276: the comparison opens when 穿戴 is chosen */
+    // v0.276: equipment and tokens show their details in the floating gear window, so the grid takes the full width.
+    const floating=t.id==='equipment'||t.id==='tokens';
     const side=cmp?`<section class="inventory-compare-pane bag-compare-pane" aria-label="與目前穿戴比較" data-key="${attr([e.g.id,e.g.plus||0,party.members[0].equipped.join(',')].join('|'))}"><h3>與目前穿戴比較</h3>${cmp}</section>`:'';
     const note=filtered?`<p class="small bag-filter-note">篩選中：顯示 ${list.length} 格</p>`:'';
-    return `<section class="panel bag-panel gear-management-panel" data-bag-category="${t.id}">${tabsHTML(usage)}<div class="bag-toolbar"><div class="bag-meta">${usageHTML(t,usage)}<span class="bag-gold">◈ ${num(state.gold)} 金幣</span></div>${tools}</div>${full}${note}<div class="bag-layout${side?' has-compare':''}"><div class="bag-grid-pane"><div class="bag-grid${batch?' is-batch':''}" role="group" aria-label="${t.label}格子">${cells}${empty(pad)}</div>${!list.length&&filtered?'<p class="empty">沒有符合條件的道具。</p>':''}</div><section class="inventory-detail-wrap bag-detail" aria-label="道具詳細資訊">${detailHTML(t,e)}</section>${side}</div></section>`;
+    return `<section class="panel bag-panel gear-management-panel" data-bag-category="${t.id}">${tabsHTML(usage)}<div class="bag-toolbar"><div class="bag-meta">${usageHTML(t,usage)}<span class="bag-gold">◈ ${num(state.gold)} 金幣</span></div>${tools}</div>${full}${note}<div class="bag-layout${side?' has-compare':''}${floating?' is-full':''}"><div class="bag-grid-pane"><div class="bag-grid${batch?' is-batch':''}" role="group" aria-label="${t.label}格子">${cells}${empty(pad)}</div>${!list.length&&filtered?'<p class="empty">沒有符合條件的道具。</p>':''}</div>${floating?'':`<section class="inventory-detail-wrap bag-detail" aria-label="道具詳細資訊">${detailHTML(t,e)}</section>`}${side}</div></section>`;
   }
   equipmentView=function(){return bagView();};
   globalThis.equipmentView=equipmentView;

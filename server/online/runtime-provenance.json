@@ -1,6 +1,6 @@
 {
   "sourceRepository": "Horios/DreamingAbyss",
-  "sourceCommit": "c7fea5d24492dcdc3b3035a7a509be845ddac55c",
+  "sourceCommit": "0d943f846fc9bbe23a726e92586df1b797903e90",
   "files": [
     {
       "path": "js/ui/themes.js?v=20261016-themes1",
@@ -200,7 +200,7 @@
     },
     {
       "path": "js/ui/item-presentation.js?v=20261204-v0266-fixed-gear",
-      "sha256": "b1d0a1847c0e29bd5ff876fe07a65d0fc5e2bda36930c65536eaca9e1031dfdd"
+      "sha256": "4b01638501efd3bbf471c99cc66590635c794c7168de6d39ea6d9c731624793f"
     },
     {
       "path": "js/ui/ui-text-config.js?v=20261204-v0266-fixed-gear",
@@ -576,7 +576,7 @@
     },
     {
       "path": "js/ui/inventory-grid.js?v=20261204-v0266-fixed-gear",
-      "sha256": "45fae431acc45d1f635a89a251e5d8860b75fc6893e5960001e61df4a8ab2b84"
+      "sha256": "528f586e538ca7d1e5d779d2ee05bc827137e87435b6b58e1edcf6208c4074ed"
     },
     {
       "path": "js/ui/gear-modal.js?v=20261204-v0266-fixed-gear",

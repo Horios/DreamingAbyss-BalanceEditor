@@ -1,5 +1,5 @@
 {
-  "gameCommit": "c7fea5d24492dcdc3b3035a7a509be845ddac55c",
+  "gameCommit": "0d943f846fc9bbe23a726e92586df1b797903e90",
   "files": [
     {
       "path": "js/balance/apply-guard.js",
@@ -447,7 +447,7 @@
     },
     {
       "path": "js/ui/inventory-grid.js",
-      "sha256": "45fae431acc45d1f635a89a251e5d8860b75fc6893e5960001e61df4a8ab2b84"
+      "sha256": "528f586e538ca7d1e5d779d2ee05bc827137e87435b6b58e1edcf6208c4074ed"
     },
     {
       "path": "js/ui/inventory-icon-model.js",
@@ -459,7 +459,7 @@
     },
     {
       "path": "js/ui/item-presentation.js",
-      "sha256": "b1d0a1847c0e29bd5ff876fe07a65d0fc5e2bda36930c65536eaca9e1031dfdd"
+      "sha256": "4b01638501efd3bbf471c99cc66590635c794c7168de6d39ea6d9c731624793f"
     },
     {
       "path": "js/ui/journal-split.js",
@@ -707,7 +707,7 @@
     },
     {
       "path": "css/inventory-grid.css",
-      "sha256": "44e49509ab9a12f6385bd1d389f9579c278c7df8344ac382cd9286e8ed280e63"
+      "sha256": "b6c418ee78b72a64140144832a471ba63b32ace73836258e5572cb0b5db41684"
     },
     {
       "path": "css/inventory-identify.css",
@@ -755,7 +755,7 @@
     },
     {
       "path": "css/responsive.css",
-      "sha256": "3c3005d2cb0ed68d89f15b8ca883841a52ffa54ef426076e79f82a9cbef852e3"
+      "sha256": "0e60cc1c85b3b49927d579a0750288c867ee08fe41701e44d3b104c8af2a2475"
     },
     {
       "path": "css/seconds-battle.css",
@@ -995,7 +995,7 @@
     },
     {
       "path": "data/preview-version.json",
-      "sha256": "839946aaeb56237fbd5d0f366a0bc643dec78a880393a184aadb31052a8000f2"
+      "sha256": "135d8e80f04b772b1aa7a2009261b97386a622a98a8911c8cf22129f23b5cb0b"
     },
     {
       "path": "index.html",
