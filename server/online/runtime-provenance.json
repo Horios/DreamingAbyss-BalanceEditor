@@ -1,6 +1,6 @@
 {
   "sourceRepository": "Horios/DreamingAbyss",
-  "sourceCommit": "84bc2e57942814890c6e2d0d39e5c50824f7cb3f",
+  "sourceCommit": "c7fea5d24492dcdc3b3035a7a509be845ddac55c",
   "files": [
     {
       "path": "js/ui/themes.js?v=20261016-themes1",
@@ -572,7 +572,7 @@
     },
     {
       "path": "js/ui/skill-page.js?v=20261126-v0220-upstream-fix",
-      "sha256": "ba3dd713de86a77b21b9beb4260438d4428feb8d84ff895d2716ff430e92ba70"
+      "sha256": "abfcf7d3f1b38b00493dcb0caba7313cbfa979e848488f2014a70f52d7ff158d"
     },
     {
       "path": "js/ui/inventory-grid.js?v=20261204-v0266-fixed-gear",
