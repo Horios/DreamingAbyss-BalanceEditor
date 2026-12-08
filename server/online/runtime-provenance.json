@@ -1,6 +1,6 @@
 {
   "sourceRepository": "Horios/DreamingAbyss",
-  "sourceCommit": "fee923c9a98aa5498fea2b8f1c2e5b10e5342f02",
+  "sourceCommit": "a79967a8920cf0c9ce9f8116784a3524f174d1b2",
   "files": [
     {
       "path": "js/ui/themes.js?v=20261016-themes1",
@@ -448,7 +448,7 @@
     },
     {
       "path": "js/ui/navigation-tree.js?v=20261126-v0216-material-economy",
-      "sha256": "5eeaa56c8d96a14090c750b0453935e6007a770d5e0c8736e5d9a8cf92b328c3"
+      "sha256": "fbdf0f8f3a8c58a5563dbc53fbf01fa584bc2532d1273a189b883ff506909787"
     },
     {
       "path": "js/ui/inventory-icons-runtime.js?v=20261126-v0216-material-economy",
@@ -468,7 +468,7 @@
     },
     {
       "path": "js/ui/mobile-layout.js?v=20261202-v0249-nav4",
-      "sha256": "cc0a3db4dd1291df47449f19917880a1dc512d41749ab52d57cd0891a8ea5d41"
+      "sha256": "cdc3df62092e9edd3131b3078f451d175e5ed3acbeaed29d0d6756a675db1a8b"
     },
     {
       "path": "js/equipment/gear-inventory.js?v=20261204-v0266-fixed-gear",
@@ -588,7 +588,7 @@
     },
     {
       "path": "js/ui/bestiary.js?v=20261124-v0206-drops",
-      "sha256": "3704602953104668daaa2cd09dfb268630704445eb884f78c750ec626e6e79f1"
+      "sha256": "7c59ba1d9099b0183e1f23ffca4a617d1dcdca332a628203a4dd76da19fccf6b"
     },
     {
       "path": "js/ui/loot-effects.js?v=20261126-v0217-gem-dust",

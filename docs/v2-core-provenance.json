@@ -1,5 +1,5 @@
 {
-  "editorSha256": "c2b7e559e3f72c955954b678d9f906e30c1aacfd92574f4fcacb4911977dcdc0",
+  "editorSha256": "c726a5cb44f1826a814184b6da29024c07fb5cf204639c8ba8dc2a975ed2c3ea",
   "bundleSha256": "b5ae8ae1960fe4b144434f99d991e2204635bf3f15935367b4651cb5cee4a5a2",
   "models": [
     {
@@ -14,12 +14,12 @@
     },
     {
       "name": "EmberwildSkillSystem",
-      "line": 13261,
+      "line": 13266,
       "sha256": "c1cafb9561794644255130c79c54f260ca60a8c88ea693c51aaa4ef365cacbce"
     },
     {
       "name": "EmberwildMechanisms",
-      "line": 13467,
+      "line": 13472,
       "sha256": "eeea4e16cb23e9cedebbb8c8bb454ba5c54b2b39776895e4a84224060a5d7821"
     },
     {

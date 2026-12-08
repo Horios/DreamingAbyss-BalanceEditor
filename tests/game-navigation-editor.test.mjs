@@ -19,9 +19,10 @@ test('older documents that still list retired pages (wishing lake, shop, craftin
 });
 test('game navigation editor supplies and exports the complete default tree',()=>{
   const runtime=loadRuntime(process.cwd());runtime.run('data.navigation=__EMBERWILD_NAVIGATION_EDITOR.defaults()');const defaults=json(runtime,'__EMBERWILD_NAVIGATION_EDITOR.defaults()');
-  // Game v0.277 (js/ui/navigation-tree.js): four groups and 13 pages; shop, crafting and the wishing lake live in the town page.
-  assert.deepEqual(defaults.groups.map(group=>group.label),['探索','整備','城鎮','圖鑑']);
-  assert.deepEqual(defaults.groups.find(group=>group.id==='codex').pages.map(page=>page.label),['怪物圖鑑','主線','支線','NPC 任務','委託']);
+  // Game (js/ui/navigation-tree.js): five groups and 13 pages; shop, crafting and the wishing lake live in the town page.
+  assert.deepEqual(defaults.groups.map(group=>group.label),['探索','整備','城鎮','任務','圖鑑']);
+  assert.deepEqual(defaults.groups.find(group=>group.id==='missions').pages.map(page=>page.label),['主線','支線','NPC 任務','委託']);
+  assert.deepEqual(defaults.groups.find(group=>group.id==='codex').pages.map(page=>page.label),['怪物圖鑑']);
   assert.equal(defaults.groups.flatMap(group=>group.pages).length,13);
   for(const id of ['guide','statistics','forge','crafting','shop','wishingLake'])assert(!defaults.groups.some(group=>group.pages.some(page=>page.id===id)),id);
   assert.deepEqual(json(runtime,'validateData()'),[]);
@@ -43,6 +44,10 @@ test('navigation labels, group assignment and order round-trip while incomplete 
   assert.deepEqual(runtime.errors,[]);
 });
 
+test('older documents with the story pages under 圖鑑 get a 任務 group right below 城鎮',()=>{
+ const r=loadRuntime(process.cwd());r.run("data.navigation=__EMBERWILD_NAVIGATION_EDITOR.defaults();const m=data.navigation.groups.find(g=>g.id==='missions');data.navigation.groups=data.navigation.groups.filter(g=>g!==m);data.navigation.groups.find(g=>g.id==='codex').pages.push(...m.pages);ensureArrays()");
+ assert.deepEqual(json(r,'data.navigation.groups.map(g=>g.id)'),['explore','team','town','missions','codex']);assert.deepEqual(json(r,'validateData()'),[]);
+});
 test('older documents without the bestiary page get it at the top of 圖鑑',()=>{
  const r=loadRuntime(process.cwd());r.run("data.navigation=__EMBERWILD_NAVIGATION_EDITOR.defaults();for(const g of data.navigation.groups)g.pages=g.pages.filter(p=>p.id!=='bestiary');ensureArrays()");
  assert.equal(json(r,"data.navigation.groups.find(g=>g.id==='codex').pages[0].id"),'bestiary');assert.deepEqual(json(r,'validateData()'),[]);

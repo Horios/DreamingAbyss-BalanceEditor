@@ -1,5 +1,5 @@
 {
-  "gameCommit": "fee923c9a98aa5498fea2b8f1c2e5b10e5342f02",
+  "gameCommit": "a79967a8920cf0c9ce9f8116784a3524f174d1b2",
   "files": [
     {
       "path": "js/balance/apply-guard.js",
@@ -387,7 +387,7 @@
     },
     {
       "path": "js/ui/bestiary.js",
-      "sha256": "3704602953104668daaa2cd09dfb268630704445eb884f78c750ec626e6e79f1"
+      "sha256": "7c59ba1d9099b0183e1f23ffca4a617d1dcdca332a628203a4dd76da19fccf6b"
     },
     {
       "path": "js/ui/character-avatars.js",
@@ -479,11 +479,11 @@
     },
     {
       "path": "js/ui/mobile-layout.js",
-      "sha256": "cc0a3db4dd1291df47449f19917880a1dc512d41749ab52d57cd0891a8ea5d41"
+      "sha256": "cdc3df62092e9edd3131b3078f451d175e5ed3acbeaed29d0d6756a675db1a8b"
     },
     {
       "path": "js/ui/navigation-tree.js",
-      "sha256": "5eeaa56c8d96a14090c750b0453935e6007a770d5e0c8736e5d9a8cf92b328c3"
+      "sha256": "fbdf0f8f3a8c58a5563dbc53fbf01fa584bc2532d1273a189b883ff506909787"
     },
     {
       "path": "js/ui/options.js",
@@ -735,7 +735,7 @@
     },
     {
       "path": "css/mobile-layout.css",
-      "sha256": "78c6d80caf3ed0998d67daa7ab1042db1e65a24d1820eb58efa39e02b9da4a21"
+      "sha256": "28bf103a5a00d61b1ab6f458fac8af54e302822bbfab40854ab2436db1f9dfe8"
     },
     {
       "path": "css/navigation-tree.css",
@@ -907,7 +907,7 @@
     },
     {
       "path": "data/balance/interface/navigation.json",
-      "sha256": "d5dbf7a11fa7ee4cfa179cfdfd816e5692214b7e4c988b57e633d2408600431c"
+      "sha256": "6a3cb1972b1d9e0121c7a7ad09e4852b257317727d495d14636e25d9e3934a10"
     },
     {
       "path": "data/balance/interface/presentation.json",
@@ -927,7 +927,7 @@
     },
     {
       "path": "data/balance/manifest.json",
-      "sha256": "7a27e3e1d0753007778dce6b6b45ca634ba6af62ec702cde74e426731ecdf5f7"
+      "sha256": "b26d282658d744ab50236a32dbb0c8f75d5ae6a31ec9044d18b2a97dffa8b7b8"
     },
     {
       "path": "data/balance/meta/balance-settings.json",
@@ -995,7 +995,7 @@
     },
     {
       "path": "data/balance.json",
-      "sha256": "242ae31221be94b89d5279ae841020c8e24da1424f17b613448aa494fa46b55f"
+      "sha256": "f96e2186e892ff9087d385d636661b9c5468175b724a202475b89470f6431281"
     },
     {
       "path": "data/build.json",
