@@ -97,6 +97,10 @@
   {
    "match": "^skillSystem\\.definitions\\.\\*\\.(powerPerLevel|effectPerLevel)$",
    "note": "技能等級已移除，遊戲固定為 0（js/skills/mastery-core.js），平衡器同樣固定。"
+  },
+  {
+   "match": "^skillSystem\\.levelGateVersion$",
+   "note": "技能等級門檻的資料版本標記，遊戲轉換舊文件後固定寫回目前版本（js/skills/skill-system-model.js）。"
   }
  ],
  "constrained": [
