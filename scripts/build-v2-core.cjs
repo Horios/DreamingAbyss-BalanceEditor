@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),hash=s=>crypto.createHash('sha256').update(s).digest('hex');
-const names=['EmberwildAttackSpeed','EmberwildSecondsSchema','EmberwildSkillSystem','EmberwildMechanisms','EmberwildBalanceDocument'];
+const names=['EmberwildActionSpeed','EmberwildSecondsSchema','EmberwildSkillSystem','EmberwildMechanisms','EmberwildBalanceDocument'];
 function build(){
  const html=fs.readFileSync(path.join(root,'balance-editor.html'),'utf8'),blocks=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
  const parts=names.map(name=>{

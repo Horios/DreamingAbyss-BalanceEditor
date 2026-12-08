@@ -60,7 +60,7 @@ function fight(doc,id,type){
  const r=doc?applied(doc):loadGame(game);r.ctx.setTimeout=fn=>setImmediate(fn);
  // Fixed random seed: proc counts are compared between runs.
  r.run(`selectSaveSlot(1);start(0);closeModal();globalThis.__times=[];{let seed=17;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
-  {const h=playerHero();setClassMasteryLevel(30,h);h.won=false;for(const k of Object.keys(h.mastery||{}))h.mastery[k]=1e9;}
+  {const h=playerHero();setCharacterLevel(10,h);h.won=false;for(const k of Object.keys(h.mastery||{}))h.mastery[k]=1e9;}
   const sp=spawnGroup;spawnGroup=function(...a){const o=sp.apply(this,a);for(const e of foes){e.maxhp=e.hp=1e7;e.atk=1;}return o;};
   const name=__EMBERWILD_SKILLS.byId(${JSON.stringify(id)}).name,rec=recordAction;recordAction=function(i,n,t){if(${JSON.stringify(type)}==='active'&&String(i)===String(heroKey(playerHero()))&&t===name)__times.push(Date.now());return rec.apply(this,arguments);};
   const cp=castPartySkill;castPartySkill=function(h,i){const d=__EMBERWILD_SKILLS.byPosition(h?.job,'core',i),o=cp.apply(this,arguments);if(${JSON.stringify(type)}==='proc'&&h===playerHero()&&o!==false&&d?.id===${JSON.stringify(id)})__times.push(Date.now());return o;};
@@ -73,14 +73,15 @@ function fight(doc,id,type){
 }
 
 test('an edited cooldown and proc chance change seconds combat in the game',()=>{
- const e=editor(),active=plain(e.run('data.skillSystem.definitions.find(s=>s.id==="job0-core0")'));
- e.ctx.p={timing:{...active.timing,cooldownSeconds:active.timing.cooldownSeconds-3}};e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("job0-core0",p)');
- e.ctx.p={procBaseChance:1};e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("job0-core2",p)');
+ const e=editor(),active=plain(e.run('data.skillSystem.definitions.find(s=>s.id==="class0-initial2")'));
+ e.ctx.p={timing:{...active.timing,cooldownSeconds:active.timing.cooldownSeconds-2}};e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("class0-initial2",p)');
+ e.ctx.p={procBaseChance:1};e.run('__EMBERWILD_SKILL_SYSTEM_EDITOR.updateSkill("job0-core5",p)');
  const doc=plain(e.run('__EMBERWILD_RELEASE_EDITOR.current()'));
- const before=fight(null,'job0-core0','active'),after=fight(doc,'job0-core0','active');
- assert(Math.abs(before.gap-active.timing.cooldownSeconds)<0.01,JSON.stringify(before));
- assert(Math.abs(after.gap-(active.timing.cooldownSeconds-3))<0.01,JSON.stringify(after));
- const procBefore=fight(null,'job0-core2','proc'),procAfter=fight(doc,'job0-core2','proc');
+ const before=fight(null,'class0-initial2','active'),after=fight(doc,'class0-initial2','active');
+assert(Math.abs(before.gap-active.timing.cooldownSeconds)<0.01,JSON.stringify(before));
+ // Game v0.264 casts on the unit's action interval: a cooldown that is a multiple of it is observed exactly.
+ assert(Math.abs(after.gap-(active.timing.cooldownSeconds-2))<0.01,JSON.stringify(after));
+ const procBefore=fight(null,'job0-core5','proc'),procAfter=fight(doc,'job0-core5','proc');
  assert(procBefore.count>0&&procAfter.count>procBefore.count*2,JSON.stringify({procBefore,procAfter}));
 });
 

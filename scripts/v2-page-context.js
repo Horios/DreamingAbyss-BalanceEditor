@@ -20,7 +20,9 @@ const C={
  'story-npc':row('NPC 任務', [['story','NPC、對話、條件與獎勵','story'],['inventoryIcons','交付與獎勵物品','items inventoryIcons'],['shopSettings','解鎖商品','shopSettings']]),
  quests:row('委託', [['dailyQuests','每日委託與獎勵','balanceSettings.quests'],['sideQuests','重複與支線委託','balanceSettings.quests'],['world','地區與目標怪物','balanceSettings.maps balanceSettings.monsters'],['inventoryIcons','交付素材與獎勵','items inventoryIcons']]),
  guide:row('冒險指南', [['uiText','指南與介面文字','uiText'],['navigation','遊戲導覽','navigation'],['balanceSettings:progression','進度門檻','balanceSettings.progression']]),
- wishingLake:row('許願湖', [['wishingLake','投入、回贈與解鎖','wishingLake'],['inventoryIcons','投入物與獎勵','items inventoryIcons'],['companions','仙子夥伴','companions']])
+ wishingLake:row('許願湖', [['wishingLake','投入、回贈與解鎖','wishingLake'],['inventoryIcons','投入物與獎勵','items inventoryIcons'],['companions','仙子夥伴','companions']]),
+ // Game v0.277: the town page holds the shop, crafting and the wishing lake (Town Hub); their own rows stay for direct links.
+ town:row('城鎮', [['shopSettings','商店商品、價格、數量與刷新','shopSettings'],['crafting','製作配方','crafting'],['wishingLake','許願湖投入、回贈與解鎖','wishingLake'],['inventoryIcons','商品與獎勵物品','items inventoryIcons']])
 };
 globalThis.DreamingAbyssPageContexts=Object.freeze(C);
 })();
