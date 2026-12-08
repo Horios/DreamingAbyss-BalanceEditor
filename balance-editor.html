@@ -1501,7 +1501,7 @@ const EQUIPMENT_FIXED_EFFECT_DEFS=[
   {key:"evasion",label:"閃避率 %",unit:"%",help:"增加閃避率百分點。"},
   {key:"elementBonus",label:"全屬性增傷 %",unit:"%",help:"增加火／冰／風／光／暗傷害。"},
   {key:"bossDamagePct",label:"BOSS 傷害 %",unit:"%",help:"對 BOSS／最終首領造成額外傷害。"},
-  {key:"attackSpeedPct",label:"攻擊速度 %",unit:"%",help:"增加攻擊速度百分點（1 = +1%）；與其他來源加算。普攻間隔＝職業基礎間隔 ÷（1＋總攻速%），最短 2/3 秒。"},
+  {key:"speedPct",label:"速度 %",unit:"%",help:"增加速度百分點（1 = +1%），縮短行動間隔；與其他來源加算（遊戲 v0.264 起取代攻擊速度 attackSpeedPct）。"},
   {key:"allCooldownReduction",label:"全主動／輔助技能冷卻",unit:"回合",help:"所有有冷卻的主動與輔助技能減少指定回合。"},
   {key:"dropRateBonus",label:"掉寶率 %",unit:"%",help:"提高裝備者提供的掉寶率加成。"},
   {key:"basicAttackSpeedStack",label:"普攻後疾行（每層攻速 %）",unit:"%",help:"普通攻擊後獲得一層「疾行」，每層攻擊速度 +X%，持續 5 秒，最多 3 層；再次普攻刷新持續時間。多件裝備不重複疊加。"},
@@ -1551,6 +1551,7 @@ function normalizeEquipmentFixedEffects(form){
     if(ELEMENTS.includes(form.element)&&form.element!=="physical")legacy.push({key:"basicElement",value:form.element});
     rows=legacy;
   }
+  rows=rows.map(x=>x.key==="attackSpeedPct"?{...x,key:"speedPct"}:x);/* game v0.264 renamed attack speed to speed */
   rows=rows.filter(x=>EQUIPMENT_FIXED_EFFECT_KEYS.includes(x.key)).slice(0,5).map(x=>{
     const out={key:x.key,value:x.key==="basicElement"?(ELEMENTS.includes(x.value)?x.value:"physical"):Number.isFinite(Number(x.value))?Number(x.value):fixedEffectDefault(x.key)};
     const def=EQUIPMENT_FIXED_EFFECT_BY_KEY[x.key];
@@ -4664,12 +4665,12 @@ ensureArrays();requestEditorInitialRender();
 (()=>{
   const POWER_ITEM_TYPE='gearTierReroll',POWER_ITEM_ID='power_tier_reroll';
   const VALID_ELEMENTS=['fire','ice','wind','light','shadow'];
-  const REGULAR_EFFECT_KEYS=['basicElement','basicAttackSpeedStack','attackSpeedPct','flatHp','gearHpPct','hpPct','flatDefense','gearDefPct','defensePct','attackPct','crit','critDamage','pierce','defenseIgnore','lifesteal','evasion','elementBonus','allCooldownReduction','dropRateBonus'];
+  const REGULAR_EFFECT_KEYS=['basicElement','basicAttackSpeedStack','speedPct','flatHp','gearHpPct','hpPct','flatDefense','gearDefPct','defensePct','attackPct','crit','critDamage','pierce','defenseIgnore','lifesteal','evasion','elementBonus','allCooldownReduction','dropRateBonus'];
   const BASE_EFFECT_KEYS=[...EQUIPMENT_FIXED_EFFECT_KEYS];
   const BOSS_EFFECT_KEYS=[...new Set([...REGULAR_EFFECT_KEYS,'gearAtkPct','gearHpPct','gearDefPct','bossDamagePct'])];
   globalThis.__EMBERWILD_BOSS_EFFECT_KEYS=BOSS_EFFECT_KEYS;
   const EFFECT_LABELS={
-    basicElement:'普通攻擊屬性',basicAttackSpeedStack:'普攻後疾行（每層攻速 %，5 秒，最多 3 層）',attackSpeedPct:'攻擊速度 %',flatHp:'固定最大生命',flatDefense:'固定防禦',gearAtkPct:'此裝備基礎攻擊 %',gearHpPct:'此裝備生命 %',gearDefPct:'此裝備防禦 %',hpPct:'角色最大生命 %',defensePct:'角色防禦 %',
+    basicElement:'普通攻擊屬性',basicAttackSpeedStack:'普攻後疾行（每層攻速 %，5 秒，最多 3 層）',speedPct:'速度 %',flatHp:'固定最大生命',flatDefense:'固定防禦',gearAtkPct:'此裝備基礎攻擊 %',gearHpPct:'此裝備生命 %',gearDefPct:'此裝備防禦 %',hpPct:'角色最大生命 %',defensePct:'角色防禦 %',
     attackPct:'角色攻擊力 %',crit:'暴擊率 %',critDamage:'暴擊傷害 %',pierce:'防禦穿透（固定）',defenseIgnore:'防禦無視 %',lifesteal:'生命竊取 %',evasion:'閃避率 %',elementBonus:'全屬性增傷 %',
     allCooldownReduction:'全主動／輔助技能冷卻（回合）',dropRateBonus:'掉寶率 %',bossDamagePct:'對 BOSS 傷害 %'
   };
@@ -7354,6 +7355,19 @@ function cleanMasteryExport(){
   out.notes=[...(out.notes||[]).filter(x=>!/powerPerLevel|procChancePerLevel|effectPerLevel|技能等級|每級|prerequisite|前置/i.test(String(x))),'技能只有未學／已學；技能點機制已移除，永久解鎖條件由 unlockConditions 控制。','mastery / requiredMastery / requiredMasteryLevel / weaponTypes 為技能培養、學習與武器條件；requiredMasteryLevel 限制為 0～100。','iconType 控制技能頁小圖示；auto 會依效果、元素與精通自動判斷。','武器使用穩定 weaponType；weaponType 與 mastery 為獨立概念。'];return out;
 }
 const cleanMasteryExportSkillPointBase=cleanMasteryExport;cleanMasteryExport=function(){const out=cleanMasteryExportSkillPointBase();return globalThis.__EMBERWILD_SKILL_POINT_EXPORT_DECORATOR?globalThis.__EMBERWILD_SKILL_POINT_EXPORT_DECORATOR(out):out;};
+/* Fields the game retired: v0.258 mastery (character level replaced it), v0.266 strength grades (T 級), the
+   strength reroll item and per-tier base values. The editor still keeps them in memory for older documents,
+   but an export for the current game must not write them back. */
+function dropRetiredGameFields(out){
+  const usesLevel=[...(out.classes||[]).flatMap(c=>c?.skills||[]),...(out.supportSkills||[]).flat()].some(sk=>sk&&Object.hasOwn(sk,'requiredLevel'));
+  if(usesLevel){delete out.masteryTypes;delete out.balanceSettings?.skills?.mastery;delete out.balanceSettings?.meta?.masteryOverhaulVersion;}
+  const affix=out.balanceSettings?.equipment?.difficultyAffix;if(affix&&affix.baseAttack!==undefined)for(const k of ['baseAttackPerTier','baseHpPerTier','defenseBasePerTier','defensePerRankPerTier'])delete affix[k];
+  const power=out.equipmentPowerSystem,shipped=ORIGINAL_DATA?.equipmentPowerSystem;
+  if(power&&shipped&&!shipped.strength){delete power.strength;delete power.rerollItem;power.schemaVersion=Math.max(Number(power.schemaVersion)||0,Number(shipped.schemaVersion)||0);}
+  if(!(ORIGINAL_DATA?.starterPacks||[]).flat().some(e=>e&&Object.hasOwn(e,'powerTier')))for(const row of out.starterPacks||[])for(const e of row||[])if(e)delete e.powerTier;
+  return out;
+}
+const cleanMasteryExportRetiredBase=cleanMasteryExport;cleanMasteryExport=function(){return dropRetiredGameFields(cleanMasteryExportRetiredBase());};
 function exportMasteryWorkspace(kind){
   ensureArrays();const issues=validateData();if(kind==='release'&&issues.length){alert('正式實裝 JSON 必須先通過相容性檢查。目前仍有 '+issues.length+' 個提醒：\n\n'+issues.slice(0,12).join('\n'));currentSection='overview';render();return;}if(kind==='test'&&issues.length&&!confirm('目前有 '+issues.length+' 個資料提醒。仍要匯出測試 JSON 嗎？\n\n'+issues.slice(0,8).join('\n')))return;
   const now=new Date(),stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0'),filename=kind==='release'?`emberwild-balance-release-${stamp}.json`:'emberwild-balance-test.json';
@@ -12891,10 +12905,10 @@ function newRowSecondsTiming(kind,row){
     stats:CLASS_STATS.slice(),
     list(){return data.classes.map((c,job)=>({job,name:c.name,advanced:data.balanceSettings?.progression?.levelCaps?c.advanced||'':'',hp:c.initialStats?.hp??c.hp,atk:c.initialStats?.atk??c.atk,def:c.initialStats?.def??c.def}));},
     get(job){const c=heroClass(job),out={job:Number(job),name:c.name||'',...(data.balanceSettings?.progression?.levelCaps?{advanced:c.advanced}:{}),main:c.main||''};for(const g of ['initialStats',...(c.growthPerLevel?['growthPerLevel']:[])])for(const k of CLASS_STATS)out[g+'.'+k]=c[g]?.[k]??(g==='initialStats'?c[k]??0:0);
-      // Seconds combat rhythm: the class basic attack interval, the shared attack speed cap (game v0.196; heroes and companions
-      // have no speed points) and the shared shortest action interval of skills and monsters.
-      const sec=data.balanceSettings?.combat?.seconds;if(sec){out.baseIntervalSeconds=sec.classes.find(r=>r.job===Number(job))?.baseIntervalSeconds;out.minimumActionIntervalSeconds=sec.minimumActionIntervalSeconds;
-       if(sec.attackSpeed){out.maxAttacksPerSecond=sec.attackSpeed.maxAttacksPerSecond;out.minimumBonusPct=sec.attackSpeed.minimumBonusPct;try{out.attackSpeedPreview='0% 攻速：每秒 '+(1/EmberwildAttackSpeed.intervalSeconds(out.baseIntervalSeconds,0,sec.attackSpeed)).toFixed(3)+' 次；達上限需 +'+Number(EmberwildAttackSpeed.requiredPctForCap(out.baseIntervalSeconds,sec.attackSpeed).toFixed(2))+'%';}catch(e){out.attackSpeedPreview=e.message;}}}
+      // Seconds combat rhythm (game v0.264 action speed): each class has its own base action interval and shortest interval;
+      // speedRule.minimumBonusPct is the shared lower clamp of the speed bonus.
+      const sec=data.balanceSettings?.combat?.seconds;if(sec){const row=sec.classes.find(r=>r.job===Number(job));out.baseIntervalSeconds=row?.baseIntervalSeconds;out.minIntervalSeconds=row?.minIntervalSeconds??sec.minimumActionIntervalSeconds;out.minimumActionIntervalSeconds=sec.minimumActionIntervalSeconds;
+       if(sec.speedRule){out.minimumBonusPct=sec.speedRule.minimumBonusPct;try{const AS=EmberwildActionSpeed;out.speedPreview='速度 +0%：每秒 '+AS.actionsPerSecond(out.baseIntervalSeconds,0,out.minIntervalSeconds,sec.speedRule).toFixed(3)+' 次；達上限需 +'+Number(AS.requiredPctForCap(out.baseIntervalSeconds,out.minIntervalSeconds).toFixed(2))+'%';}catch(e){out.speedPreview=e.message;}}}
       return out;},
     update(job,values){return guarded(()=>{const c=heroClass(job);
       for(const [k,v] of Object.entries(values||{})){
@@ -12902,8 +12916,9 @@ function newRowSecondsTiming(kind,row){
         if(['name','advanced','main'].includes(k)){const text=String(v||'').trim();if(!text)throw Error('名稱不可空白');if(Array.from(text).length>20)throw Error('名稱最多 20 字');c[k]=text;}
         else if(/^(initialStats|growthPerLevel)\.(hp|atk|def|crit|critDamage)$/.test(k)){const [g,stat]=k.split('.'),n=Number(v);if(g==='growthPerLevel'&&!c.growthPerLevel)throw Error('角色等級成長已移除');if(!Number.isFinite(n)||n<0)throw Error('數值不可小於 0：'+k);c[g]={...(c[g]||{}),[stat]:n};if(g==='initialStats'&&['hp','atk','def'].includes(stat))c[stat]=n;}
         else if(['baseIntervalSeconds','minimumActionIntervalSeconds'].includes(k)){const n=Number(v);if(!Number.isFinite(n)||n<=0||n>3600)throw Error('間隔需大於 0 秒：'+k);const sec=data.balanceSettings.combat.seconds;if(k==='baseIntervalSeconds')sec.classes.find(r=>r.job===Number(job)).baseIntervalSeconds=n;else sec.minimumActionIntervalSeconds=n;}
-        else if(['maxAttacksPerSecond','minimumBonusPct'].includes(k)){if(typeof v==='string'&&!v.trim())throw Error('數值不可空白：'+k);const n=Number(v),sec=data.balanceSettings.combat.seconds,next={...sec.attackSpeed,[k]:n};EmberwildAttackSpeed.validate(next);sec.attackSpeed=next;}
-        else if(k==='attackSpeedPreview'){}
+        else if(k==='minIntervalSeconds'){if(typeof v==='string'&&!v.trim())throw Error('數值不可空白：'+k);const n=Number(v);if(!Number.isFinite(n)||n<=0||n>3600)throw Error('最小行動間隔需大於 0 秒');data.balanceSettings.combat.seconds.classes.find(r=>r.job===Number(job)).minIntervalSeconds=n;}
+        else if(k==='minimumBonusPct'){if(typeof v==='string'&&!v.trim())throw Error('數值不可空白：'+k);const n=Number(v),sec=data.balanceSettings.combat.seconds,next={...sec.speedRule,minimumBonusPct:n};EmberwildActionSpeed.validate(next);sec.speedRule=next;}
+        else if(k==='speedPreview'){}
         else throw Error('不支援的職業欄位：'+k);
       }
       return {job:Number(job)};});}

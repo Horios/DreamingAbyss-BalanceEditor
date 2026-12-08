@@ -2,8 +2,8 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const {loadRuntime}=require('./headless-editor.cjs'),seed=require('../../DreamingAbyss/data/balance.json');
 function editor(){const r=loadRuntime(process.cwd());r.ctx.seed=structuredClone(seed);r.run('data=EmberwildInventoryIcons.migrateDescriptions(structuredClone(seed),{hydrate:true});ensureArrays();');return r;}
 const json=(r,code)=>JSON.parse(r.run('JSON.stringify('+code+')'));
-test('equipment stages, T/boss rules and source references survive editor import/export',()=>{
- const r=editor();assert.deepEqual(json(r,'validateData()'),[]);assert.deepEqual(json(r,'__EMBERWILD_MASTERY_EDITOR.cleanExport().shopSettings.equipmentStages'),seed.shopSettings.equipmentStages);assert.deepEqual(json(r,'__EMBERWILD_MASTERY_EDITOR.cleanExport().equipmentPowerSystem.strength'),seed.equipmentPowerSystem.strength);
+test('equipment stages, boss rules and source references survive editor import/export',()=>{
+ const r=editor();assert.deepEqual(json(r,'validateData()'),[]);assert.deepEqual(json(r,'__EMBERWILD_MASTERY_EDITOR.cleanExport().shopSettings.equipmentStages'),seed.shopSettings.equipmentStages);assert.equal(r.run('__EMBERWILD_MASTERY_EDITOR.cleanExport().equipmentPowerSystem.strength'),undefined,'game v0.266 removed T grades');
  assert.equal(r.run("EmberwildInventoryIcons.entries(data).find(r=>r.id==='equipment:form:0:0:0').sourceDetails.filter(s=>s.type==='shop').length"),seed.shopSettings.equipmentStages.length);
  r.run('openEquipmentShopEditor()');assert.match(r.elements.get('app').innerHTML,/通關解鎖條件/);assert.match(r.elements.get('app').innerHTML,/販售品項/);
  r.run('currentSection="equipmentPower";render()');assert.match(r.elements.get('app').innerHTML,/boss-grade-mult/);assert.match(r.elements.get('app').innerHTML,/商店標準基礎值/);assert.deepEqual(r.errors,[]);
