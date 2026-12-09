@@ -87,7 +87,7 @@ const KEY_ZH={
  hp:'生命',atk:'攻擊',def:'防禦',mp:'魔力',maxMp:'最大魔力',crit:'暴擊率',critDamage:'暴擊傷害倍率',pierce:'防禦穿透',defenseIgnore:'無視防禦比例',lifesteal:'生命竊取',evasion:'閃避率',elementBonus:'屬性增傷',bossDamage:'對首領增傷',speedBonus:'速度加成',attackSpeed:'攻擊速度',attackSpeedPct:'攻擊速度 %',
  job:'職業編號',jobs:'適用職業',main:'主屬性',advanced:'進階職業名稱',classes:'職業',skills:'技能',active:'主動技能',proc:'觸發技能',support:'輔助技能',core:'核心技能',passives:'被動技能',weapon:'武器',weaponType:'武器類型',weaponTypes:'可用武器類型',rating:'評級',
  activation:'施放方式',effect:'效果類型',element:'屬性',race:'種族',power:'技能倍率',cooldown:'冷卻（舊回合制相容值）',cooldownSeconds:'冷卻秒數',duration:'持續時間',durationSeconds:'持續秒數',durationMinutes:'持續分鐘',maxTargets:'最多目標數',hitCount:'攻擊段數',requiredLevel:'需求等級',requiresAdvanced:'需要轉職',mastery:'精通類型',requiredMastery:'需求精通類型',requiredMasteryLevel:'需求精通等級',baseCritRate:'基礎暴擊率',baseCritDamage:'基礎暴擊傷害',defensePenetration:'防禦穿透',mpCost:'魔力消耗',castSeconds:'詠唱秒數',initialCooldownSeconds:'開場冷卻秒數',timing:'時間設定',
- cost:'價格',sellPrice:'賣出價格',buyCost:'購買價格',shopPrice:'商店價格',shopEnabled:'商店販售',shopAvailable:'商店可購買',requiredVip:'需求 VIP 等級',healAmount:'治療量',healFraction:'治療生命比例',healThreshold:'治療門檻',boostType:'增益類型',bonusPercent:'加成百分點',statEffects:'能力效果',stackable:'可堆疊',quantity:'數量',
+ cost:'價格',sellPrice:'賣出價格',buyCost:'購買價格',shopPrice:'商店價格',shopEnabled:'商店販售',shopAvailable:'商店可購買',requiredVip:'需求 VIP 等級',healAmount:'治療量',healFraction:'治療生命比例',restHpFraction:'休息恢復 HP（最大值比例／次）',restMpFraction:'休息恢復 MP（最大值比例／次）',minimumHpRatio:'尋怪門檻 HP（比例）',minimumMpRatio:'尋怪門檻 MP（比例）',hpFractionPerSecond:'舊版脫戰每秒回血（已停用）',mpRegenMultiplier:'脫戰 MP 自然回復倍率',autoPotionThreshold:'戰鬥中自動喝藥門檻（預設）',healThreshold:'治療門檻',boostType:'增益類型',bonusPercent:'加成百分點',statEffects:'能力效果',stackable:'可堆疊',quantity:'數量',
  mapIndex:'所在地圖編號',mapId:'地圖編號',material:'掉落素材',maxDrops:'最多掉落數',combatStats:'戰鬥能力',baseStats:'基礎能力',initialStats:'初始能力',spawnWeight:'出現權重',
  unlockCondition:'解鎖條件',unlockConditions:'解鎖條件',unlock:'解鎖',initial:'初始擁有',duplicateTicketGold:'重複取得換算金幣',partnerId:'夥伴編號',companionId:'夥伴編號',
  statusId:'狀態編號',dispellable:'可驅散',stackLimits:'疊加上限',target:'目標',targets:'目標',trigger:'觸發條件',triggers:'觸發條件',chance:'機率',
@@ -277,13 +277,15 @@ function findRefs(value,selfPath){
 }
 
 // ---------- 數值檢查 ----------
-function rangeWarn(k,v){
+// v0.280 遊戲：治療藥水沒有冷卻（喝藥占用一次行動），冷卻 0 秒是正確值。
+const healPotionPath=p=>Array.isArray(p)&&p[0]==='items'&&getAt(draft??base,p.slice(0,2))?.type==='healPotion';
+function rangeWarn(k,v,p){
  if(typeof v!=='number'||!Number.isFinite(v))return typeof v==='number'?'不是有效數字':'';
  const key=String(k);
  if(/Chance$|^chance$|Rate$/.test(key)&&(v<0||v>1))return '機率應在 0~1 之間（0.03 = 3%）';
  if(/(cost|Cost|price|Price|Gold|gold|weight|Weight|quantity|Quantity|count|Count|^hp$|^atk$|^def$|Hp$|max|Max|min|Min|limit|Limit)$/.test(key)&&v<0)return '不應為負數';
  if(/Seconds$/.test(key)&&v<0)return '秒數不應為負數';
- if(/^(cooldownSeconds|castSeconds|durationSeconds)$/.test(key)&&v===0&&key!=='castSeconds')return '0 秒可能造成無限觸發或立即結束，請確認';
+ if(/^(cooldownSeconds|castSeconds|durationSeconds)$/.test(key)&&v===0&&key!=='castSeconds'&&!healPotionPath(p))return '0 秒可能造成無限觸發或立即結束，請確認';
  if(/(Percent|Pct)$/.test(key)&&Math.abs(v)>1000)return '百分點數值異常大';
  if(/Multiplier$|^multiplier$/.test(key)&&v<0)return '倍率不應為負數';
  return '';
@@ -770,7 +772,7 @@ function renderTable(cat,rows){
  h+=`<div class="hint">${rows.length} 筆 · 點欄位標題排序 · 點識別碼開啟完整編輯</div><div class="tablewrap"><table><thead><tr>${cols.map(k=>`<th data-sort="${esc(k)}">${esc(zhKey(k)||k)}${ui.sort?.key===k?(ui.sort.dir>0?' ▲':' ▼'):''}<span class="en">${esc(k)}</span></th>`).join('')}</tr></thead><tbody>`;
  for(const [i,v] of rows.slice(0,500)){
   h+='<tr>'+cols.map(k=>{const p=cat.path.concat(i,k);const x=v[k];const ps=esc(JSON.stringify(p));
-   const changed=getAt(base,p)!==x,warn=rangeWarn(k,x);
+   const changed=getAt(base,p)!==x,warn=rangeWarn(k,x,p);
    if(k==='id')return `<td><a class="link" data-open="${esc(JSON.stringify(cat.path.concat(i)))}">${esc(x)}</a></td>`;
    let cell;
    if(typeof x==='boolean')cell=`<input type="checkbox" data-field="${ps}" data-type="boolean" ${x?'checked':''}>`;
@@ -901,7 +903,7 @@ function fieldRow(k,x,p){
  }
  // 同步編輯時，識別欄位不可統一
  if(gv&&differs&&ID_KEY.test(String(k)))input=`<input value="${esc(String(x))}" disabled title="各筆識別碼不同，同步編輯時不可修改">`;
- const warn=rangeWarn(kname,x);if(warn)notes.push(`<div class="note warn">⚠ ${esc(warn)}</div>`);
+ const warn=rangeWarn(kname,x,p);if(warn)notes.push(`<div class="note warn">⚠ ${esc(warn)}</div>`);
  // 識別碼改名（同時更新引用）
  let extra='';
  if(k==='id'&&!gv&&typeof x==='string'&&p.length>=2)extra=`<button class="fit mini" data-act="rename" data-path="${ps}" title="改識別碼並更新所有引用">改名</button>`;
