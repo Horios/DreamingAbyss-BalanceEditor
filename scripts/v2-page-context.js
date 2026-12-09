@@ -22,6 +22,8 @@ const C={
  guide:row('冒險指南', [['uiText','指南與介面文字','uiText'],['navigation','遊戲導覽','navigation'],['balanceSettings:progression','進度門檻','balanceSettings.progression']]),
  wishingLake:row('許願湖', [['wishingLake','投入、回贈與解鎖','wishingLake'],['inventoryIcons','投入物與獎勵','items inventoryIcons'],['companions','仙子夥伴','companions']])
 };
+// Game v0.278: shop, crafting and the wishing lake are 城鎮 subviews.
+C.town={label:'城鎮',sections:[...new Map(['shop','crafting','wishingLake'].flatMap(id=>C[id].sections).map(s=>[s.id+'|'+s.label,s])).values()]};
 globalThis.DreamingAbyssPageContexts=Object.freeze(C);
 })();
 
