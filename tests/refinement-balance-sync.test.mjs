@@ -12,41 +12,34 @@ const defaultsMatch=source.match(/^const BALANCE_SETTINGS_DEFAULTS = (.+);$/m);
 assert(seedMatch&&defaultsMatch,'平衡工作台缺少內建設定來源');
 const seed=JSON.parse(Buffer.from(seedMatch[1],'base64').toString('utf8'));
 const defaults=JSON.parse(defaultsMatch[1]);
-const flatPaths=['flatStatsPerLevel','flatStatsPerEquipmentLevel'];
-const stats=['atk','hp','def'];
 const validator=createGameValidator();
+// Game v0.270+: refinement is a per-level table (cost, success rate, failure, stats per profile, token bonus) instead of
+// flat per-level growth coefficients.
 
-test('refinement and level-gap defaults match the embedded latest test document',()=>{
+test('refinement table and level-gap defaults match the embedded latest test document',()=>{
  assert.deepEqual(defaults.equipment.enhance,seed.balanceSettings.equipment.enhance);
  assert.deepEqual(defaults.progression.xpLevelGap,seed.balanceSettings.progression.xpLevelGap);
  assert.equal(seed.balanceSettings.meta.skillSystemVersion,1);
- for(const field of flatPaths)for(const stat of stats){
-  assert.equal(typeof defaults.equipment.enhance[field][stat],'number');
-  assert(source.includes('"equipment.enhance.'+field+'.'+stat+'":['),'精煉係數缺少中文編輯標籤：'+field+'.'+stat);
- }
+ const e=seed.balanceSettings.equipment.enhance;
+ assert(Array.isArray(e.levels)&&e.levels.length>=e.maxLevel,'強化表列數不足');
+ assert(e.levels.every((r,i)=>r.level===i+1),'強化表等級需依序');
  assert.match(source,/p==='meta\.skillSystemVersion'/);
 });
 
-test('editor imports, edits and exports all refinement growth coefficients for game validation',()=>{
+test('editor imports, edits and exports the refinement table for game validation',()=>{
  const r=loadRuntime(process.cwd());
  r.ctx.imported=structuredClone(seed);
  r.run('data=structuredClone(imported);ensureArrays();');
- r.run('currentSection="balanceSettings:equipment";render();');
- const html=r.elements.get('app').innerHTML;
- for(const field of flatPaths)for(const stat of stats)
-  assert(html.includes('balanceSettings.equipment.enhance.'+field+'.'+stat),'平衡設定頁沒有輸入欄位：'+field+'.'+stat);
- r.run('data.balanceSettings.equipment.enhance.flatStatsPerLevel.atk=1.25;data.balanceSettings.equipment.enhance.flatStatsPerLevel.hp=2.5;data.balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.def=.035;markDirty();');
+ r.run('const row=data.balanceSettings.equipment.enhance.levels[1];row.cost.dust=21;row.stats.weapon.atk=5;markDirty();');
  const exported=JSON.parse(r.run('JSON.stringify(__EMBERWILD_MASTERY_EDITOR.cleanExport())'));
  assert.deepEqual(validator.validate(exported).balanceSettings.equipment.enhance,exported.balanceSettings.equipment.enhance);
- assert.equal(exported.balanceSettings.equipment.enhance.flatStatsPerLevel.atk,1.25);
- assert.equal(exported.balanceSettings.equipment.enhance.flatStatsPerLevel.hp,2.5);
- assert.equal(exported.balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.def,.035);
+ assert.equal(exported.balanceSettings.equipment.enhance.levels[1].cost.dust,21);
+ assert.equal(exported.balanceSettings.equipment.enhance.levels[1].stats.weapon.atk,5);
  assert.deepEqual(r.errors,[]);
 });
 
-test('game validator rejects negative refinement growth without silently coercing data',()=>{
+test('game validator rejects a negative refinement stat without silently coercing data',()=>{
  const doc=structuredClone(seed);
- doc.balanceSettings.equipment.enhance.flatStatsPerEquipmentLevel.hp=-0.01;
- assert.throws(()=>validator.validate(doc),/精煉|非負|不得為負值/);
+ doc.balanceSettings.equipment.enhance.levels[0].stats.weapon.atk=-1;
+ assert.throws(()=>validator.validate(doc),/強化白值|不得為負值/);
 });
-

@@ -1,6 +1,6 @@
 {
   "sourceRepository": "Horios/DreamingAbyss",
-  "sourceCommit": "dcf727d746b5a42eabcd4172bfb1655e29f309b1",
+  "sourceCommit": "8385d2d2f708972874a068ce5a089ff5b823240d",
   "files": [
     {
       "path": "js/ui/themes.js?v=20261016-themes1",
@@ -11,7 +11,7 @@
       "sha256": "5604b4ff81e7a06fe394a2f9f61e8507ff415bdbfc1642e831ae1e8b454e4da2"
     },
     {
-      "path": "js/combat/seconds-schema.js?v=20261204-v0264-speed",
+      "path": "js/combat/seconds-schema.js?v=20261209-v0280-rest",
       "sha256": "44eb82cab7ebc8f195bda2316d19fd6552454acb4c0ca2fe27daa90071e27f84"
     },
     {
@@ -19,8 +19,8 @@
       "sha256": "1bd26fb858cf44bcb0c6cf370dff0b152b2daa1df86f7b0021411cd755930398"
     },
     {
-      "path": "js/ui/inventory-icon-model.js?v=20261204-v0266-fixed-gear",
-      "sha256": "d7e0e972bc76e6381576c257807d760268ead8b9e9533f5f28123e017e3f718e"
+      "path": "js/ui/inventory-icon-model.js?v=20261209-v0280-rest",
+      "sha256": "1f3c9eba36eb98fb67fd54dd29b77b2f0e3230132c0d20bce60539b9a3297d96"
     },
     {
       "path": "js/story/story-model.js?v=20261204-v0266-fixed-gear",
@@ -35,7 +35,7 @@
       "sha256": "36802485da067935c92915bdad51854ac192ee3af315d8545db710dbaad219a7"
     },
     {
-      "path": "js/items/healing-potion-model.js?v=20261126-v0216-material-economy",
+      "path": "js/items/healing-potion-model.js?v=20261209-v0280-rest",
       "sha256": "98d66b4a2676f0e7c2cea67dc3680e56321720440e1b926905b547c6d0ac338d"
     },
     {
@@ -155,7 +155,7 @@
       "sha256": "96b969e16c47b1812216c0c1042df24d54c81be5741f576fdddcadb24161b207"
     },
     {
-      "path": "js/core/core-game.js?v=20261204-v0266-fixed-gear",
+      "path": "js/core/core-game.js?v=20261209-v0280-rest",
       "sha256": "76e7baa858d55966a4c04caac7055f6f8a270617af9baea7ef4020e6e3cf7c9f"
     },
     {
@@ -207,7 +207,7 @@
       "sha256": "955dbf53de26d9e56ccc0128e0f75c1ece3e5b749c20392c97c79ecd4c3875e6"
     },
     {
-      "path": "js/equipment/economy-salvage.js?v=20261126-v0217-gem-dust",
+      "path": "js/equipment/economy-salvage.js?v=20261209-v0280-rest",
       "sha256": "f13ead2839d1f250bd9c96d78b6a12eca9f330529bb974e9f2a8f8ad0740ae0f"
     },
     {
@@ -251,7 +251,7 @@
       "sha256": "e73e5675d5a14a279d3d70a37039920b4f315ac62d87ef117e42d13d24dc881f"
     },
     {
-      "path": "js/items/healing-potions.js?v=20261104-v0068-destination1",
+      "path": "js/items/healing-potions.js?v=20261209-v0280-rest",
       "sha256": "90f1bc98c8baa41ad10d6f32165984c46144c35f266dc8cb147f55634560ee7a"
     },
     {
@@ -355,7 +355,7 @@
       "sha256": "6e33ed9cef6523ab4a5ebeeaa820a7d5bcd665d09c12e0a9108feb9fb6f51934"
     },
     {
-      "path": "js/items/shop-inventory.js?v=20261204-v0266-fixed-gear",
+      "path": "js/items/shop-inventory.js?v=20261209-v0280-rest",
       "sha256": "d25eea79bb4f3b443d41386777591a654cff470467d1df7b6d44fc0d648d4fd9"
     },
     {
@@ -523,7 +523,7 @@
       "sha256": "fbbf327360dec6c80e81aa4c059b7762068a34bd19613bac6d2013b103a39e68"
     },
     {
-      "path": "js/combat/seconds-runtime.js?v=20261204-v0264-speed",
+      "path": "js/combat/seconds-runtime.js?v=20261209-v0280-rest",
       "sha256": "25cfa6da7f1084ac23fbca0705ec2d6a8a1e8290dd8dc99467e3dead83cf338c"
     },
     {
@@ -531,7 +531,7 @@
       "sha256": "fc349aa80908634d8d9b45933713f5a1f867b9df8d9f8c144c9b203addbb9336"
     },
     {
-      "path": "js/world/region-vouchers.js?v=20261126-v0217-gem-dust",
+      "path": "js/world/region-vouchers.js?v=20261209-v0280-rest",
       "sha256": "c34e735810784d20d9dd1762534b2d69fc184158ab693d0817e204daa3da10d0"
     },
     {
@@ -539,7 +539,7 @@
       "sha256": "7bb10238c57cfc6926e4a14fdfabc6d9a115f476f6b5cc2478c09a06dff6e64a"
     },
     {
-      "path": "js/ui/seconds-battle.js?v=20261204-v0264-speed",
+      "path": "js/ui/seconds-battle.js?v=20261209-v0280-rest",
       "sha256": "6f392bfe9ee73a13fe33aab42599e560b6b66f91fc9ae44b3cddf7d2aa43aa0f"
     },
     {

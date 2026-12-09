@@ -1,5 +1,5 @@
 {
-  "gameCommit": "dcf727d746b5a42eabcd4172bfb1655e29f309b1",
+  "gameCommit": "8385d2d2f708972874a068ce5a089ff5b823240d",
   "files": [
     {
       "path": "js/balance/apply-guard.js",
@@ -455,7 +455,7 @@
     },
     {
       "path": "js/ui/inventory-icon-model.js",
-      "sha256": "d7e0e972bc76e6381576c257807d760268ead8b9e9533f5f28123e017e3f718e"
+      "sha256": "1f3c9eba36eb98fb67fd54dd29b77b2f0e3230132c0d20bce60539b9a3297d96"
     },
     {
       "path": "js/ui/inventory-icons-runtime.js",
@@ -915,7 +915,7 @@
     },
     {
       "path": "data/balance/items/inventory-icons.json",
-      "sha256": "9cd98399978d39cb6431ec88ae2346cca4c926e6eeef5cbca32984dd0cb83d79"
+      "sha256": "cda29725fddf3e51759f0d72e2678083bdb591180e64b4bd9e49b111fac3395b"
     },
     {
       "path": "data/balance/items/items.json",
@@ -927,7 +927,7 @@
     },
     {
       "path": "data/balance/manifest.json",
-      "sha256": "7e1ac829515e3832337e6305c33722518496203cf0127e00ade9ed1f5f3d5c18"
+      "sha256": "3234a44f6ed0acbf35f17ff3374caa393b58e85dd8bbc21a2fe527f8eee6f3ad"
     },
     {
       "path": "data/balance/meta/balance-settings.json",
@@ -995,7 +995,7 @@
     },
     {
       "path": "data/balance.json",
-      "sha256": "d10b093e81fc17deef087a00753af35b7484b76a99ba95f32055c2f38daa46c4"
+      "sha256": "e245e99309efca12fcabcde9d7bfacc06fb6f4a42809780a57946ee2d10b23f0"
     },
     {
       "path": "data/build.json",
@@ -1003,11 +1003,11 @@
     },
     {
       "path": "data/preview-version.json",
-      "sha256": "0be30a0ad17037fa11634c950fb771700e901e12eb09d929eb80766c8a6b5759"
+      "sha256": "9feb7992c7a9067c7a822c348ab0eb0e918c4d48a9546a86650001c0d2d30477"
     },
     {
       "path": "index.html",
-      "sha256": "0ca2992bb680c6e2c72fa4a3c8fca2b1b81c14ae1ec21d7abbaf5ad14050816a"
+      "sha256": "3212fb3d91ebe20f2c424f3a4b6d0ee886d30a2c45c9ced5ad4bff76662ea111"
     }
   ],
   "gameBridgeSha256": "8cab379ca8192c20775bc5328d0e0309e83100028ac963a49b53976f079a6d5c",
