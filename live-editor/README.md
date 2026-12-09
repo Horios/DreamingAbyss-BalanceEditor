@@ -1,7 +1,6 @@
 # 夢淵 即時平衡器（Live Balance Editor）
 
 依目前遊戲版本打造的平衡器。在遊戲畫面上一邊玩一邊改，改完一鍵匯出完整平衡 JSON，或直接輸出遊戲模組檔、提交到遊戲分支。
-不依賴舊版 `balance-editor.html`／`balance-editor-v2.html`。
 
 ## 啟動
 
