@@ -152,7 +152,7 @@ function startServer(game,port){
 
   await test('寶石顯示名稱並可修改各階名稱',async()=>{
    await host.locator('[data-tab=data]').click();await host.locator('[data-cat=gems]').click();
-   assert((await host.locator('.list').innerText()).includes('攻擊 +2'),'清單沒有顯示寶石效果');
+   assert((await host.locator('.list').innerText()).includes('攻擊 +3%'),'清單沒有顯示寶石效果');
    await host.locator('.list .item').first().click();
    const f=host.locator('input[data-field*="displayName"]').first();await f.fill('測試寶石・1階');await f.dispatchEvent('change');await E(()=>DreamingAbyssLiveEditor.apply());
    assert(await E(()=>GEMS[0].name)==='測試寶石・1階','遊戲寶石名稱未更新');
