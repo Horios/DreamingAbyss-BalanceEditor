@@ -93,7 +93,7 @@ const KEY_ZH={
  statusId:'狀態編號',dispellable:'可驅散',stackLimits:'疊加上限',target:'目標',targets:'目標',trigger:'觸發條件',triggers:'觸發條件',chance:'機率',
  reward:'獎勵',rewards:'獎勵',rewardGold:'獎勵金幣',objectives:'目標條件',prerequisites:'前置條件',nextQuests:'後續任務',repeatable:'可重複',dialogue:'對話',speaker:'說話者',scene:'場景',scenes:'場景',npc:'NPC',
  slot:'裝備欄位',slots:'欄位',quality:'品質',rarity:'稀有度',tier:'階級',level:'等級',levels:'等級',min:'最小值',max:'最大值',minLevel:'最低等級',maxLevel:'最高等級',weight:'權重',weights:'權重',multiplier:'倍率',multipliers:'倍率',
- normal:'普通',fine:'精良',rare:'稀有',legendary:'傳說',elite:'菁英',boss:'首領',finalBoss:'最終首領',awakened:'覺醒',
+ normal:'普通',fine:'精良',rare:'稀有',legendary:'傳說',elite:'菁英',boss:'首領',awakened:'覺醒',
  physical:'無屬性',fire:'火',ice:'冰',wind:'風',light:'光',shadow:'暗',beast:'野獸',plant:'植物',undead:'不死',construct:'構裝',demon:'惡魔',spirit:'精靈',
  neutral:'無剋制',same:'同屬性',strong:'剋制',weak:'被剋制',
  gameTitle:'遊戲標題',gameSubtitle:'遊戲副標題',browserTitle:'瀏覽器分頁標題',chapterTitle:'章節標題',chapterSubtitle:'章節副標題',homeEyebrow:'首頁小標',homeTitle:'首頁標題',homeDescription:'首頁說明',homeFooter:'首頁頁尾',
@@ -105,7 +105,7 @@ const WORD_ZH={
  can:'可',cap:'上限',caps:'上限',capacities:'容量',capacity:'容量',cast:'詠唱',catalog:'目錄',chain:'連鎖',chance:'機率',chapter:'章節',charge:'充能',charges:'充能',choice:'選項',choices:'選項',claims:'領取',class:'職業',clock:'計時',coefficient:'係數',combat:'戰鬥',common:'通用',companion:'夥伴',companions:'夥伴',completion:'完成',completions:'完成次數',condition:'條件',conditional:'條件',conditions:'條件',consumable:'消耗品',consume:'消耗',continuous:'連續',control:'控制',cooldown:'冷卻',cost:'花費',count:'數量',counts:'數量',craft:'製作',crafting:'製作',crit:'暴擊',curve:'曲線',
  daily:'每日',damage:'傷害',death:'死亡',def:'防禦',default:'預設',defeat:'戰敗',defense:'防禦',definitions:'定義',delay:'延遲',design:'設計',difficulty:'難度',diminishing:'遞減',drop:'掉落',drops:'掉落',duplicate:'重複',duration:'持續時間',dust:'星塵',
  economy:'經濟',effect:'效果',effects:'效果',effectiveness:'效力',element:'屬性',elite:'菁英',enabled:'啟用',encounter:'遭遇',enemies:'敵人',enemy:'敵人',enhance:'強化',enhancement:'強化',enrage:'狂暴',entries:'項目',entry:'項目',equipment:'裝備',ether:'以太',event:'事件',events:'事件',every:'每',exclusive:'專屬',expanded:'擴展',extended:'擴展',extra:'額外',
- factor:'係數',failure:'失敗',fairy:'精靈',family:'家族',festival:'節慶',festivals:'節慶',final:'最終',fine:'精良',first:'首次',fixed:'固定',flat:'固定值',form:'類型',forms:'類型',fraction:'比例',fracture:'碎裂',free:'免費',
+ factor:'係數',failure:'失敗',fairy:'精靈',family:'家族',festival:'節慶',festivals:'節慶',fine:'精良',first:'首次',fixed:'固定',flat:'固定值',form:'類型',forms:'類型',fraction:'比例',fracture:'碎裂',free:'免費',
  gap:'差距',gate:'門檻',gear:'裝備',gem:'寶石',gems:'寶石',glow:'光暈',gold:'金幣',group:'群組',growth:'成長',guard:'防護',guide:'指引',guides:'指引',
  hard:'困難',heal:'治療',hell:'地獄',high:'高',hour:'小時',hp:'生命',hybrid:'混合',
  icon:'圖示',icons:'圖示',ids:'編號',id:'編號',ignore:'無視',implemented:'已實作',independent:'獨立',index:'索引',indices:'索引',initial:'初始',initially:'初始',input:'投入',inputs:'投入',internalized:'內建',interrupt:'中斷',interval:'間隔',inventory:'背包',item:'道具',items:'道具',
@@ -1272,7 +1272,7 @@ function imCreate(seed){
 }
 function imEditCur(fn,label){const id=IM.id;return imEdit(list=>{const ic=list.find(x=>x.id===id);if(ic)fn(ic);},label);}
 function imTargets(){
- const skills=(draft.skillSystem?.definitions||[]).map((s,i)=>s&&!s.deleted?{type:'skill',id:s.id,index:i,name:s.name||s.id,group:'技能',iconType:s.iconType||'auto',fallback:'magic'}:null).filter(Boolean);
+ const skills=(draft.skillSystem?.definitions||[]).filter(Boolean).map(s=>({type:'skill',id:s.id,name:s.name||s.id,group:'技能',iconType:s.iconType||'auto',fallback:'magic'}));
  let items=[];try{const M=globalThis.EmberwildInventoryIcons,rows=Array.isArray(draft.inventoryIcons)?draft.inventoryIcons:[];
   items=M.entries(draft).filter(r=>r.kind!=='skill').map(r=>({type:'item',kind:r.kind,key:String(r.key),name:r.name||r.key,group:IM_GROUP[r.kind]||r.kind,fallback:r.fallback||'magic',iconType:rows.find(x=>x.kind===r.kind&&String(x.key)===String(r.key))?.iconType||'auto'}));}catch(e){console.warn('[即時平衡器] 無法列出道具',e);}
  return skills.concat(items);
@@ -1285,10 +1285,18 @@ function imAssign(t,type){
  IM.target={...t,iconType:type};IM.error='';if(ui.auto)applyDraft();
  setStatus(lastStatus.ok,(type==='auto'?'已改回自動圖示：':'已套用圖示至 ')+t.name+(lastStatus.ok?'，已套用到遊戲':''));renderPanel.keepScroll=true;renderPanel();
 }
+// 技能以 id 查找：定義在 skillSystem.definitions；職業與輔助技能列的 id 相同，共用技能在各職業的複本為「id-job職業」。
+function skillById(doc,id){return (doc.skillSystem?.definitions||[]).find(x=>x?.id===id)||null;}
+function skillRowsById(doc,id){
+ const rows=[];
+ (doc.classes||[]).forEach((c,job)=>{for(const sk of c?.skills||[])if(sk?.id===id||sk?.id===id+'-job'+job)rows.push(sk);});
+ (doc.supportSkills||[]).forEach((list,job)=>{for(const sk of list||[])if(sk?.id===id||sk?.id===id+'-job'+job)rows.push(sk);});
+ return rows;
+}
 function imWrite(doc,t,type){
  if(t.type==='skill'){
-  const s=(doc.skillSystem?.definitions||[]).find(x=>x.id===t.id);if(!s)return;s.iconType=type;
-  const a=s.adapter,row=a?.kind==='core'?doc.classes?.[a.job]?.skills?.[a.index]:a?.kind==='support'?doc.supportSkills?.[a.job]?.[a.index]:null;if(row)row.iconType=type;
+  const s=skillById(doc,t.id);if(!s)return;s.iconType=type;
+  for(const row of skillRowsById(doc,t.id))row.iconType=type;
  }else{
   if(!Array.isArray(doc.inventoryIcons))doc.inventoryIcons=[];
   const row=doc.inventoryIcons.find(x=>x.kind===t.kind&&String(x.key)===String(t.key));

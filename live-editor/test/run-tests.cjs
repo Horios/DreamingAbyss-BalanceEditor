@@ -60,7 +60,7 @@ function startServer(game,port){
   await test('釘選與最近開啟',async()=>{await host.locator('[data-act=pin]').click();assert(await host.locator('.chips').count()>=1);});
 
   await test('彈窗開啟時仍可定位並同步編輯同名資料',async()=>{try{
-   await E(()=>{const m=document.getElementById('modal');m.innerHTML='<h2>技能</h2><article><h3>裂地斬</h3><p>冷卻 3 秒</p></article>';m.showModal();});
+   await E(()=>{const m=document.getElementById('modal');m.innerHTML='<h2>技能</h2><article><h3>重擊</h3><p>冷卻 3 秒</p></article>';m.showModal();});
    await page.waitForTimeout(200);
    assert(await E(()=>document.getElementById('da-live-editor').parentNode.id)==='modal','平衡器不在彈窗內');
    await host.locator('.head [data-act=pick-inspect]').click();await page.locator('#modal h3').click();await page.waitForTimeout(200);
