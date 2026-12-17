@@ -1195,7 +1195,7 @@ function friendlyLabel(path,v){
 // 識別碼 = (階級-1)×5 + kind（與遊戲 GEMS 編號相同）。
 const GEM_STAT={atk:'攻擊',attackSpeedPct:'攻擊速度',crit:'暴擊率',hp:'生命',def:'防禦'};
 const GEM_UNIT={flat:'固定值',percent:'百分比（1＝1%）',ratio:'比例（0.01＝1%）'};
-function gemRows(kind){const rows=Array.isArray(draft.inventoryIcons)?draft.inventoryIcons:[];return [0,1,2].map(t=>{const key=String(t*5+kind),i=rows.findIndex(r=>r.kind==='gem'&&String(r.key)===key);return {tier:t+1,key,index:i,row:rows[i]};});}
+function gemRows(kind){const rows=Array.isArray(draft.inventoryIcons)?draft.inventoryIcons:[];const G=globalThis.EmberwildGemIds,k=typeof kind==='number'?kind:G.KIND_IDS.indexOf(kind);return [0,1,2].map(t=>{const key=G.idOf(t*G.KIND_IDS.length+k),i=rows.findIndex(r=>r.kind==='gem'&&G.index(String(r.key))===t*G.KIND_IDS.length+k);return {tier:t+1,key,index:i,row:rows[i]};});}
 function gemValue(g,v){return g.base?.unit==='ratio'?Math.round(v*1000)/10+'%':g.base?.unit==='percent'?v+'%':String(v);}
 function gemLabel(g){if(!g||typeof g!=='object')return '';const n=gemRows(g.kind)[0].row?.displayName||'';return (n?n.replace(/・?1階$/,'')+' · ':'')+(GEM_STAT[g.base?.stat]||g.base?.stat||'')+' '+(g.base?.values||[]).map(v=>'+'+gemValue(g,v)).join('／');}
 function gemCard(path){
