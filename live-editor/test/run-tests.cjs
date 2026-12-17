@@ -176,12 +176,12 @@ function startServer(game,port){
    assert(layers[3].eraseStrokes?.length===1,'沒有擦除');assert(layers[4].filled===true,'沒有填色');
    await host.locator('[data-im-lucide]').first().click();
    assert((await E(()=>DreamingAbyssLiveEditor.draft.skillIcons.at(-1).layers[4].icon)).startsWith('lucide:'),'Lucide 沒有套用');
-   const id=await E(()=>DreamingAbyssLiveEditor.draft.skillIcons.at(-1).id),skill=await E(()=>DreamingAbyssLiveEditor.draft.skillSystem.definitions.find(s=>!s.deleted&&s.adapter?.kind==='core').name);
+   const id=await E(()=>DreamingAbyssLiveEditor.draft.skillIcons.at(-1).id),skill=await E(()=>DreamingAbyssLiveEditor.draft.skillSystem.definitions.find(s=>s.type!=='support'&&DreamingAbyssLiveEditor.draft.classes.some(c=>(c.skills||[]).some(k=>k.id===s.id))).name);
    await host.locator('[data-im-tsearch]').fill(skill);await host.locator('[data-im-target]').first().click();await host.locator('[data-im-act=assign]').click();
    await host.locator('[data-im-tsearch]').fill('裝備');await host.locator('[data-im-target]').first().click();await host.locator('[data-im-act=assign]').click();
    await E(()=>DreamingAbyssLiveEditor.apply());
    const r=await E(({id,skill})=>{const d=DreamingAbyssLiveEditor.draft,s=d.skillSystem.definitions.find(x=>x.name===skill),g=exportableBalance();
-    return {skill:s.iconType,legacy:d.classes[s.adapter.job].skills[s.adapter.index].iconType,inv:d.inventoryIcons.filter(x=>x.iconType==='custom:'+id).length,game:(g.skillIcons||[]).some(x=>x.id===id),gameInv:(g.inventoryIcons||[]).some(x=>x.iconType==='custom:'+id)};},{id,skill});
+    return {skill:s.iconType,legacy:d.classes.flatMap(c=>c.skills||[]).find(k=>k.id===s.id)?.iconType,inv:d.inventoryIcons.filter(x=>x.iconType==='custom:'+id).length,game:(g.skillIcons||[]).some(x=>x.id===id),gameInv:(g.inventoryIcons||[]).some(x=>x.iconType==='custom:'+id)};},{id,skill});
    assert(r.skill==='custom:'+id&&r.legacy==='custom:'+id,'技能沒有套用 '+JSON.stringify(r));assert(r.inv===1&&r.gameInv,'裝備沒有套用');assert(r.game,'遊戲沒有收到圖示');
    await host.locator('[data-im-act=delete]').click();await host.locator('[data-im-act=delete]').click();
    const after=await E(({id,skill})=>{const d=DreamingAbyssLiveEditor.draft;return {gone:!d.skillIcons.some(x=>x.id===id),skill:d.skillSystem.definitions.find(x=>x.name===skill).iconType,inv:d.inventoryIcons.filter(x=>x.iconType==='custom:'+id).length};},{id,skill});
