@@ -248,7 +248,8 @@ function buildIndex(){
  indexCache={ids,values,leaves};return indexCache;
 }
 function refKind(k){return REF_KINDS.find(r=>r.re.test(String(k)))||null;}
-function idsOf(coll){const arr=getAt(draft,coll);return Array.isArray(arr)?arr.filter(x=>x&&x.id!=null).map(x=>({id:x.id,name:x.name||x.title||''})):[];}
+// 收集清單裡有 id 的項目；巢狀的表（例如以職業 id 為 key 的 equipmentForms）也一併展開。
+function idsOf(coll){const walk=v=>Array.isArray(v)?v.flatMap(x=>x&&typeof x==='object'&&x.id!=null?[x]:walk(x)):v&&typeof v==='object'&&v.id==null?Object.values(v).flatMap(walk):[];return walk(getAt(draft,coll)).map(x=>({id:x.id,name:x.name||x.title||''}));}
 // 找出所有引用某識別碼的欄位（排除定義本身）
 function findRefs(value,selfPath){
  if(value==null||value==='')return [];
@@ -1170,7 +1171,7 @@ function onPanelInput(e){
 // 以索引或代碼為鍵的資料（依職業分組的陣列、設定物件、背包圖示）改用職業名稱、中文鍵名或物品名稱顯示。
 const SLOT_ZH=['武器','防具','副手','飾品'];
 const KIND_ZH={equipment:'裝備',item:'道具',material:'素材',gem:'寶石',token:'信物',skill:'技能'};
-function jobName(j){const c=draft.classes?.[j];return c?.name||('第 '+j+' 組');}
+function jobName(j){if(j==='shared')return '共用';const c=(draft.classes||[]).find(x=>x?.id===j)||draft.classes?.[j];return c?.name||('第 '+j+' 組');}
 let itemNameCache=null;
 function itemName(kind,key){
  if(!itemNameCache||itemNameCache.doc!==draft){itemNameCache={doc:draft,map:new Map()};try{for(const r of globalThis.EmberwildInventoryIcons.entries(draft))itemNameCache.map.set(r.kind+':'+r.key,r.baseName||r.name);}catch{}}
@@ -1290,7 +1291,8 @@ function skillById(doc,id){return (doc.skillSystem?.definitions||[]).find(x=>x?.
 function skillRowsById(doc,id){
  const rows=[];
  (doc.classes||[]).forEach((c,job)=>{for(const sk of c?.skills||[])if(sk?.id===id||sk?.id===id+'-job'+job)rows.push(sk);});
- (doc.supportSkills||[]).forEach((list,job)=>{for(const sk of list||[])if(sk?.id===id||sk?.id===id+'-job'+job)rows.push(sk);});
+ // 輔助技能表以職業 id 為 key（舊格式為依職業順序的陣列）。
+ (doc.classes||[]).forEach((c,job)=>{const list=Array.isArray(doc.supportSkills)?doc.supportSkills[job]:doc.supportSkills?.[c?.id];for(const sk of list||[])if(sk?.id===id||sk?.id===id+'-job'+job)rows.push(sk);});
  return rows;
 }
 function imWrite(doc,t,type){
@@ -1305,7 +1307,7 @@ function imWrite(doc,t,type){
 }
 function imDelete(){
  const ic=imCur();if(!ic)return;const type='custom:'+ic.id,users=imTargets().filter(t=>t.iconType===type);
- commit(()=>{for(const t of users)imWrite(draft,t,'auto');for(const cls of draft.classes||[])for(const sk of cls.skills||[])if(sk.iconType===type)sk.iconType='auto';for(const g of draft.supportSkills||[])for(const sk of g||[])if(sk.iconType===type)sk.iconType='auto';draft.skillIcons=imIcons().filter(x=>x.id!==ic.id);},{label:'刪除圖示'});
+ commit(()=>{for(const t of users)imWrite(draft,t,'auto');for(const cls of draft.classes||[])for(const sk of cls.skills||[])if(sk.iconType===type)sk.iconType='auto';for(const g of Object.values(draft.supportSkills||{}))for(const sk of g||[])if(sk.iconType===type)sk.iconType='auto';draft.skillIcons=imIcons().filter(x=>x.id!==ic.id);},{label:'刪除圖示'});
  IM.id=imIcons()[0]?.id||'';IM.layer=0;IM.confirm=false;if(IM.target)IM.target=imTargets().find(t=>imSame(t,IM.target))||null;
  if(ui.auto)applyDraft();setStatus(lastStatus.ok,'已刪除圖示「'+ic.name+'」'+(users.length?'，'+users.length+' 個項目改回自動圖示':''));renderPanel();
 }
