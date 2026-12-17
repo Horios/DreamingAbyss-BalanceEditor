@@ -1192,10 +1192,10 @@ function friendlyLabel(path,v){
 }
 // ---------- 寶石 ----------
 // skillSystem.gems 只有 5 種效果（kind 0～4），各 3 階數值；名稱、說明、顏色、圖示在 inventoryIcons 的 gem 列，
-// 識別碼 = (階級-1)×5 + kind（與遊戲 GEMS 編號相同）。
+// 寶石以 id 引用：「gem-種類id-階級」（gem-attack-1），種類為 skillSystem.gems[].kind。
 const GEM_STAT={atk:'攻擊',attackSpeedPct:'攻擊速度',crit:'暴擊率',hp:'生命',def:'防禦'};
 const GEM_UNIT={flat:'固定值',percent:'百分比（1＝1%）',ratio:'比例（0.01＝1%）'};
-function gemRows(kind){const rows=Array.isArray(draft.inventoryIcons)?draft.inventoryIcons:[];return [0,1,2].map(t=>{const key=String(t*5+kind),i=rows.findIndex(r=>r.kind==='gem'&&String(r.key)===key);return {tier:t+1,key,index:i,row:rows[i]};});}
+function gemRows(kind){const rows=Array.isArray(draft.inventoryIcons)?draft.inventoryIcons:[];return [1,2,3].map(tier=>{const key='gem-'+kind+'-'+tier,i=rows.findIndex(r=>r.kind==='gem'&&r.key===key);return {tier,key,index:i,row:rows[i]};});}
 function gemValue(g,v){return g.base?.unit==='ratio'?Math.round(v*1000)/10+'%':g.base?.unit==='percent'?v+'%':String(v);}
 function gemLabel(g){if(!g||typeof g!=='object')return '';const n=gemRows(g.kind)[0].row?.displayName||'';return (n?n.replace(/・?1階$/,'')+' · ':'')+(GEM_STAT[g.base?.stat]||g.base?.stat||'')+' '+(g.base?.values||[]).map(v=>'+'+gemValue(g,v)).join('／');}
 function gemCard(path){
@@ -1287,10 +1287,12 @@ function imAssign(t,type){
 }
 // 技能以 id 查找：定義在 skillSystem.definitions；職業與輔助技能列的 id 相同，共用技能在各職業的複本為「id-job職業」。
 function skillById(doc,id){return (doc.skillSystem?.definitions||[]).find(x=>x?.id===id)||null;}
+// 共用技能在各職業的複本 id 為「技能id-job-職業id」。supportSkills 以職業 id 為 key（{warrior:[...]}）。
+function supportSkillLists(doc){const s=doc?.supportSkills;return s&&typeof s==='object'?Object.values(s).filter(Array.isArray):[];}
 function skillRowsById(doc,id){
- const rows=[];
- (doc.classes||[]).forEach((c,job)=>{for(const sk of c?.skills||[])if(sk?.id===id||sk?.id===id+'-job'+job)rows.push(sk);});
- (doc.supportSkills||[]).forEach((list,job)=>{for(const sk of list||[])if(sk?.id===id||sk?.id===id+'-job'+job)rows.push(sk);});
+ const rows=[],match=sk=>sk?.id===id||typeof sk?.id==='string'&&sk.id.startsWith(id+'-job-');
+ for(const c of doc.classes||[])for(const sk of c?.skills||[])if(match(sk))rows.push(sk);
+ for(const list of supportSkillLists(doc))for(const sk of list)if(match(sk))rows.push(sk);
  return rows;
 }
 function imWrite(doc,t,type){
@@ -1305,7 +1307,7 @@ function imWrite(doc,t,type){
 }
 function imDelete(){
  const ic=imCur();if(!ic)return;const type='custom:'+ic.id,users=imTargets().filter(t=>t.iconType===type);
- commit(()=>{for(const t of users)imWrite(draft,t,'auto');for(const cls of draft.classes||[])for(const sk of cls.skills||[])if(sk.iconType===type)sk.iconType='auto';for(const g of draft.supportSkills||[])for(const sk of g||[])if(sk.iconType===type)sk.iconType='auto';draft.skillIcons=imIcons().filter(x=>x.id!==ic.id);},{label:'刪除圖示'});
+ commit(()=>{for(const t of users)imWrite(draft,t,'auto');for(const cls of draft.classes||[])for(const sk of cls.skills||[])if(sk.iconType===type)sk.iconType='auto';for(const g of supportSkillLists(draft))for(const sk of g)if(sk.iconType===type)sk.iconType='auto';draft.skillIcons=imIcons().filter(x=>x.id!==ic.id);},{label:'刪除圖示'});
  IM.id=imIcons()[0]?.id||'';IM.layer=0;IM.confirm=false;if(IM.target)IM.target=imTargets().find(t=>imSame(t,IM.target))||null;
  if(ui.auto)applyDraft();setStatus(lastStatus.ok,'已刪除圖示「'+ic.name+'」'+(users.length?'，'+users.length+' 個項目改回自動圖示':''));renderPanel();
 }
