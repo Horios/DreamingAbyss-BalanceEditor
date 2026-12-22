@@ -375,6 +375,10 @@ group('單檔 HTML',async({test,TMP,GAME,browser})=>{
    const page=await (await browser.newContext({acceptDownloads:true})).newPage(),errs=[];page.on('pageerror',e=>errs.push(e.message));page.on('dialog',d=>d.accept());
    await page.goto('file://'+out);await page.waitForFunction(READY,null,{timeout:60000});const h=page.locator('#da-live-editor');
    assert(await page.evaluate(()=>DreamingAbyssLiveEditor.base.items[0].description)===odd,'特殊字元被改寫');
+   const art=await page.evaluate(async()=>{const urls=[__DA_ART__('data/art/portraits/mage.webp'),__DA_ART__('data/art/monsters/forest-wolf.webp'),__DA_ART__('data/art/backgrounds/map0.webp')];
+    const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>0);i.onerror=()=>r(false);i.src=src;});
+    return {urls:await Promise.all(urls.map(load)),vars:/^url\("data:image/.test(getComputedStyle(document.documentElement).getPropertyValue('--da-art-backgrounds-map0-webp').trim())};});
+   assert(art.urls.every(Boolean)&&art.vars,'圖片沒有內嵌：'+JSON.stringify(art));
    await h.locator('button.fab').click();await h.locator('[data-cat=items]').click();await h.locator('.list .item').first().click();await h.locator(ITEM0).fill('777');await h.locator('[data-tab=export]').click();
    const [dl]=await Promise.all([page.waitForEvent('download'),h.locator('[data-act=modules-changed]').click()]);const files=unzip(fs.readFileSync(await dl.path()));
    assert(JSON.parse(files['data/balance/items/items.json'])[0].cost===777&&files['data/balance/manifest.json'],Object.keys(files).join());assert(!errs.length,errs.join('\n'));await page.context().close();});

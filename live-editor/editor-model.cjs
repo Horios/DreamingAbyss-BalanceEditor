@@ -334,7 +334,9 @@ function syncSkills(doc){
   if(!adapter)continue;const {kind,job}=adapter,next=skillRow(skill,adapter);known.add(kind+':'+(kind==='passive'?'':job)+':'+next.id);
   const list=kind==='passive'?doc.passiveDefinitions:kind==='support'?doc.supportSkills?.[job]:doc.classes.find(c=>c.id===job)?.skills;
   if(!Array.isArray(list))continue;
-  const i=kind==='passive'?adapter.index:list.findIndex(r=>r?.id===next.id); // index-ok: 被動技能的槽位編號
+  let i=list.findIndex(r=>r?.id===next.id);
+  // 被動表的槽位編號由表內位置決定；技能剛改名時沿用原槽位，但不可佔用其他技能的列
+  if(kind==='passive'){if(i<0&&list[adapter.index]&&!defs.some(s=>s?.id===list[adapter.index].id))i=adapter.index;if(i>=0)adapter.index=i;} // index-ok: 被動技能的槽位編號
   if(i<0||i>=list.length){list.push(next);if(kind==='passive')adapter.index=list.length-1;continue;} // index-ok: 被動技能的槽位編號
   if(same(list[i],next))continue;
   const row={};for(const k of Object.keys(list[i]||{}))if(has(next,k))row[k]=next[k];for(const k of Object.keys(next))row[k]=next[k];list[i]=row; // 保留欄位順序

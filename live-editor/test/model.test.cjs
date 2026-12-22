@@ -110,3 +110,12 @@ test('只憑變更清單也能重建職業改名後的技能表',()=>{
  const ops=M.diff(DOC,d).filter(o=>!M.derivedSkillRow(o.path)),{doc}=M.apply(DOC,ops);M.syncSkills(doc);
  assert.deepEqual(Object.keys(doc.supportSkills),doc.classes.map(c=>c.id));assert.equal(doc.supportSkills['zz-class'].length,DOC.supportSkills[DOC.classes[0].id].length);assert.deepEqual(inspect(doc),[]);
 });
+test('修改被動技能的槽位編號不會產生重複的對照列，變更清單可重建相同內容',()=>{
+ for(const index of [17,2,-1,null]){
+  const d=copy(),skill=d.skillSystem.definitions.find(s=>s.type==='passive'),count=d.passiveDefinitions.length;
+  skill.iconType='custom:icon_3';M.syncSkills(d);skill.adapter.index=index;M.syncSkills(d); // index-ok: 測試槽位編號欄位
+  assert.equal(d.passiveDefinitions.length,count);assert.equal(new Set(d.passiveDefinitions.map(r=>r.id)).size,count);
+  assert.equal(d.passiveDefinitions[skill.adapter.index].id,skill.id); // index-ok: 測試槽位編號欄位
+  const {doc}=M.apply(DOC,M.diff(DOC,d).filter(o=>!M.derivedSkillRow(o.path)));M.syncSkills(doc);assert.ok(M.same(doc,d));
+ }
+});

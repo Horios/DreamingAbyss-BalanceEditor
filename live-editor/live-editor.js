@@ -998,6 +998,7 @@ const UNUSED_FIELDS=[
  ['equipmentPowerSystem.bossAffixes.*.high','遊戲不讀取此標記']
 ].map(([pat,why,to])=>({keys:pat.split('.'),why,to}));
 function unusedField(p){
+ if(p.length===5&&p[0]==='skillSystem'&&p[3]==='adapter'&&p[4]==='index'&&getAt(draft,p.slice(0,4))?.kind==='passive')return {why:'由被動技能在表中的位置決定',to:null};
  for(const u of UNUSED_FIELDS){if(u.keys.length!==p.length||!u.keys.every((k,i)=>k==='*'||k===String(p[i])))continue;
   const stars=p.filter((_,i)=>u.keys[i]==='*'),to=u.to?.split('.').map(k=>k[0]==='$'?stars[k[1]-1]:k);return {why:u.why,to:to&&getAt(draft,to)!==undefined?to:null};}
  return null;
