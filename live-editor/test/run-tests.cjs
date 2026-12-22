@@ -251,6 +251,7 @@ group('操作',async({test,page,host,E,status,setField,open,errors})=>{
    const n=host.locator('.body > .field input[type=number]').first();await n.fill(String(Number(await n.inputValue())+1));await n.dispatchEvent('change');await page.waitForTimeout(1500);
    assert(await d.evaluate(x=>x.open)!==was,'展開狀態被重設');await host.locator('.foot [data-act=undo]').click();});
   await test('批次調整未填數值時不修改',async()=>{
+   await E(()=>DreamingAbyssLiveEditor.apply()); // 先完成前一項「復原」的延遲套用，避免完成訊息蓋掉提示
    await items();await host.locator('[data-act=toggle-table]').click();const before=await E(()=>JSON.stringify(DreamingAbyssLiveEditor.draft.items));
    await host.locator('[data-batch-col]').selectOption('sellPrice');await host.locator('[data-act=batch]').click();
    assert(await E(()=>JSON.stringify(DreamingAbyssLiveEditor.draft.items))===before,'資料被改動');assert((await status()).includes('輸入數值'));await host.locator('[data-act=toggle-table]').click();});
