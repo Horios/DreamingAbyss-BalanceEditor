@@ -83,6 +83,7 @@ function labelOf(v,k){
 // ---------- 參數中文註解 ----------
 // 完整欄位名稱對照；查不到時以下方單字表拆解駝峰命名組合
 const KEY_ZH={
+ pacing:'掉落節奏（每日分段與開局保底）',tiers:'每日掉率分段',untilKills:'截止擊殺數（0 為無上限）',rareGearMultiplier:'帶詞綴裝備機率倍率',highlight:'向玩家標示加成',exemptMaterials:'不受分段影響的材料',minAffixRank:'最低詞綴品質（0 普通～3 傳說）',
  id:'識別碼',name:'名稱',title:'標題',label:'標籤',text:'文字',description:'說明',hint:'提示',type:'類型',kind:'種類',key:'鍵值',value:'數值',values:'數值表',version:'版本',schemaVersion:'結構版本',schema:'資料格式',revision:'修訂號',enabled:'啟用',disabled:'停用',hidden:'隱藏',order:'排序',priority:'優先度',category:'分類',group:'群組',groups:'群組',tags:'標籤',icon:'圖示',iconType:'圖示類型',color:'顏色',
  hp:'生命',atk:'攻擊',def:'防禦',mp:'魔力',maxMp:'最大魔力',crit:'暴擊率',critDamage:'暴擊傷害倍率',pierce:'防禦穿透',defenseIgnore:'無視防禦比例',lifesteal:'生命竊取',evasion:'閃避率',elementBonus:'屬性增傷',bossDamage:'對首領增傷',speedBonus:'速度加成',attackSpeed:'攻擊速度',attackSpeedPct:'攻擊速度 %',
  job:'職業編號',jobs:'適用職業',main:'主屬性',advanced:'進階職業名稱',classes:'職業',skills:'技能',active:'主動技能',proc:'觸發技能',support:'輔助技能',core:'核心技能',passives:'被動技能',weapon:'武器',weaponType:'武器類型',weaponTypes:'可用武器類型',rating:'評級',
