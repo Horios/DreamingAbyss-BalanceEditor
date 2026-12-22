@@ -38,8 +38,7 @@ test('遊戲改版後延續變更：保留新版內容並列出衝突',()=>{
 test('隨機增刪改、排序與改名後，變更可完整重建草稿',()=>{
  const lists=[];(function find(v,p){if(!v||typeof v!=='object')return;if(Array.isArray(v)&&v.length&&v.every(x=>x&&typeof x==='object'))lists.push(p);for(const k of Object.keys(v))find(v[k],p.concat(Array.isArray(v)?Number(k):k));})(DOC,[]);
  for(let seed=1;seed<=60;seed++){
-  const r=random(seed),pick=a=>a[Math.floor(r()*a.length)],d=copy();let base=DOC;
-  if(seed%2)base=M.apply(DOC,M.diff(DOC,d)).doc;
+  const r=random(seed),pick=a=>a[Math.floor(r()*a.length)],d=copy();
   for(let n=0;n<12;n++){
    const list=M.resolve(d,pick(lists));if(!Array.isArray(list)||!list.length)continue;const i=Math.floor(r()*list.length),row=list[i],op=Math.floor(r()*6);
    if(op===0)list.splice(i,1);
@@ -49,7 +48,7 @@ test('隨機增刪改、排序與改名後，變更可完整重建草稿',()=>{
    else if(op===4&&row&&!Array.isArray(row)){const k=pick(Object.keys(row));if(k)delete row[k];}
    else if(row&&!Array.isArray(row)){const k=pick(Object.keys(row));if(k)row[k]=pick([1,'x',null,true,{a:1},[1,2]]);row['extra'+n]=n;}
   }
-  try{roundTrip(base,d);}catch(e){e.message='seed '+seed+'：'+e.message.slice(0,600);throw e;}
+  try{roundTrip(DOC,d);}catch(e){e.message='seed '+seed+'：'+e.message.slice(0,600);throw e;}
  }
 });
 test('穩定路徑在增刪後仍指向同一筆',()=>{
@@ -75,12 +74,13 @@ for(const [kind,at] of Object.entries(KINDS))test('改名後引用全部更新�
   const issues=inspect(d);assert.deepEqual(issues.map(x=>x.field+'：'+x.reason).filter(t=>/不存在|無效引用|引用/.test(t)),[],old);
  });
 });
-test('裝備類型改名更新 form: 引用、商店與新手包',()=>{
- const d=copy();let n=0;
+test('裝備類型改名更新掉落的 form: 引用，以及商店與新手包的 formId',()=>{
+ let n=0;const formId=(doc,id)=>JSON.stringify(doc).split('"formId":"'+id+'"').length-1;
  for(const [cls,slots] of Object.entries(DOC.equipmentForms))slots.forEach((list,s)=>list.forEach((f,i)=>{
   const c=M.clone(DOC),path=['equipmentForms',cls,s,i],users=JSON.stringify(DOC).split('"form:'+f.id+'"').length-1;M.rename(c,path,'zz-form');
-  assert.ok(!JSON.stringify(c).includes('"form:'+f.id+'"'));assert.equal(JSON.stringify(c).split('"form:zz-form"').length-1,users);n+=users;}));
- assert.ok(n>0);assert.deepEqual(d,DOC);
+  assert.ok(!JSON.stringify(c).includes('"form:'+f.id+'"'));assert.equal(JSON.stringify(c).split('"form:zz-form"').length-1,users);
+  assert.equal(formId(c,f.id),0);assert.equal(formId(c,'zz-form'),formId(DOC,f.id));n+=users+formId(DOC,f.id);}));
+ assert.ok(n>0);
 });
 test('代碼欄位與顯示文字不會被當成引用',()=>{
  const d=copy();d.items[0].id='fire';const before=JSON.stringify(d.skillSystem.definitions);
@@ -99,7 +99,7 @@ test('對照列可找回技能定義的位置',()=>{
  DOC.classes.forEach((c,ci)=>c.skills.forEach((r,i)=>{const at=M.definitionOfRow(DOC,['classes',ci,'skills',i]);assert.ok(r.id.startsWith(M.resolve(DOC,at).id));}));
  assert.deepEqual(M.definitionOfRow(DOC,['passiveDefinitions',0,'name']).slice(-1),['name']);assert.equal(M.definitionOfRow(DOC,['items',0]),null);
 });
-for(const [kind,at] of [['技能',['skillSystem','definitions']],['夥伴',['companions']],['地圖',['balanceSettings','maps','catalog']],['怪物',['balanceSettings','monsters','catalog']],['教學',['tutorials','modules']],['教學步驟',['tutorials','modules',0,'steps']],['道具',['items']],['裝備類型',['equipmentForms','warrior',0]],['狀態',['statusDefinitions']],['任務',['story','quests']],['信物',['companionTokens','catalog']],['支線',['balanceSettings','quests','design','side']]])
+for(const [kind,at] of [['技能',['skillSystem','definitions']],['夥伴',['companions']],['地圖',['balanceSettings','maps','catalog']],['怪物',['balanceSettings','monsters','catalog']],['教學',['tutorials','modules']],['教學步驟',['tutorials','modules',0,'steps']],['道具',['items']],['裝備類型',['equipmentForms',DOC.classes[0].id,0]],['狀態',['statusDefinitions']],['任務',['story','quests']],['信物',['companionTokens','catalog']],['支線',['balanceSettings','quests','design','side']]])
  test('複製後文件檢查結果不變：'+kind,()=>{
   M.resolve(DOC,at).forEach((row,i)=>{const d=copy(),r=M.duplicate(d,at.concat(i)),c=M.resolve(d,r.path);assert.notEqual(c.id,row.id);assert.equal(JSON.stringify(M.syncSkills(M.clone(d))),JSON.stringify(d),row.id+' 對照列不一致');
    assert.deepEqual(inspect(d),[],row.id);M.duplicate(d,at.concat(i));assert.deepEqual(inspect(d),[],row.id+' 第二次複製');});

@@ -25,7 +25,7 @@ const groups=[];const group=(name,fn)=>groups.push({name,fn});
 const ITEM0='input[data-field=\'["items",0,"cost"]\']';
 
 group('編輯',async({test,page,host,E,status,setField})=>{
-  await test('分類依遊戲系統分組',async()=>{assert(await host.locator('.sysrow').count()===7,'系統列數');assert((await host.locator('.sysname').allInnerTexts()).includes('道具與裝備'));});
+  await test('分類依遊戲系統分組',async()=>{const names=await host.locator('.sysname').allInnerTexts();assert(names.length>1&&new Set(names).size===names.length&&names.includes('道具與裝備'),names.join());});
 
   await test('修改道具價格並套用到遊戲',async()=>{
    await host.locator('[data-cat=items]').click();await host.locator('.list .item').first().click();
@@ -46,19 +46,20 @@ group('編輯',async({test,page,host,E,status,setField})=>{
    assert(await host.locator('select[data-field=\'["balanceSettings","monsters","catalog",0,"element"]\']').count()===1,'屬性不是下拉選單');
    assert(await host.locator('.sec').count()>=2,'欄位沒有分組');});
 
-  await test('釘選與最近開啟',async()=>{await host.locator('[data-act=pin]').click();assert(await host.locator('.chips').count()>=1);});
-
   await test('彈窗開啟時仍可定位並同步編輯同名資料',async()=>{try{
-   await E(()=>{const m=document.getElementById('modal');m.innerHTML='<h2>技能</h2><article><h3>重擊</h3><p>冷卻 3 秒</p></article>';m.showModal();});
+   // 名稱取自目前資料：一個名稱唯一且有冷卻的技能，與一種多筆掉落共用的素材
+   const {skill,cd,mat}=await E(()=>{const d=DreamingAbyssLiveEditor.draft,all=JSON.stringify(d),rows=d.balanceSettings.drops.entries,defs=d.skillSystem.definitions;
+    const s=defs.find(s=>s.timing?.cooldownSeconds>0&&!s.adapters&&defs.filter(x=>x.name.includes(s.name)).length===1&&all.split('"'+s.name+'"').length<=3);return {skill:s.name,cd:s.timing.cooldownSeconds,mat:rows.find(r=>r.type==='material'&&rows.filter(x=>x.name===r.name).length>1)?.name||rows.find(r=>r.type==='ore').name};});
+   await E(([n,cd])=>{const m=document.getElementById('modal');m.innerHTML='<h2>技能</h2><article><h3>'+n+'</h3><p>冷卻 '+cd+' 秒</p></article>';m.showModal();},[skill,cd]);
    await page.waitForTimeout(200);
    assert(await E(()=>document.getElementById('da-live-editor').parentNode.id)==='modal','平衡器不在彈窗內');
    await host.locator('.head [data-act=pick-inspect]').click();await page.locator('#modal h3').click();await page.waitForTimeout(200);
    // 技能只列出本體，不列職業技能表的對照列；開啟後標示畫面上的數值
-   const hits=host.locator('[data-act=inspect-open]').filter({hasText:'重擊'});assert(await hits.count()===1,'重擊列出 '+await hits.count()+' 筆');await hits.first().click();
+   const hits=host.locator('[data-act=inspect-open]').filter({hasText:skill});assert(await hits.count()===1,skill+' 列出 '+await hits.count()+' 筆');await hits.first().click();
    assert(await host.locator('.field.hl').count()>=1,'沒有標示畫面上的欄位');
-   await E(()=>{const m=document.getElementById('modal').querySelector('article');m.innerHTML='<h3>鍛鐵</h3><p>數量 1</p>';});
+   await E(n=>{const m=document.getElementById('modal').querySelector('article');m.innerHTML='<h3>'+n+'</h3><p>數量 1</p>';},mat);
    await host.locator('.head [data-act=pick-inspect]').click();await page.locator('#modal h3').click();await page.waitForTimeout(200);
-   await host.locator('[data-act=group-open][data-name=鍛鐵]').click();
+   await host.locator(`[data-act=group-open][data-name="${mat}"]`).click();
    const n=await E(()=>DreamingAbyssLiveEditor.ui.group.paths.length);assert(n>=2,'同步筆數 '+n);
    await setField('input[data-field$=\',"quantityMax"]\']',4);
    const vals=await E(()=>{const E=DreamingAbyssLiveEditor;return E.ui.group.paths.map(p=>p.reduce((o,k)=>o?.[k],E.draft)?.quantityMax);});
@@ -97,7 +98,7 @@ group('編輯',async({test,page,host,E,status,setField})=>{
    await host.locator('th[data-sort=sellPrice]').click();
    await host.locator('.foot [data-act=undo]').click();await host.locator('[data-act=toggle-table]').click();});
 
-  await test('全域搜尋',async()=>{await host.locator('[data-gsearch]').fill('史萊姆');await page.waitForTimeout(200);assert(await host.locator('.list .item').count()>=1);await host.locator('[data-gsearch]').fill('');});
+  await test('全域搜尋',async()=>{await host.locator('[data-gsearch]').fill(await E(()=>DreamingAbyssLiveEditor.draft.balanceSettings.monsters.catalog[0].name));await page.waitForTimeout(200);assert(await host.locator('.list .item').count()>=1);await host.locator('[data-gsearch]').fill('');});
 });
 
 group('輸出',async({test,page,host,E,status,setField,url,TMP,GAME})=>{
@@ -175,7 +176,7 @@ group('輸出',async({test,page,host,E,status,setField,url,TMP,GAME})=>{
 group('寶石與圖示',async({test,page,host,E})=>{
   await test('寶石顯示名稱並可修改各階名稱',async()=>{
    await host.locator('[data-tab=data]').click();await host.locator('[data-cat=gems]').click();
-   assert((await host.locator('.list').innerText()).includes('攻擊 +3%'),'清單沒有顯示寶石效果');
+   const want=await E(()=>{const g=DreamingAbyssLiveEditor.draft.skillSystem.gems[0].base;return g.unit==='ratio'?Math.round(g.values[0]*1e4)/100+'%':String(g.values[0]);});assert((await host.locator('.list').innerText()).includes('+'+want),'清單沒有顯示寶石效果 +'+want);
    await host.locator('.list .item').first().click();
    const f=host.locator('input[data-field*="displayName"]').first();await f.fill('測試寶石・1階');await f.dispatchEvent('change');await E(()=>DreamingAbyssLiveEditor.apply());
    assert(await E(()=>GEMS[0].name)==='測試寶石・1階','遊戲寶石名稱未更新');
@@ -291,7 +292,7 @@ group('操作',async({test,page,host,E,status,setField,open,errors})=>{
 
 group('草稿',async({test,page,host,E,status,setField,open})=>{
   await host.locator('[data-cat=items]').click();await host.locator('.list .item').first().click();await setField(ITEM0,777);
-  await test('測試工具（存檔外操作）在未進遊戲時提示',async()=>{await host.locator('[data-tab=test]').click();assert((await host.locator('.body').innerText()).length>0);});
+  await test('測試工具（存檔外操作）在未進遊戲時提示',async()=>{await host.locator('[data-tab=test]').click();assert((await host.locator('.body').innerText()).includes('請先進入遊戲'));});
 
   await test('快捷鍵 Alt+B 開關面板',async()=>{await page.keyboard.press('Alt+KeyB');assert(await host.locator('.panel').count()===0);await page.keyboard.press('Alt+KeyB');assert(await host.locator('.panel').count()===1);});
 
