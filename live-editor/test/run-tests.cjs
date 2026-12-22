@@ -188,8 +188,8 @@ group('寶石與圖示',async({test,page,host,E})=>{
   await test('修改寶石數值時自動產生的說明一併更新，自訂說明保留，復原後還原',async()=>{
    const r=await E(()=>{const e=DreamingAbyssLiveEditor,row=id=>e.draft.inventoryIcons.find(r=>r.kind==='gem'&&r.key===id).description,gem=k=>d=>d.skillSystem.gems.find(g=>g.kind===k);
     const was=row('gem-life-1'),n=e.changes.length;e.edit(d=>{gem('life')(d).base.values[0]=77;});const auto=row('gem-life-1');e.undo();const back=row('gem-life-1');
-    e.edit(d=>{d.inventoryIcons.find(r=>r.key==='gem-life-1').description='自訂說明';});e.edit(d=>{gem('life')(d).base.values[0]=78;});const own=row('gem-life-1');e.undo();e.undo();return {was,auto,back,own,left:e.changes.length-n};});
-   assert(r.auto==='生命 +77'&&r.back===r.was&&r.own==='自訂說明'&&r.left===0,JSON.stringify(r));});
+    e.edit(d=>{d.inventoryIcons.find(r=>r.key==='gem-life-1').description='自訂說明';});e.edit(d=>{gem('life')(d).base.values[0]=78;});const own=row('gem-life-1');e.undo();e.undo();return {was,auto,back,own,left:e.changes.length-n,describe:!!globalThis.EmberwildGemIds?.describe};});
+   assert(r.auto===(r.describe?'生命 +77':r.was)&& /* 舊版遊戲不產生說明，內容不變 */ r.back===r.was&&r.own==='自訂說明'&&r.left===0,JSON.stringify(r));});
 
   await test('圖示製作器：繪製 SVG 並套用到技能與裝備',async()=>{
    if(!(await host.locator('.panel').count()))await host.locator('button.fab').click();
