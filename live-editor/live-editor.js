@@ -186,10 +186,17 @@ function trackPlaces(){
   const back=list=>list.map(([s,f])=>{const p=f?.();return p?JSON.stringify(DM.toStable(draft,p)):s;});ui.pins=back(pins);ui.recent=[...new Set(back(recent))];
  };
 }
+// 寶石說明若與數值產生的文字相同，改數值時一併更新；自行寫過的說明保留
+const gemTexts=()=>{const G=globalThis.EmberwildGemIds;return G?.describe?G.ids().map(id=>[id,G.describe(draft.skillSystem?.gems,id)]):[];};
+function syncGemTexts(before){
+ const now=new Map(gemTexts());
+ for(const [id,text] of before)if(text&&now.get(id)&&now.get(id)!==text){const row=(draft.inventoryIcons||[]).find(r=>r?.kind==='gem'&&r.key===id);if(row?.description===text)row.description=now.get(id);}
+}
 // 所有修改都經過這裡：沒有實際差異時不留下復原紀錄；修改途中出錯則回到修改前
 function commit(mutator,{label=''}={}){
  const before=ops,restorePlaces=trackPlaces();
- try{mutator();DM.syncSkills(draft);}catch(e){rebuild(before);throw e;}
+ const gems=gemTexts();
+ try{mutator();DM.syncSkills(draft);syncGemTexts(gems);}catch(e){rebuild(before);throw e;}
  refreshOps();restorePlaces();
  if(sameOps(before,ops))return false;
  history.push({ops:before,label});if(history.length>200)history.shift();future=[];
@@ -998,6 +1005,7 @@ const UNUSED_FIELDS=[
  ['equipmentPowerSystem.bossAffixes.*.high','遊戲不讀取此標記']
 ].map(([pat,why,to])=>({keys:pat.split('.'),why,to}));
 function unusedField(p){
+ if(/^version$|Version$/.test(String(p[p.length-1]))&&typeof getAt(draft,p)==='number')return {why:'資料格式版本，由遊戲管理；修改後遊戲會拒絕讀取',to:null};
  if(p.length===5&&p[0]==='skillSystem'&&p[3]==='adapter'&&p[4]==='index'&&getAt(draft,p.slice(0,4))?.kind==='passive')return {why:'由被動技能在表中的位置決定',to:null};
  for(const u of UNUSED_FIELDS){if(u.keys.length!==p.length||!u.keys.every((k,i)=>k==='*'||k===String(p[i])))continue;
   const stars=p.filter((_,i)=>u.keys[i]==='*'),to=u.to?.split('.').map(k=>k[0]==='$'?stars[k[1]-1]:k);return {why:u.why,to:to&&getAt(draft,to)!==undefined?to:null};}

@@ -182,6 +182,15 @@ group('寶石與圖示',async({test,page,host,E})=>{
    await host.locator('.foot [data-act=undo]').click();await E(()=>DreamingAbyssLiveEditor.apply());
   });
 
+  await test('資料格式版本為唯讀',async()=>{
+   const r=await E(()=>{const e=DreamingAbyssLiveEditor,bad=[];let n=0;const walk=(v,p)=>{if(v&&typeof v==='object')for(const k in v){const q=p.concat(Array.isArray(v)?Number(k):k);if(/^version$|Version$/.test(k)&&typeof v[k]==='number'){n++;if(!e.unusedField(q))bad.push(q.join('.'));}else walk(v[k],q);}};walk(e.draft,[]);return {n,bad};});
+   assert(r.n>5&&!r.bad.length,JSON.stringify(r));});
+  await test('修改寶石數值時自動產生的說明一併更新，自訂說明保留，復原後還原',async()=>{
+   const r=await E(()=>{const e=DreamingAbyssLiveEditor,row=id=>e.draft.inventoryIcons.find(r=>r.kind==='gem'&&r.key===id).description,gem=k=>d=>d.skillSystem.gems.find(g=>g.kind===k);
+    const was=row('gem-life-1'),n=e.changes.length;e.edit(d=>{gem('life')(d).base.values[0]=77;});const auto=row('gem-life-1');e.undo();const back=row('gem-life-1');
+    e.edit(d=>{d.inventoryIcons.find(r=>r.key==='gem-life-1').description='自訂說明';});e.edit(d=>{gem('life')(d).base.values[0]=78;});const own=row('gem-life-1');e.undo();e.undo();return {was,auto,back,own,left:e.changes.length-n};});
+   assert(r.auto==='生命 +77'&&r.back===r.was&&r.own==='自訂說明'&&r.left===0,JSON.stringify(r));});
+
   await test('圖示製作器：繪製 SVG 並套用到技能與裝備',async()=>{
    if(!(await host.locator('.panel').count()))await host.locator('button.fab').click();
    await host.locator('[data-tab=icons]').click();
