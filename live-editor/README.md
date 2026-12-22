@@ -18,7 +18,7 @@ npm run live
 node live-editor/server.cjs /path/to/DreamingAbyss --port 9000
 ```
 
-伺服器只在遊戲 `index.html` 結尾注入 `live-editor/live-editor.js`，不修改遊戲任何檔案（除非使用「直接提交到遊戲分支」）。伺服器只聽本機 127.0.0.1。
+伺服器只在遊戲 `index.html` 結尾注入 `live-editor/editor-model.cjs` 與 `live-editor/live-editor.js`，不修改遊戲任何檔案（除非使用「直接提交到遊戲分支」）。伺服器只聽本機 127.0.0.1。
 
 ## 單檔 HTML（不需伺服器）
 
@@ -38,7 +38,7 @@ npm run build:html
 | 同步編輯 | 定位結果中同名的資料合併為「×N · 全部一起改」，修改會寫入每一筆。預設只勾選同一遊戲系統的資料，可逐筆勾選或取消。識別欄位不可統一修改。 |
 | 系統分類 | 資料分類按鈕依遊戲系統分為 7 組：職業與技能、夥伴、道具與裝備、怪物與地圖、任務與劇情、商店與經濟、戰鬥與系統。 |
 | 全域搜尋 | 依名稱或識別碼搜尋所有分類。 |
-| 釘選與最近 | 編輯畫面可釘選；最近開過的 10 筆顯示在分類下方。 |
+| 釘選與最近 | 編輯畫面可釘選；最近開過的 10 筆顯示在分類下方。以識別碼記錄，資料增刪或改名後仍指向同一筆。 |
 
 ### 編輯
 | 功能 | 說明 |
@@ -49,19 +49,22 @@ npm run build:html
 | 引用欄位 | 技能、道具、夥伴、怪物、狀態、裝備類型、地圖、被動、任務等引用欄位提供識別碼清單，並顯示被引用資料的名稱；找不到時警告。 |
 | 數值檢查 | 機率超出 0~1、價格／權重／數量為負、秒數為負或 0 等，輸入當下即提示。 |
 | 錯誤定位 | 遊戲驗證失敗時，狀態列列出出錯欄位連結，點擊後開啟並以紅框標示。 |
-| 識別碼改名 | 識別碼欄位旁的「改名」會同時更新所有引用。 |
+| 識別碼改名 | 識別碼欄位旁的「改名」會同時更新所有引用，包含 `form:`、`item:`、信物券等組合寫法與以識別碼為鍵的資料。同種類已有相同識別碼時拒絕。 |
+| 複製一筆 | 自動產生不重複的識別碼與名稱。複製夥伴會一併建立他的技能，複製地圖會一併建立該地圖的怪物與 BOSS。 |
+| 技能 | 技能只在「技能」分類修改。職業底下的技能表、輔助技能表與被動表由技能定義產生，點選會開啟技能本體。 |
+| 唯讀欄位 | 遊戲保留但不採用的欄位（例如職業的 `hp`、道具的 `shopEnabled`）為唯讀，並附上實際生效位置的連結。 |
 | 刪除確認 | 刪除整筆資料前列出所有引用位置，並提醒既有存檔相容性。 |
-| 表格與批次 | 陣列型分類可切換表格，逐格編輯、點標題排序；批次調整可對篩選結果的某欄位做乘、加、設定或百分比增減。 |
+| 表格與批次 | 陣列型分類可切換表格，逐格編輯、點標題排序；欄位包含一層子項目的數值（冷卻秒數、耗魔、初始能力等）。批次調整可對篩選結果的某欄位做乘、加、設定或百分比增減。 |
 | 戰鬥預覽 | 技能顯示倍率、每秒倍率，進入遊戲後依目前角色攻擊估算單次與每秒傷害；怪物顯示大約擊倒次數；道具顯示賣出比例。 |
 | ✎ 改字（Alt+T） | 點畫面文字直接修改，寫入 `textOverrides`。若這段文字來自資料欄位，會先列出該欄位，建議直接改資料。 |
-| 自動套用 | 每次修改先經遊戲 `validateBalanceConfig` 驗證，再以 `applyBalanceConfig` 套用並重繪。 |
-| 復原／重做 | 最多 80 步（Ctrl+Z／Ctrl+Shift+Z）。 |
+| 自動套用 | 每次修改先經遊戲 `validateBalanceConfig` 驗證，再以 `applyBalanceConfig` 套用並重繪。隊伍探索或戰鬥中遊戲不接受更新，停止後自動補套用。 |
+| 復原／重做 | 最多 200 步，按鈕提示顯示該步內容（Ctrl+Z／Ctrl+Shift+Z）。 |
 
 ### 清單標示
 以索引或代碼為鍵的資料改用可讀名稱：職業技能規則、輔助技能、裝備類型、新手包顯示職業名稱；背包圖示顯示物品種類與名稱；設定物件顯示中文鍵名與原始鍵名。
 
 ### 寶石
-「寶石」分類是 5 種寶石效果（`skillSystem.gems`，各含 1～3 階數值），清單顯示寶石名稱與加成。開啟後可直接修改 3 個階級的名稱與說明（存於 `inventoryIcons` 的寶石資料，識別碼＝(階級−1)×5＋種類），並可前往顏色、售價等完整資料或設計圖示。
+「寶石」分類是 5 種寶石效果（`skillSystem.gems`，各含 1～3 階數值），清單顯示寶石名稱與加成。開啟後可直接修改 3 個階級的名稱與說明（存於 `inventoryIcons` 的寶石資料，鍵值為 `gem-種類-階級`，例如 `gem-attack-1`），並可前往顏色、售價等完整資料或設計圖示。
 
 ### 圖示製作器（「圖示」分頁）
 由舊版工作台的圖示製作器重製。繪製技能、裝備、道具的 SVG 圖示，存在平衡資料的 `skillIcons`，以 `custom:<id>` 引用；繪製使用遊戲的 `__EMBERWILD_SKILL_ICONS`，畫面與遊戲一致。
@@ -73,7 +76,7 @@ npm run build:html
 | 圖層 | 最多 8 層，類型為圖標、直線、曲線、矩形、橢圓、圓弧、多邊形；可調整位置、尺寸、旋轉、線粗、色調、填色、排序、複製、刪除。 |
 | 外觀與動畫 | 圖標顏色、尺寸、線條粗細、整體旋轉、透明度、發光、共用動畫（呼吸、閃爍、浮動、震動、彩色變化、旋轉等）與節奏。 |
 | Lucide 圖庫 | 依英文名稱搜尋或用途分類，點選套用到目前圖層。 |
-| 套用 | 搜尋技能、裝備、道具、素材、寶石、信物後套用或改回自動圖示。技能同時寫入 `skillSystem.definitions` 與舊版 `classes`／`supportSkills` 對應列；道具寫入 `inventoryIcons`。資料頁開啟技能或背包圖示時有「🎨 設計圖示」按鈕。 |
+| 套用 | 搜尋技能、裝備、道具、素材、寶石、信物後套用或改回自動圖示。技能寫入 `skillSystem.definitions`；道具寫入 `inventoryIcons`。資料頁開啟技能或背包圖示時有「🎨 設計圖示」按鈕。 |
 
 所有圖示修改都進入變更清單與復原歷史，並立即套用到遊戲。刪除圖示時，使用它的技能與道具改回自動圖示。
 
@@ -83,14 +86,14 @@ npm run build:html
 ### 變更與發布
 | 功能 | 說明 |
 |---|---|
-| 變更 | 依遊戲系統與資料分組列出所有變更，可逐項還原；取消勾選的資料不納入匯出與提交（草稿保留）。 |
+| 變更 | 依遊戲系統與資料分組列出所有變更，可逐項或整筆還原；增刪、改名、排序各自列為一處。取消勾選的資料不納入匯出與提交（草稿保留，勾選狀態會記住）。 |
 | 變更報告 | 下載 Markdown 報告，列出每筆資料的欄位、原值與新值。 |
-| ⬇ 匯出 JSON（Ctrl+Shift+E） | 驗證並執行遊戲完整檢查（`EmberwildBalanceDocument.inspect`）後輸出整份平衡資料。 |
-| 輸出模組 ZIP | 直接產生 `data/balance/<模組>.json`、`data/balance/manifest.json` 與 `data/balance.json`。以遊戲原始發布檔為底，只套用本次變更。解壓到遊戲 repository 根目錄即可。 |
-| 直接提交到遊戲分支 | 透過本機伺服器把模組檔寫入遊戲資料夾，建立新分支並提交，可選擇推送。提交前執行遊戲的 `scripts/balance-modules.cjs check`；失敗時自動還原。遊戲資料夾 `data/` 有未提交修改時拒絕執行。完成後切回原分支。 |
-| 匯入／重設 | 讀入先前匯出的 JSON，或回到發布版本。 |
+| ⬇ 匯出 JSON（Ctrl+Shift+E） | 執行遊戲完整檢查（`EmberwildBalanceDocument.inspect`）並實際套用一次，通過後輸出整份平衡資料；有問題時列出原因並詢問是否仍要匯出。 |
+| 輸出模組 ZIP | 直接產生 `data/balance/<模組>.json`、`data/balance/manifest.json` 與 `data/balance.json`。以遊戲原始發布檔為底，只套用勾選的變更。解壓到遊戲 repository 根目錄即可；自行提交時須依遊戲規定把 `data/preview-version.json` 升一步。 |
+| 直接提交到遊戲分支 | 透過本機伺服器在暫存工作樹建立新分支並提交，可選擇推送；不切換遊戲資料夾的分支，也不變動其中的檔案。提交前執行遊戲的 `scripts/balance-modules.cjs check`，並自動把預覽版號升一步；失敗時刪除剛建立的分支。分支名稱已存在或 `data/` 有未提交修改時拒絕執行。 |
+| 匯入／重設 | 讀入先前匯出的 JSON（平衡器或遊戲匯出的皆可），只列出與發布版本的實際差異；或回到發布版本。 |
 
-草稿自動保存在瀏覽器 localStorage（`da-live-editor-draft-v1`），重新整理後自動套用。所有修改只以 `persist:false` 套用，玩家存檔不受影響（測試頁除外）。
+草稿以變更清單保存在瀏覽器 localStorage（`da-live-editor-draft-v2`），重新整理後自動套用。遊戲更新後，先前的修改會套到新版資料上，保留新版的其他改動；與新版重疊的部分列在「變更」頁，可逐項採用新版。舊版（v1）草稿會自動轉換。所有修改只以 `persist:false` 套用，玩家存檔不受影響（測試頁除外）。
 
 ## 快捷鍵
 
@@ -109,7 +112,13 @@ npm run build:html
 npm test
 ```
 
-在 headless Chromium 開啟真正的遊戲，逐項驗證上述功能；提交測試在遊戲的暫存 clone 上進行。需要 Playwright。
+依序執行：
+
+1. `check-id-refs.cjs`：靜態掃描 id 引用規則。
+2. `model.test.cjs`、`server.test.cjs`：差異、改名、複製與提交流程的單元測試，不需瀏覽器（只跑這兩步：`npm run test:unit`）。
+3. `run-tests.cjs`：在 headless Chromium 開啟真正的遊戲，逐項驗證上述功能。需要 Playwright。各群組使用獨立環境並同時執行，`--only 群組名稱` 可只跑一組。
+
+輸出測試會把 ZIP 解壓到遊戲、把 JSON 匯入遊戲、檢出提交的分支，再以遊戲自己的檢查與實際啟動確認可用。「欄位生效」群組逐一修改每種欄位，確認可編輯的欄位在遊戲中確實生效。所有寫入都在遊戲的暫存 clone 上進行。
 CI（`.github/workflows/live-editor.yml`）取得 `Horios/DreamingAbyss` 的 `chatgpt-dev` 並執行同一套測試。
 
 推送到 `main`（或在 Actions 手動執行）且測試通過後，CI 以 `chatgpt-dev` 打包單檔 HTML 並部署到 GitHub Pages：https://horios.github.io/DreamingAbyss-BalanceEditor/ 。第一次使用前需在 Settings → Pages 把 Source 設為「GitHub Actions」。
@@ -120,4 +129,4 @@ CI（`.github/workflows/live-editor.yml`）取得 `Horios/DreamingAbyss` 的 `ch
 
 ## 主控台介面
 
-`window.DreamingAbyssLiveEditor`：`draft`、`base`、`apply()`、`export()`、`setOverride()`、`inspectElement()`、`openGroup()`、`findRefs()`、`buildModuleFiles()`、`changeReport()`。
+`window.DreamingAbyssLiveEditor`：`draft`、`base`、`apply()`、`export()`、`edit(fn,說明)`、`changes`、`selectedDoc()`、`undo()`、`redo()`、`openPath()`、`setOverride()`、`inspectElement()`、`openGroup()`、`findRefs()`、`buildModuleFiles()`、`changeReport()`。

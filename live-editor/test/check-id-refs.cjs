@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DIR = path.join(__dirname, '..');
-const FILES = ['live-editor.js', 'build-html.cjs', 'server.cjs', 'test/run-tests.cjs'].map(f => path.join(DIR, f));
+const FILES = ['live-editor.js', 'editor-model.cjs', 'build-html.cjs', 'server.cjs', 'test/run-tests.cjs', 'test/model.test.cjs', 'test/server.test.cjs'].map(f => path.join(DIR, f));
 const RULES = [
   [/\badapters?\??\.(job|index)\b|\ba\.index\b/, '以 adapter 位置取技能（改用 skillById）'],
   [/\.deleted\b/, '判斷 deleted 佔位'],

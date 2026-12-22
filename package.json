@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node live-editor/test/check-id-refs.cjs && node live-editor/test/run-tests.cjs",
+    "test": "node live-editor/test/check-id-refs.cjs && node --test live-editor/test/model.test.cjs live-editor/test/server.test.cjs && node live-editor/test/run-tests.cjs",
+    "test:unit": "node live-editor/test/check-id-refs.cjs && node --test live-editor/test/model.test.cjs live-editor/test/server.test.cjs",
     "live": "node live-editor/server.cjs",
     "build:html": "node live-editor/build-html.cjs"
   }

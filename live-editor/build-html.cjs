@@ -14,6 +14,8 @@ const GAME=path.resolve(process.argv[2]||path.join(__dirname,'..','..','Dreaming
 const OUT=path.resolve(process.argv[3]||path.join(__dirname,'dist','dreaming-abyss-live-editor.html'));
 const read=rel=>fs.readFileSync(path.join(GAME,rel.split('?')[0]),'utf8');
 const scriptSafe=s=>s.replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--');
+// 內嵌於 <script> 的 JSON：所有 < 改寫為 \u003c，內容含 </script> 或 <!-- 時不會提早結束或改變解析方式
+const jsonSafe=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 let html=read('index.html');
 
 // CSS
@@ -34,7 +36,7 @@ html=html.replace(/<script\b([^>]*?)\ssrc="([^"]+)"([^>]*)><\/script>/g,(m,pre,s
  if(src.startsWith('js/balance/published-loader.js')){
   const a="url.searchParams.set('balance-build',runtimeVersion);";
   if(!code.includes(a))throw Error('遊戲載入器格式已改變，請更新 build-html.cjs');
-  code=code.replace(a,"if(url.protocol!=='blob:')"+a);
+  code=code.replace(a,()=>"if(url.protocol!=='blob:')"+a);
   // 模組路徑換成內嵌的 blob URL
   code=code.replace("const urls=Array.from(document.querySelectorAll('script[data-balance-src]'),node=>{const url=new URL(node.getAttribute('data-balance-src'),location.href);",
    "const urls=Array.from(document.querySelectorAll('script[data-balance-src]'),node=>{const url=new URL(globalThis.__DA_BLOB__?.(node.getAttribute('data-balance-src'))||node.getAttribute('data-balance-src'),location.href);");
@@ -56,8 +58,8 @@ const build=JSON.parse(data['data/build.json']||'{}');build.commit=commit;build.
 const boot=`<script>
 /* 單檔模式：內嵌檔案與 fetch 攔截 */
 (()=>{
- const DATA=${JSON.stringify(data)};
- const MODULES=${JSON.stringify(modules)};
+ const DATA=${jsonSafe(data)};
+ const MODULES=${jsonSafe(modules)};
  const blobs={};
  globalThis.__DA_BLOB__=key=>{key=String(key).split('?')[0];if(!(key in MODULES))return null;return blobs[key]||(blobs[key]=URL.createObjectURL(new Blob([MODULES[key]],{type:'text/javascript'})));};
  globalThis.__DA_BUNDLED__=true;
@@ -76,10 +78,11 @@ const boot=`<script>
 html=html.replace(/<head>|<meta charset="UTF-8">/i,m=>m+boot);
 if(!html.includes('__DA_BLOB__'))throw Error('無法插入啟動程式');
 
-// 即時平衡器
-html=html.replace(/<\/body>(?![\s\S]*<\/body>)/i,'<script data-src="live-editor.js">'+scriptSafe(fs.readFileSync(path.join(__dirname,'live-editor.js'),'utf8'))+'</script></body>');
-if(!html.includes('data-src="live-editor.js"'))html+='<script data-src="live-editor.js">'+scriptSafe(fs.readFileSync(path.join(__dirname,'live-editor.js'),'utf8'))+'</script>';
-html=html.replace(/<title>([^<]*)<\/title>/,'<title>$1 · 即時平衡器</title>');
+// 即時平衡器。以切片插入：replace 的字串參數會把程式碼中的 $& 等當成特殊符號。
+const editor=['editor-model.cjs','live-editor.js'].map(f=>'<script data-src="'+f+'">'+scriptSafe(fs.readFileSync(path.join(__dirname,f),'utf8'))+'</script>').join('');
+let end=-1;for(const m of html.matchAll(/<\/body>/gi))end=m.index;
+html=end<0?html+editor:html.slice(0,end)+editor+html.slice(end);
+html=html.replace(/<title>([^<]*)<\/title>/,(m,t)=>'<title>'+t+' · 即時平衡器</title>');
 
 fs.mkdirSync(path.dirname(OUT),{recursive:true});fs.writeFileSync(OUT,html);
 console.log('已輸出 '+OUT+'（'+(Buffer.byteLength(html)/1048576).toFixed(1)+' MB，遊戲 '+commit.slice(0,7)+'，模組 '+Object.keys(modules).length+' 個，資料 '+Object.keys(data).length+' 個）');

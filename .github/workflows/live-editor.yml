@@ -44,7 +44,11 @@ jobs:
         working-directory: DreamingAbyss-BalanceEditor
         run: |
           node --check live-editor/live-editor.js
+          node --check live-editor/editor-model.cjs
           node --check live-editor/server.cjs
+      - name: 靜態掃描與單元測試
+        working-directory: DreamingAbyss-BalanceEditor
+        run: npm run test:unit
       - name: 整合測試
         working-directory: DreamingAbyss-BalanceEditor
         run: node live-editor/test/run-tests.cjs ../DreamingAbyss
