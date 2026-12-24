@@ -183,7 +183,6 @@ function applyDraft(){
   const doc=clone(draft);
   validateBalanceConfig(clone(doc));
   applyBalanceConfig(doc,{persist:false});
-  globalThis.__EMBERWILD_BALANCE_SOURCE=clone(draft);
   try{if(typeof render==='function'&&globalThis.state)render();}catch(e){console.warn('[即時平衡器] 重繪失敗',e);}
   errorPaths=[];
   setStatus(true,'已套用到遊戲 · '+new Date().toLocaleTimeString());
